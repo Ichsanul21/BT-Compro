@@ -3,7 +3,7 @@ import { Transition } from '../components/Transition'
 
 export function Clients() {
   return (
-    <section aria-label="Klien" className="relative overflow-hidden bg-white text-ink">
+    <section aria-label="Klien" className="relative overflow-hidden bg-cream text-ink">
       <div className="shell relative z-10 grid gap-8 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-14">
         <div>
           <h2 className="text-[clamp(1.9rem,3.8vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-ink">
@@ -18,7 +18,7 @@ export function Clients() {
           {clients.map((name) => (
             <li
               key={name}
-              className="inline-flex min-h-11 items-center rounded-full border border-rose/60 bg-blush px-5 py-2.5 text-sm font-medium text-ink"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink"
             >
               {name}
             </li>
@@ -29,7 +29,7 @@ export function Clients() {
       <Transition
         variant="ribbons"
         flip
-        layers={['text-peach', 'text-rose', 'text-brand', 'text-brand-strong']}
+        layers={['text-brand', 'text-brand-strong', 'text-brand', 'text-brand-strong']}
       />
     </section>
   )

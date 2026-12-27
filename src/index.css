@@ -10,9 +10,6 @@
   --color-ink-soft: #6f6060;
   --color-white: #ffffff;
   --color-cream: #fdf8f4;
-  --color-blush: #fff1ec;
-  --color-peach: #ffe3da;
-  --color-rose: #ffcfc4;
 
   --color-brand: #f40001;
   --color-brand-strong: #c50000;
@@ -113,9 +110,10 @@
   background: linear-gradient(
     100deg,
     #fdf8f4 0%,
-    rgba(253, 248, 244, 0.98) 44%,
-    rgba(253, 248, 244, 0.93) 60%,
-    rgba(253, 248, 244, 0.38) 82%,
+    rgba(253, 248, 244, 0.97) 36%,
+    rgba(253, 248, 244, 0.86) 48%,
+    rgba(253, 248, 244, 0.3) 66%,
+    rgba(253, 248, 244, 0.02) 82%,
     rgba(253, 248, 244, 0) 100%
   );
 }
@@ -124,11 +122,25 @@
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(253, 248, 244, 0.96) 0%,
-      rgba(253, 248, 244, 0.92) 46%,
-      rgba(253, 248, 244, 0.8) 76%,
-      rgba(253, 248, 244, 0.92) 100%
+      rgba(253, 248, 244, 0.95) 0%,
+      rgba(253, 248, 244, 0.9) 46%,
+      rgba(253, 248, 244, 0.72) 74%,
+      rgba(253, 248, 244, 0.9) 100%
     );
+  }
+}
+
+.hero-media {
+  transform: translateX(7%) scale(1.04);
+}
+
+@media (max-width: 1023px) {
+  .hero-media {
+    transform: none;
+  }
+
+  .hero-media img {
+    object-position: 64% 50%;
   }
 }
 
@@ -181,10 +193,25 @@
 
 @keyframes wave-drift {
   from {
-    transform: translate3d(-1.3%, -3px, 0);
+    transform: translate3d(-1.3%, 0, 0);
   }
   to {
-    transform: translate3d(1.3%, 3px, 0);
+    transform: translate3d(1.3%, 0, 0);
+  }
+}
+
+.accordion-panel:not([hidden]) {
+  animation: accordion-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes accordion-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

@@ -1,9 +1,11 @@
-import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, ChevronDown, MessageCircle } from 'lucide-react'
 import { company, content } from '../data/content'
 import { needOptions, whatsappHref } from '../data/whatsapp'
 import { Transition } from '../components/Transition'
 
 export function Contact() {
+  const [topicsOpen, setTopicsOpen] = useState(false)
   const waDefault = whatsappHref('default')
   const hasWhatsapp = Boolean(waDefault)
   const address = company.address
@@ -12,7 +14,7 @@ export function Contact() {
     <section id="kontak" className="on-red relative overflow-hidden bg-brand-strong text-white">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-rose/25"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-brand-dark/30"
       />
       <span
         aria-hidden="true"
@@ -31,10 +33,28 @@ export function Contact() {
 
           {hasWhatsapp ? (
             <div className="mt-8 max-w-xl">
-              <p className="label-mono tracking-[0.1em] text-on-red-soft uppercase">
-                {content.contact.needsLabel}
-              </p>
-              <div className="mt-4 flex flex-col gap-2.5">
+              <button
+                type="button"
+                data-topics-toggle
+                aria-expanded={topicsOpen}
+                aria-controls="topic-panel"
+                onClick={() => setTopicsOpen((open) => !open)}
+                className="flex min-h-14 w-full items-center justify-between gap-4 rounded-full bg-white px-6 py-3 text-left text-[15px] font-semibold text-ink transition-colors hover:bg-brand-soft focus-visible:outline-offset-4"
+              >
+                <span className="flex items-center gap-2.5">
+                  <MessageCircle aria-hidden="true" size={18} strokeWidth={2} className="text-brand-strong" />
+                  {content.contact.needsLabel}
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  size={18}
+                  className={`shrink-0 text-brand-strong transition-transform duration-300 ${
+                    topicsOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              <div id="topic-panel" hidden={!topicsOpen} className="accordion-panel mt-2.5 flex flex-col gap-2.5">
                 {needOptions.map((option) => {
                   const href = whatsappHref(option.key)
                   if (!href) return null
@@ -50,7 +70,7 @@ export function Contact() {
                       <ArrowUpRight
                         aria-hidden="true"
                         size={18}
-                        className="shrink-0 text-brand-strong transition-colors group-hover:text-rose"
+                        className="shrink-0 text-brand-strong transition-colors group-hover:text-white"
                       />
                     </a>
                   )
@@ -101,7 +121,7 @@ export function Contact() {
         </div>
       </div>
 
-      <Transition variant="sweep" layers={['text-peach', 'text-cream']} />
+      <Transition variant="sweep" layers={['text-brand', 'text-cream']} />
     </section>
   )
 }

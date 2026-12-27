@@ -6,10 +6,10 @@ export function Context() {
   const copy = content.context
 
   return (
-    <section id="lapangan" className="relative overflow-hidden bg-peach text-ink">
+    <section id="lapangan" className="relative overflow-hidden bg-white text-ink">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-rose/50"
+        className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-brand-soft"
       />
 
       <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16">
@@ -38,7 +38,7 @@ export function Context() {
         </div>
       </div>
 
-      <Transition variant="dip" flip layers={['text-rose', 'text-white']} />
+      <Transition variant="dip" flip layers={['text-brand', 'text-cream']} />
     </section>
   )
 }

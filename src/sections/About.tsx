@@ -11,7 +11,7 @@ export function About() {
     <section id="tentang" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 -right-24 h-72 w-72 rounded-full bg-peach sm:h-96 sm:w-96"
+        className="pointer-events-none absolute top-24 -right-24 h-72 w-72 rounded-full bg-brand-soft sm:h-96 sm:w-96"
       />
 
       <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
@@ -64,10 +64,7 @@ export function About() {
         </div>
       </div>
 
-      <Transition
-        variant="ribbons"
-        layers={['text-peach', 'text-rose', 'text-brand', 'text-brand-strong']}
-      />
+      <Transition variant="ribbons" layers={['text-brand', 'text-brand-strong', 'text-brand-dark', 'text-brand-strong']} />
     </section>
   )
 }

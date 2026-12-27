@@ -49,11 +49,7 @@ export function Hero() {
         </Reveal>
       </div>
 
-      <p className="absolute right-5 bottom-32 z-10 hidden rounded-full bg-white/85 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.04em] text-ink-soft sm:right-8 sm:block lg:right-12">
-        {content.hero.mediaCaption}
-      </p>
-
-      <Transition variant="ribbons" layers={['text-rose', 'text-peach', 'text-blush', 'text-white']} />
+      <Transition variant="ribbons" layers={['text-brand', 'text-brand-strong', 'text-brand-dark', 'text-white']} />
     </section>
   )
 }

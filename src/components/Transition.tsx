@@ -34,7 +34,7 @@ export function Transition({ variant, layers, flip = false, className = '' }: Tr
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[92px] overflow-hidden sm:h-[136px] ${className}`}
+      className={`pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[92px] overflow-hidden sm:h-[136px] ${className}`}
     >
       <div className={`relative h-full w-full ${flip ? '-scale-x-100' : ''}`}>
         {paths.map((d, index) => (

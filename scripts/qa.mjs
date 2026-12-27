@@ -245,6 +245,22 @@ async function assertNoOverflow(page, label) {
   if (s.vesselRows) issue(`Daftar/filter kapal per unit masih ada di DOM: ${s.vesselRows}`)
   INFO.push(`Fleet groups: ${Object.keys(s.fleetGroups).join(', ')}`)
 
+  // Accordion topik WhatsApp di kontak
+  const topicsToggle = page.locator('[data-topics-toggle]')
+  if ((await topicsToggle.getAttribute('aria-expanded')) !== 'false') {
+    issue('Tombol topik kontak harus awalnya aria-expanded=false.')
+  }
+  if (await page.locator('#topic-panel').isVisible()) issue('Panel topik kontak harus awalnya tertutup.')
+  await topicsToggle.click()
+  await page.waitForTimeout(380)
+  if ((await topicsToggle.getAttribute('aria-expanded')) !== 'true') issue('Klik topik tidak membuka accordion.')
+  const topicLinks = await page.locator('#topic-panel a').count()
+  if (topicLinks !== 5) issue(`Panel topik harus memuat 5 tautan, dapat ${topicLinks}`)
+  await topicsToggle.click()
+  await page.waitForTimeout(150)
+  if (await page.locator('#topic-panel').isVisible()) issue('Klik kedua tidak menutup panel topik.')
+  INFO.push(`Contact accordion: 5 topik, buka/tutup OK`)
+
   // Navbar: di atas transparan di atas hero, saat scroll jadi pill putih yang lebih kecil
   const readNav = () =>
     page.evaluate(() => {
@@ -257,6 +273,8 @@ async function assertNoOverflow(page, label) {
         bg: getComputedStyle(bar).backgroundColor,
       }
     })
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForTimeout(450)
   const navTop = await readNav()
   await page.evaluate(() => window.scrollTo(0, 700))
   await page.waitForTimeout(450)
@@ -393,12 +411,14 @@ async function assertNoOverflow(page, label) {
     revealOpacity: getComputedStyle(document.querySelector('.reveal')).opacity,
     revealVisibleClass: document.querySelector('.reveal').classList.contains('is-visible'),
     heroAnimation: getComputedStyle(document.querySelector('.hero-media img')).animationName,
+    waveAnimation: getComputedStyle(document.querySelector('.wave-layer')).animationName,
     scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
   }))
   if (motion.revealOpacity !== '1') issue(`Reduced motion: reveal opacity ${motion.revealOpacity}`)
   if (motion.heroAnimation !== 'none') issue(`Reduced motion: hero animation ${motion.heroAnimation}`)
+  if (motion.waveAnimation !== 'none') issue(`Reduced motion: wave animation ${motion.waveAnimation}`)
   if (motion.scrollBehavior !== 'auto') issue(`Reduced motion: scroll-behavior ${motion.scrollBehavior}`)
-  INFO.push(`Reduced motion: reveal=${motion.revealOpacity}, hero=${motion.heroAnimation}`)
+  INFO.push(`Reduced motion: reveal=${motion.revealOpacity}, hero=${motion.heroAnimation}, wave=${motion.waveAnimation}`)
   await context.close()
 }
 

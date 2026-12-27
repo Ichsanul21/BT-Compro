@@ -13,7 +13,7 @@ export function Fleet() {
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-rose/20"
+        className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-brand-soft"
       />
 
       <div className="shell relative z-10 pt-20 pb-40 md:pt-24 md:pb-48">
@@ -51,7 +51,7 @@ export function Fleet() {
         <p className="mt-20 max-w-[76ch] text-sm leading-relaxed text-on-red-soft lg:mt-28">{fleet.closing}</p>
       </div>
 
-      <Transition variant="scallop" layers={['text-rose', 'text-peach', 'text-white']} />
+      <Transition variant="scallop" layers={['text-brand', 'text-brand-strong', 'text-white']} />
     </section>
   )
 }

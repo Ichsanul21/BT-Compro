@@ -10,10 +10,10 @@ export function Services() {
   return (
     <section id="layanan" className="relative overflow-hidden bg-white text-ink">
       <div className="shell relative z-10 grid gap-14 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.94fr_1.06fr] lg:items-start lg:gap-16">
-        <div className="relative">
+        <div className="relative lg:sticky lg:top-28 lg:self-start">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-8 -left-5 h-32 w-32 rounded-full bg-peach sm:h-44 sm:w-44"
+            className="pointer-events-none absolute -top-8 -left-5 h-32 w-32 rounded-full bg-brand-soft sm:h-44 sm:w-44"
           />
           <Media
             src={media.mediaSrc}
@@ -70,7 +70,7 @@ export function Services() {
         </div>
       </div>
 
-      <Transition variant="sweep" layers={['text-peach', 'text-blush']} />
+      <Transition variant="sweep" layers={['text-brand', 'text-cream']} />
     </section>
   )
 }
