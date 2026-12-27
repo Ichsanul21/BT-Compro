@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+﻿import { ArrowUpRight } from 'lucide-react'
 import { content, services } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
 import { Media } from '../components/Media'
@@ -8,7 +8,7 @@ export function Services() {
   const media = content.services
 
   return (
-    <section id="layanan" className="relative overflow-x-clip bg-cream text-cherry">
+    <section id="layanan" className="relative overflow-x-clip bg-cream text-ink">
       <div className="shell relative z-10 grid gap-14 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.94fr_1.06fr] lg:items-start lg:gap-16">
         <div className="relative lg:sticky lg:top-28 lg:self-start">
           <span
@@ -48,10 +48,10 @@ export function Services() {
               <article key={service.id} className="flex gap-4 border-b border-line py-6 first:border-t">
                 <span aria-hidden="true" className="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-punchy" />
                 <div>
-                  <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] text-cherry">
+                  <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] text-ink">
                     {service.title}
                   </h3>
-                  <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.7] text-cherry/75">{service.body}</p>
+                  <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.7] text-ink-soft">{service.body}</p>
                   {service.link ? (
                     <a
                       href={service.link.href}

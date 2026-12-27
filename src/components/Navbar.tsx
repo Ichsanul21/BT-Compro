@@ -50,10 +50,10 @@ export function Navbar() {
             />
           </svg>
           <span className="flex flex-col leading-none">
-            <span className="text-[18px] leading-none font-bold tracking-[-0.03em] text-cherry">
+            <span className="text-[18px] leading-none font-bold tracking-[-0.03em] text-ink">
               {content.brand.name}
             </span>
-            <span className="label-mono mt-1 hidden text-[9px] tracking-[0.14em] text-cherry/80 uppercase sm:block">
+            <span className="label-mono mt-1 hidden text-[9px] tracking-[0.14em] text-ink-soft uppercase sm:block">
               Samarinda Â· Pelayaran
             </span>
           </span>
@@ -81,7 +81,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-cherry lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink lg:hidden"
           >
             {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
@@ -100,7 +100,7 @@ export function Navbar() {
                 <a
                   href={`#${item.id}`}
                   onClick={close}
-                  className="flex min-h-12 items-center rounded-2xl px-4 text-base font-medium text-cherry transition-colors hover:bg-lemonade hover:text-cherry"
+                  className="flex min-h-12 items-center rounded-2xl px-4 text-base font-medium text-ink transition-colors hover:bg-lemonade hover:text-ink"
                 >
                   {item.label}
                 </a>

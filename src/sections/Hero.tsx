@@ -1,4 +1,4 @@
-import { ArrowDown } from 'lucide-react'
+﻿import { ArrowDown } from 'lucide-react'
 import { content } from '../data/content'
 import { Reveal } from '../components/Reveal'
 import { WhatsAppButton } from '../components/WhatsAppButton'
@@ -7,7 +7,7 @@ import { Transition } from '../components/Transition'
 
 export function Hero() {
   return (
-    <section id="beranda" className="relative overflow-x-clip bg-cream text-cherry">
+    <section id="beranda" className="relative overflow-x-clip bg-cream text-ink">
       <div className="absolute inset-0">
         <div className="hero-media h-full w-full">
           <Media
@@ -27,11 +27,11 @@ export function Hero() {
 
       <div className="shell relative z-10 flex min-h-[640px] flex-col justify-center pt-32 pb-44 lg:min-h-[720px] lg:pb-52">
         <Reveal className="max-w-2xl">
-          <h1 className="text-[clamp(2.5rem,5.6vw,4.8rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-cherry">
+          <h1 className="text-[clamp(2.5rem,5.6vw,4.8rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-ink">
             {content.hero.titleLead}{' '}
             <span className="block text-punchy">{content.hero.titleAccent}</span>
           </h1>
-          <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.75] text-cherry/75 sm:text-lg">
+          <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.75] text-ink-soft sm:text-lg">
             {content.hero.subtitle}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">

@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react'
+﻿import { MessageCircle } from 'lucide-react'
 import { whatsappHref, type NeedKey } from '../data/whatsapp'
 
 type Variant = 'primary' | 'secondary' | 'inverse' | 'light'

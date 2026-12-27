@@ -1,4 +1,4 @@
-import { content, fleetGroups } from '../data/content'
+﻿import { content, fleetGroups } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
 import { Transition } from '../components/Transition'
 
@@ -6,7 +6,7 @@ export function Fleet() {
   const fleet = content.fleet
 
   return (
-    <section id="armada" className="relative overflow-x-clip bg-cream text-cherry">
+    <section id="armada" className="relative overflow-x-clip bg-cream text-ink">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-24 -right-32 h-[420px] w-[420px] rounded-full border-2 border-cherry/15"
@@ -36,18 +36,18 @@ export function Fleet() {
                 </p>
                 <span className="mb-1.5 flex flex-col gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-cherry" />
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-cherry/80 uppercase">
+                  <span className="font-mono text-[10px] tracking-[0.12em] text-ink-soft uppercase">
                     {fleet.unitLabel}
                   </span>
                 </span>
               </div>
-              <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-cherry">{group.label}</h3>
-              <p className="mt-2 max-w-[34ch] text-[15px] leading-[1.7] text-cherry/75">{group.body}</p>
+              <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-ink">{group.label}</h3>
+              <p className="mt-2 max-w-[34ch] text-[15px] leading-[1.7] text-ink-soft">{group.body}</p>
             </article>
           ))}
         </div>
 
-        <p className="mt-20 max-w-[76ch] text-sm leading-relaxed text-cherry/75 lg:mt-28">{fleet.closing}</p>
+        <p className="mt-20 max-w-[76ch] text-sm leading-relaxed text-ink-soft lg:mt-28">{fleet.closing}</p>
       </div>
 
       <Transition variant="scallop" layers={['text-lemonade', 'text-punchy', 'text-cream']} />

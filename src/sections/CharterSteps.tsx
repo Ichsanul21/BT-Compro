@@ -1,11 +1,11 @@
-import { charterSteps, content } from '../data/content'
+﻿import { charterSteps, content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { Transition } from '../components/Transition'
 
 export function CharterSteps() {
   return (
-    <section className="relative overflow-x-clip bg-cream text-cherry">
+    <section className="relative overflow-x-clip bg-cream text-ink">
       <div className="shell relative z-10 pt-20 pb-40 md:pt-24 md:pb-48">
         <SectionHeading
           title={content.steps.title}
@@ -20,7 +20,7 @@ export function CharterSteps() {
                 {step.number}
               </span>
               <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em]">{step.title}</h3>
-              <p className="mt-2 max-w-[34ch] text-[15px] leading-[1.7] text-cherry/75">{step.body}</p>
+              <p className="mt-2 max-w-[34ch] text-[15px] leading-[1.7] text-ink-soft">{step.body}</p>
             </li>
           ))}
         </ol>

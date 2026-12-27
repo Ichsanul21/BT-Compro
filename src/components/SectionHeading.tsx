@@ -1,4 +1,4 @@
-import { Reveal } from './Reveal'
+﻿import { Reveal } from './Reveal'
 
 type SectionHeadingProps = {
   title: string
@@ -14,7 +14,7 @@ export function SectionHeading({ title, titleAccent, intro, tone = 'light' }: Se
       <div className="max-w-4xl">
         <h2
           className={`text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance ${
-            onRed ? 'text-cream' : 'text-cherry'
+            onRed ? 'text-cream' : 'text-ink'
           }`}
         >
           {title}
@@ -28,7 +28,7 @@ export function SectionHeading({ title, titleAccent, intro, tone = 'light' }: Se
         {intro ? (
           <p
             className={`mt-5 max-w-[60ch] text-[17px] leading-[1.7] ${
-              onRed ? 'text-cream/85' : 'text-cherry/75'
+              onRed ? 'text-cream/85' : 'text-ink-soft'
             }`}
           >
             {intro}

@@ -1,4 +1,4 @@
-type Variant = 'ribbons' | 'sweep' | 'dip' | 'scallop'
+﻿type Variant = 'ribbons' | 'sweep' | 'dip' | 'scallop'
 
 type TransitionProps = {
   variant: Variant

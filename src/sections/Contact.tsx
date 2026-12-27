@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { ArrowUpRight, ChevronDown, MessageCircle } from 'lucide-react'
 import { company, content } from '../data/content'
 import { needOptions, whatsappHref } from '../data/whatsapp'
@@ -11,7 +11,7 @@ export function Contact() {
   const address = company.address
 
   return (
-    <section id="kontak" className="relative overflow-x-clip bg-cream text-cherry">
+    <section id="kontak" className="relative overflow-x-clip bg-cream text-ink">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-lemonade/50"
@@ -23,11 +23,11 @@ export function Contact() {
 
       <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-16">
         <div>
-          <h2 className="text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-cherry">
+          <h2 className="text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-ink">
             {content.contact.title}
             <span className="block text-punchy">{content.contact.titleAccent}</span>
           </h2>
-          <p className="mt-6 max-w-[56ch] text-[17px] leading-[1.7] text-cherry/75">
+          <p className="mt-6 max-w-[56ch] text-[17px] leading-[1.7] text-ink-soft">
             {content.contact.intro}
           </p>
 
@@ -64,13 +64,13 @@ export function Contact() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex min-h-14 items-center justify-between gap-4 rounded-full border border-line bg-cream px-6 py-3 text-[15px] font-semibold text-cherry transition-colors hover:bg-lemonade"
+                      className="group flex min-h-14 items-center justify-between gap-4 rounded-full border border-line bg-cream px-6 py-3 text-[15px] font-semibold text-ink transition-colors hover:bg-lemonade"
                     >
                       <span>{option.label}</span>
                       <ArrowUpRight
                         aria-hidden="true"
                         size={18}
-                        className="shrink-0 text-punchy transition-colors group-hover:text-cherry"
+                        className="shrink-0 text-punchy transition-colors group-hover:text-ink"
                       />
                     </a>
                   )
@@ -78,19 +78,19 @@ export function Contact() {
               </div>
             </div>
           ) : (
-            <p className="mt-8 max-w-[52ch] text-[15px] leading-[1.7] text-cherry/75">
+            <p className="mt-8 max-w-[52ch] text-[15px] leading-[1.7] text-ink-soft">
               {content.contact.emptyNote}
             </p>
           )}
         </div>
 
         <div className="relative z-10 lg:pt-3">
-          <p className="label-mono tracking-[0.1em] text-cherry/80 uppercase">
+          <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
             {content.contact.addressLabel}
           </p>
-          <address className="mt-4 text-[17px] leading-[1.8] text-cherry not-italic">
+          <address className="mt-4 text-[17px] leading-[1.8] text-ink not-italic">
             <p className="font-semibold">{company.legalName}</p>
-            <p className="mt-1 text-cherry/75">
+            <p className="mt-1 text-ink-soft">
               {address.street}
               <br />
               {address.district}
@@ -102,7 +102,7 @@ export function Contact() {
           </address>
 
           <div className="mt-8 border-t border-line pt-6">
-            <p className="label-mono tracking-[0.1em] text-cherry/80 uppercase">
+            <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
               {content.contact.whatsappLabel}
             </p>
             {waDefault ? (
@@ -110,12 +110,12 @@ export function Contact() {
                 href={waDefault}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-11 items-center text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight font-semibold tracking-[-0.03em] text-punchy transition-colors hover:text-cherry"
+                className="mt-2 inline-flex min-h-11 items-center text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight font-semibold tracking-[-0.03em] text-punchy transition-colors hover:text-ink"
               >
                 {content.contact.whatsappDisplay}
               </a>
             ) : (
-              <p className="mt-2 text-sm text-cherry/75">{content.contact.emptyNote}</p>
+              <p className="mt-2 text-sm text-ink-soft">{content.contact.emptyNote}</p>
             )}
           </div>
         </div>

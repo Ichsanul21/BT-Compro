@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+﻿import { ArrowUpRight } from 'lucide-react'
 import { company, content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
 import { Media } from '../components/Media'
@@ -8,7 +8,7 @@ export function About() {
   const about = content.about
 
   return (
-    <section id="tentang" className="relative overflow-x-clip bg-cream text-cherry">
+    <section id="tentang" className="relative overflow-x-clip bg-cream text-ink">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-24 -right-24 h-72 w-72 rounded-full bg-lemonade sm:h-96 sm:w-96"
@@ -18,7 +18,7 @@ export function About() {
         <div>
           <SectionHeading title={about.title} titleAccent={about.titleAccent} />
 
-          <div className="mt-6 space-y-5 text-[17px] leading-[1.75] text-cherry/75">
+          <div className="mt-6 space-y-5 text-[17px] leading-[1.75] text-ink-soft">
             <p>{about.body1}</p>
             <p>{about.body2}</p>
           </div>
@@ -27,7 +27,7 @@ export function About() {
             {about.pills.map((pill) => (
               <li
                 key={pill}
-                className="rounded-full border border-line bg-cream px-4 py-2 font-mono text-[11px] tracking-[0.03em] text-cherry"
+                className="rounded-full border border-line bg-cream px-4 py-2 font-mono text-[11px] tracking-[0.03em] text-ink"
               >
                 {pill}
               </li>
