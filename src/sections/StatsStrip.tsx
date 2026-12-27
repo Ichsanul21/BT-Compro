@@ -14,28 +14,26 @@ const items = [
 
 export function StatsStrip() {
   return (
-    <section aria-label="Ringkasan armada" className="relative overflow-hidden bg-navy-950 text-white">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-20 h-72 w-72 rounded-full bg-brand/15"
-      />
+    <section aria-label="Ringkasan armada" className="border-b border-line bg-sand text-navy-950">
+      <div className="shell pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
+          <p className="chapter-label text-steel-600">{content.stats.eyebrowLeft}</p>
+          <p className="chapter-label text-steel-600">{content.stats.eyebrowRight}</p>
+        </div>
 
-      <div className="shell relative z-10 py-12 md:py-16">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
           {items.map((item, index) => (
             <div
               key={item.key}
-              className={`flex flex-col-reverse ${
-                index > 0 ? 'lg:border-line-dark lg:border-l lg:pl-6' : ''
+              className={`flex flex-col-reverse py-8 pr-4 ${
+                index > 0 ? 'lg:border-line lg:border-l lg:pl-6' : ''
               }`}
             >
-              <dt className="label-mono mt-2.5 text-[11px] tracking-[0.08em] text-steel-300 uppercase">
-                {item.label}
-              </dt>
+              <dt className="label-mono mt-3 tracking-[0.14em] text-steel-600 uppercase">{item.label}</dt>
               <dd
                 data-stat={item.key}
-                className={`text-[clamp(2.4rem,4.6vw,3.8rem)] leading-none font-extrabold tracking-[-0.04em] tabular-nums ${
-                  item.key === 'total' ? 'text-brand' : 'text-white'
+                className={`text-[clamp(2.5rem,4.8vw,3.9rem)] leading-none font-light tracking-[-0.04em] tabular-nums ${
+                  item.key === 'total' ? 'text-brand' : 'text-navy-950'
                 }`}
               >
                 {item.value}

@@ -4,37 +4,31 @@ type SectionHeadingProps = {
   title: string
   titleAccent?: string
   intro?: string
-  tone?: 'light' | 'dark' | 'red'
-  align?: 'left' | 'center'
+  tone?: 'light' | 'dark'
 }
 
-const toneClass = {
-  light: { title: 'text-navy-900', accent: 'text-brand', intro: 'text-steel-600' },
-  dark: { title: 'text-white', accent: 'text-brand', intro: 'text-steel-300' },
-  red: { title: 'text-white', accent: 'text-navy-950', intro: 'text-white' },
-}
-
-export function SectionHeading({ title, titleAccent, intro, tone = 'light', align = 'left' }: SectionHeadingProps) {
-  const colors = toneClass[tone]
-
+export function SectionHeading({ title, titleAccent, intro, tone = 'light' }: SectionHeadingProps) {
+  const dark = tone === 'dark'
   return (
     <Reveal>
-      <div className={align === 'center' ? 'mx-auto max-w-4xl text-center' : 'max-w-4xl'}>
+      <div className="max-w-4xl">
         <h2
-          className={`text-[clamp(2rem,4.6vw,3.9rem)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance uppercase ${colors.title}`}
+          className={`text-[clamp(2rem,4.4vw,3.7rem)] leading-[1.06] font-light tracking-[-0.035em] text-balance ${
+            dark ? 'text-white' : 'text-navy-950'
+          }`}
         >
           {title}
           {titleAccent ? (
             <>
               {' '}
-              <span className={colors.accent}>{titleAccent}</span>
+              <span className="font-normal text-brand">{titleAccent}</span>
             </>
           ) : null}
         </h2>
         {intro ? (
           <p
-            className={`mt-5 max-w-[60ch] text-[17px] leading-[1.65] ${colors.intro} ${
-              align === 'center' ? 'mx-auto' : ''
+            className={`mt-5 max-w-[58ch] text-[17px] leading-[1.7] ${
+              dark ? 'text-steel-300' : 'text-steel-600'
             }`}
           >
             {intro}

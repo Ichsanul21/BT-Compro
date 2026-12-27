@@ -1,43 +1,43 @@
-import { charterSteps, content } from '../data/content'
+import { chapters, charterSteps, content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
+import { ChapterLabel } from '../components/ChapterLabel'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 
 export function CharterSteps() {
   return (
-    <section className="relative overflow-hidden bg-navy-950 py-20 text-white md:py-28">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-brand/15"
-      />
+    <section className="border-b border-line bg-white py-20 text-navy-950 md:py-28">
+      <div className="shell grid gap-8 lg:grid-cols-[180px_1fr] lg:gap-12">
+        <div>
+          <div className="lg:sticky lg:top-24">
+            <ChapterLabel number={chapters.process.number} label={chapters.process.label} />
+          </div>
+        </div>
 
-      <div className="shell relative z-10">
-        <SectionHeading
-          tone="dark"
-          title={content.steps.title}
-          titleAccent={content.steps.titleAccent}
-          intro={content.steps.intro}
-        />
-
-        <div className="relative mt-14">
-          <span
-            aria-hidden="true"
-            className="absolute top-8 right-[12%] left-[12%] hidden border-t-2 border-dashed border-brand/70 lg:block"
+        <div>
+          <SectionHeading
+            title={content.steps.title}
+            titleAccent={content.steps.titleAccent}
+            intro={content.steps.intro}
           />
-          <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {charterSteps.map((step) => (
-              <li key={step.number} className="relative flex flex-col items-start lg:items-center lg:text-center">
-                <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-line-dark bg-navy-800 text-xl font-bold tracking-[-0.02em] text-brand">
-                  {step.number}
-                </span>
-                <h3 className="mt-5 text-xl font-bold tracking-[-0.02em] text-white">{step.title}</h3>
-                <p className="mt-2 max-w-[30ch] text-[15px] leading-[1.6] text-steel-300">{step.body}</p>
+              <li key={step.number} className="border-t border-navy-950 pt-5">
+                <span className="font-mono text-[11px] tracking-[0.18em] text-brand-strong">{step.number}</span>
+                <h3 className="mt-4 text-lg font-medium tracking-[-0.01em] text-navy-950">{step.title}</h3>
+                <p className="mt-2 max-w-[34ch] text-[15px] leading-[1.7] text-steel-600">{step.body}</p>
               </li>
             ))}
           </ol>
-        </div>
 
-        <div className="mt-12">
-          <WhatsAppButton need="default" label={content.steps.cta} variant="primary" fallbackHref="#kontak" />
+          <div className="mt-11">
+            <WhatsAppButton
+              need="default"
+              label={content.steps.cta}
+              variant="secondary"
+              fallbackHref="#kontak"
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -245,24 +245,30 @@ async function assertNoOverflow(page, label) {
   if (s.vesselRows) issue(`Daftar/filter kapal per unit masih ada di DOM: ${s.vesselRows}`)
   INFO.push(`Fleet groups: ${Object.keys(s.fleetGroups).join(', ')}`)
 
-  // Navbar shrink jadi pill saat scroll
-  const navTop = await page.evaluate(() => {
-    const el = document.querySelector('[data-navbar]')
-    const r = el.getBoundingClientRect()
-    return { h: Math.round(r.height), w: Math.round(r.width), pill: el.className.includes('rounded-full') }
-  })
+  // Navbar: menyusut saat scroll, latar solid, garis progres merah
+  const readNav = () =>
+    page.evaluate(() => {
+      const header = document.querySelector('header')
+      const bar = document.querySelector('[data-navbar]')
+      const progress = document.querySelector('[data-nav-progress]')
+      return {
+        h: Math.round(bar.getBoundingClientRect().height),
+        headerBg: getComputedStyle(header).backgroundColor,
+        progress: Math.round(progress.getBoundingClientRect().width),
+        hasLine: header.className.includes('border-line-dark'),
+      }
+    })
+  const navTop = await readNav()
   await page.evaluate(() => window.scrollTo(0, 700))
   await page.waitForTimeout(450)
-  const navScrolled = await page.evaluate(() => {
-    const el = document.querySelector('[data-navbar]')
-    const r = el.getBoundingClientRect()
-    return { h: Math.round(r.height), w: Math.round(r.width), pill: el.className.includes('rounded-full') }
-  })
+  const navScrolled = await readNav()
   if (navScrolled.h >= navTop.h) issue(`Navbar tidak mengecil saat scroll: ${navTop.h} -> ${navScrolled.h}`)
-  if (navScrolled.w >= navTop.w) issue(`Navbar tidak menyempit saat scroll: ${navTop.w} -> ${navScrolled.w}`)
-  if (!navScrolled.pill) issue('Navbar saat scroll bukan pill (rounded-full)')
-  if (navScrolled.h > 68) issue(`Tinggi navbar scrolled terlalu besar: ${navScrolled.h}`)
-  INFO.push(`Navbar: top ${navTop.h}px/${navTop.w}px -> scrolled ${navScrolled.h}px/${navScrolled.w}px pill=${navScrolled.pill}`)
+  if (navScrolled.headerBg === 'rgba(0, 0, 0, 0)') issue('Navbar scrolled tidak punya latar solid.')
+  if (navScrolled.progress <= 0) issue('Garis progres navbar tidak muncul saat scroll.')
+  if (!navScrolled.hasLine) issue('Navbar scrolled tidak memakai garis bawah tipis.')
+  INFO.push(
+    `Navbar: top ${navTop.h}px -> scrolled ${navScrolled.h}px, bg=${navScrolled.headerBg}, progress=${navScrolled.progress}px`,
+  )
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.waitForTimeout(400)
 
@@ -272,7 +278,7 @@ async function assertNoOverflow(page, label) {
     () => {
       const target = document.querySelector('#layanan')
       const top = target.getBoundingClientRect().top
-      return location.hash === '#layanan' && top > 80 && top < 130
+      return location.hash === '#layanan' && top > 54 && top < 100
     },
     null,
     { timeout: 5000 },
@@ -344,7 +350,7 @@ async function assertNoOverflow(page, label) {
     () => {
       const target = document.querySelector('#layanan')
       const top = target.getBoundingClientRect().top
-      return location.hash === '#layanan' && top > 80 && top < 130
+      return location.hash === '#layanan' && top > 54 && top < 100
     },
     null,
     { timeout: 5000 },

@@ -69,17 +69,14 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 
 ### Desain
 
-- Ini situs web sungguhan bergaya editorial industrial, bukan presentasi atau tumpukan kartu slide. DNA visual dari deck referensi `C:\Users\Shifted\Downloads\9de20e659cbaea92c767bb601fc0a5c8.jpg` dipakai sebagai aksen: palet navy dan merah, judul uppercase tebal dengan kata aksen merah, foto berbentuk arch, lencana lingkaran, tombol pill, dan lingkaran nomor langkah. Detail di `docs/DESIGN.md`.
-- Section mengalir full-bleed dengan latar bergantian: paper, navy, putih, merah. Tanpa ghost word, tanpa kartu slide membulat raksasa, tanpa kicker eyebrow di atas judul.
-- Token warna hanya dari `docs/DESIGN.md`, didefinisikan di `@theme` `src/index.css`.
-- `#f40001` (`brand`) untuk teks besar minimal 24px, angka besar, garis, ikon di lingkaran merah, dan bentuk dekoratif. Bukan untuk teks kecil di latar terang.
-- `#c50000` (`brand-strong`) untuk teks kecil, link, tombol, dan latar section kontak. `#ff9b9b` untuk teks kecil merah di latar gelap.
-- Tanpa WebGL, 3D, video autoplay, atau library animasi.
-- Radius: pill untuk tombol dan label; panel dan foto `1.5rem` sampai `2rem`; foto arch `rounded-t-[11rem]`. Tanpa bayangan berlapis; hanya `var(--shadow-panel)` untuk kartu alamat di section kontak.
-- Navbar fixed di atas. Saat halaman di posisi paling atas: full-width putih tanpa border, tinggi 64px mobile dan 80px desktop, konten dalam max-w 1280px. Setelah scroll lebih dari 24px: menyusut jadi pill mengambang (`rounded-full`, tinggi 64px, lebar maksimal 1040px, latar putih, tanpa border, hanya shadow lembut). Logo memakai ikon `/icon-512.png` 40px. Elemen bar wajib punya atribut `data-navbar`.
-- Section armada hanya ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1) beserta peran tiap jenis. Nama dan spesifikasi per kapal tidak boleh tampil di halaman.
-- Urutan section dan cerita: hero (asal-usul), pita angka, tentang (perusahaan dan galangan grup), armada (komposisi), layanan (yang dikerjakan), alur charter (cara kerja), konteks Sungai Mahakam (alasan di balik cara kerja), klien, kontak. Tidak ada peta rute, ticker nama kapal, atau daftar kapal memanjang.
-- Blob merah solid tidak boleh berada di belakang teks kecil. Pastikan kontras tetap lolos AA dan cek dengan Lighthouse.
+- Opsi 2: situs web company profile bergaya "logbook maritim" modern. Latar bergantian abyss/ink gelap dan sand/putih terang, sudut tegas tanpa rounded, heading light mixed-case, rel bab bernomor 01 sampai 07 di kolom kiri desktop, garis tipis, dan aksen merah. Nama kapal per unit dilarang tampil di halaman.
+- Token warna hanya dari `docs/DESIGN.md`, didefinisikan di `@theme` `src/index.css` (`abyss`, `ink`, `sand`, `navy-*`, `brand*`, `steel-*`, `line*`).
+- `#f40001` (`brand`) untuk teks besar minimal 24px, angka besar, garis, bentuk dekoratif. Teks kecil merah di latar terang memakai `brand-strong`; di latar gelap memakai `red-on-dark`.
+- Tombol dan kontrol memakai sudut tegas (tanpa radius). Tanpa pill, tanpa kartu membulat, tanpa bayangan kartu.
+- Navbar fixed gelap. Di posisi atas transparan di atas hero; setelah scroll lebih dari 24px menjadi solid `#04141f` dengan garis bawah tipis, tinggi mengecil dari 76px ke 56px, dan garis progres merah di tepi bawah. Elemen bar wajib punya atribut `data-navbar`; garis progres `data-nav-progress`.
+- Section armada hanya ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1) sebagai baris ledger, tanpa nama per kapal.
+- Urutan section: hero, pita angka, tentang (01), armada (02), layanan (03), cara kerja (04), konteks Sungai Mahakam (05), klien (06), kontak (07). Tanpa peta rute, ticker nama kapal, atau daftar kapal memanjang.
+- Blob merah solid tidak boleh berada di belakang teks kecil. Pastikan kontras lolos AA dan cek dengan Lighthouse.
 - Tanpa font di luar Plus Jakarta Sans dan JetBrains Mono.
 
 ### Penutupan input

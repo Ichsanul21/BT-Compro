@@ -1,5 +1,5 @@
-import { ChevronRight } from 'lucide-react'
-import { content } from '../data/content'
+import { ArrowDownRight } from 'lucide-react'
+import { company, content } from '../data/content'
 import { fleet, getFleetStats } from '../data/fleet'
 import { Reveal } from '../components/Reveal'
 import { WhatsAppButton } from '../components/WhatsAppButton'
@@ -9,61 +9,78 @@ const stats = getFleetStats(fleet)
 
 export function Hero() {
   return (
-    <section id="beranda" className="relative overflow-hidden bg-paper">
+    <section id="beranda" className="relative overflow-hidden bg-abyss text-white">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-[-8%] h-[420px] w-[420px] rounded-full bg-brand-soft"
+        className="pointer-events-none absolute top-[38%] left-[-10%] h-px w-[55%] bg-line-dark"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[38%] left-[-10%] h-1.5 w-1.5 bg-brand"
       />
 
-      <div className="shell grid gap-12 pt-28 pb-12 sm:pt-32 sm:pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pt-36 lg:pb-24">
+      <div className="shell grid gap-12 pt-28 pb-16 sm:pt-32 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-14 lg:pt-36 lg:pb-24">
         <Reveal>
-          <h1 className="text-[clamp(2.5rem,5.6vw,4.7rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-navy-900 uppercase">
+          <p className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 tracking-[0.14em] text-steel-300 uppercase">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-brand" />
+            <span>{content.hero.location}</span>
+            <span aria-hidden="true" className="text-steel-600">
+              /
+            </span>
+            <span>{content.hero.coords}</span>
+          </p>
+
+          <h1 className="mt-7 text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.02] font-light tracking-[-0.04em] text-white">
             {content.hero.titleLead}{' '}
-            <span className="block text-brand">{content.hero.titleAccent}</span>
+            <span className="block font-normal text-brand">{content.hero.titleAccent}</span>
           </h1>
-          <span className="rule-red mt-7" aria-hidden="true" />
-          <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.65] text-steel-600 sm:text-lg">
+
+          <p className="mt-7 max-w-[54ch] text-[17px] leading-[1.75] text-steel-300">
             {content.hero.subtitle}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
             <WhatsAppButton
               need="default"
               label={content.hero.ctaQuote}
               variant="primary"
               fallbackHref="#kontak"
             />
-            <a href="#tentang" className="btn-secondary">
+            <a href="#tentang" className="text-link">
               {content.hero.ctaAbout}
-              <span className="arrow-dot h-6 w-6" aria-hidden="true">
-                <ChevronRight size={14} strokeWidth={2.5} />
-              </span>
+              <ArrowDownRight aria-hidden="true" size={16} />
             </a>
           </div>
+
+          <dl className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-line-dark pt-5 font-mono text-[11px] tracking-[0.08em] text-steel-300 uppercase">
+            <div className="flex gap-2">
+              <dt>Berdiri</dt>
+              <dd className="text-white">{company.foundedYear}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt>Armada</dt>
+              <dd className="text-white">{stats.total} kapal</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt>Basis</dt>
+              <dd className="text-white">Samarinda</dd>
+            </div>
+          </dl>
         </Reveal>
 
         <Reveal delay={120} className="relative">
-          <span aria-hidden="true" className="absolute -top-6 -right-6 h-36 w-36 rounded-full bg-brand sm:h-44 sm:w-44" />
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-6 -left-5 h-24 w-24 rounded-full border-[10px] border-brand/25"
-          />
-
-          <div className="hero-media relative mx-auto w-full max-w-[520px] lg:max-w-none">
+          <div className="photo-frame hero-media relative ml-auto w-full max-w-[540px]">
             <Media
               src={content.hero.mediaSrc}
               alt={content.hero.mediaAlt}
               width={1200}
               height={675}
               priority
-              className="relative overflow-hidden rounded-t-[11rem] rounded-b-[2rem]"
-              imgClassName="h-[340px] w-full object-cover sm:h-[440px] lg:h-[560px]"
+              className="overflow-hidden"
+              imgClassName="h-[360px] w-full object-cover sm:h-[460px] lg:h-[600px]"
             />
-            <div className="absolute right-5 bottom-5 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-brand-strong text-center text-white shadow-[0_18px_40px_-20px_rgba(7,16,31,0.85)]">
-              <span className="text-3xl leading-none font-extrabold tracking-[-0.04em]">{stats.total}</span>
-              <span className="mt-1 font-mono text-[10px] tracking-[0.08em] uppercase">kapal</span>
-            </div>
           </div>
-          <p className="mx-auto mt-4 max-w-[520px] text-xs leading-relaxed text-steel-600 lg:mx-0">
+          <p className="mt-5 ml-auto max-w-[540px] text-right font-mono text-[10px] leading-relaxed tracking-[0.06em] text-steel-300 uppercase">
             {content.hero.mediaCaption}
           </p>
         </Reveal>

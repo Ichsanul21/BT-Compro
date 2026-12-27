@@ -42,7 +42,7 @@ src/
     content.ts            profil, alamat, layanan, klien, riwayat, copy
     fleet.ts              39 kapal + filterFleet + getFleetStats
     whatsapp.ts           nomor, template, waLink, whatsappHref
-  components/             Navbar (scroll shrink pill), Footer, Reveal, Media, SectionHeading, WhatsAppButton
+  components/             Navbar, Footer, Reveal, Media, SectionHeading, ChapterLabel, WhatsAppButton
   sections/               Hero, StatsStrip, About, Fleet, Services, CharterSteps, Context, Clients, Contact
   index.css               token Tailwind @theme, font, base, animasi, reduced-motion
   App.tsx  main.tsx
@@ -56,7 +56,8 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 - Data perusahaan, alamat, layanan, klien, riwayat, dan copy ada di `src/data/content.ts`.
 - Data 39 kapal ada di `src/data/fleet.ts`. Statistik dan rentang tahun per jenis dihitung dari data itu lewat `getFleetStats()` dan `fleetGroups`; tidak ditulis manual di komponen.
 - Section armada hanya menampilkan ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1). Nama dan spesifikasi per kapal tidak ditampilkan di halaman.
-- Urutan section mengikuti cerita: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Sungai Mahakam, klien, kontak. Navbar menyusut jadi pill mengambang setelah halaman digulir.
+- Urutan section mengikuti cerita: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Sungai Mahakam, klien, kontak. Navbar gelap fixed yang mengecil dan menampilkan garis progres merah saat halaman digulir.
+- Arah visual Opsi 2 ("logbook maritim"): latar abyss/ink gelap dan sand terang bergantian, sudut tegas tanpa rounded, heading light mixed-case, rel bab 01 sampai 07 di kolom kiri, garis tipis, dan aksen merah.
 - Nomor WhatsApp dan template ada di `src/data/whatsapp.ts`. Salinan resmi template dan status data ada di `docs/CONTENT.md`.
 - Setelah mengubah data: `npm run check:data`, `npm run build`, lalu `npm run qa` dengan dev server berjalan.
 - Jangan menambah data yang berstatus belum terverifikasi di `docs/CONTENT.md`. Tanpa testimoni, tanpa angka keuangan, tanpa klaim sertifikasi.
@@ -82,17 +83,17 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 
 | Metrik | Hasil |
 |---|---|
-| Performance | 99 |
+| Performance | 100 |
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 100 |
 | LCP | 0,8 detik |
 | CLS | 0 |
-| TBT | 105 ms |
+| TBT | 53 ms |
 | FCP | 0,8 detik |
-| Transfer halaman | 351 KiB |
+| Transfer halaman | 340 KiB |
 
-Ukuran build (gzip untuk teks): JS 76,7 KB, CSS 11,8 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
+Ukuran build (gzip untuk teks): JS 76,6 KB, CSS 11,4 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
 
 ## Deploy
 

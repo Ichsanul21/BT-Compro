@@ -83,25 +83,25 @@ export const fleetGroups: readonly FleetGroup[] = [
     key: 'tugboat',
     count: stats.tugboats,
     label: 'Tugboat',
-    body: `Menggerakkan tongkang di Sungai Mahakam dan perairan sekitarnya. Seluruh unit dibangun di Samarinda antara ${range(tugboats.map((v) => v.year))}.`,
+    body: `Menggerakkan tongkang di Sungai Mahakam dan perairan sekitarnya. Dibangun di Samarinda antara ${range(tugboats.map((v) => v.year))}.`,
   },
   {
     key: 'barge',
     count: stats.barges,
     label: 'Tongkang',
-    body: `Mengangkut batu bara dan muatan curah. Seluruh tongkang dibuat di Batam antara ${range(barges.map((v) => v.year))}.`,
+    body: `Mengangkut batu bara dan muatan curah. Dibuat di Batam antara ${range(barges.map((v) => v.year))}.`,
   },
   {
     key: 'passenger',
     count: stats.passenger,
     label: 'Kapal penumpang',
-    body: 'Menghubungkan Samarinda dan Parepare untuk penumpang. Salah satunya berjenis Ro-Ro dengan panjang sekitar 97 meter.',
+    body: 'Menghubungkan Samarinda dan Parepare. Salah satunya berjenis Ro-Ro dengan panjang sekitar 97 meter.',
   },
   {
     key: 'spob',
     count: stats.spob,
     label: 'SPOB',
-    body: 'Self-propelled oil barge dalam armada kami.',
+    body: 'Self-propelled oil barge dalam armada perusahaan.',
   },
 ]
 
@@ -156,6 +156,16 @@ export const clients: readonly string[] = [
   'PT Krakatau Samudera Solusi',
 ]
 
+export const chapters = {
+  about: { number: '01', label: 'Perusahaan' },
+  fleet: { number: '02', label: 'Armada' },
+  services: { number: '03', label: 'Layanan' },
+  process: { number: '04', label: 'Cara kerja' },
+  context: { number: '05', label: 'Konteks' },
+  clients: { number: '06', label: 'Klien' },
+  contact: { number: '07', label: 'Kontak' },
+} as const
+
 export const content = {
   brand: {
     name: 'Bunga Teratai',
@@ -166,9 +176,11 @@ export const content = {
     cta: 'Hubungi kami',
   },
   hero: {
-    titleLead: 'Berangkat dari Samarinda.',
-    titleAccent: 'Sejak 1994.',
-    subtitle: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear}. Kini kami mengelola ${stats.total} kapal milik sendiri untuk mengangkut batu bara, muatan curah, dan penumpang dari Kalimantan Timur.`,
+    coords: '0°30′S · 117°09′E',
+    location: 'Samarinda, Kalimantan Timur',
+    titleLead: 'Pelayaran yang berangkat',
+    titleAccent: 'dari Samarinda.',
+    subtitle: `PT Bunga Teratai mengelola armada sendiri untuk mengangkut batu bara, muatan curah, dan penumpang. Kami berbasis di Samarinda dan bekerja di jalur Sungai Mahakam sejak ${company.foundedYear}.`,
     ctaQuote: 'Hubungi via WhatsApp',
     ctaAbout: 'Kenali perusahaan',
     mediaSrc: '/images/hero.webp',
@@ -176,6 +188,8 @@ export const content = {
     mediaCaption: 'Kapal penumpang PT Bunga Teratai bertolak dari Parepare. Foto: Tribun Parepare.',
   },
   stats: {
+    eyebrowLeft: 'Ringkasan armada',
+    eyebrowRight: 'Samarinda · Sejak 1994',
     labels: {
       total: 'Total kapal',
       tugboats: 'Tugboat',
@@ -186,13 +200,17 @@ export const content = {
     },
   },
   about: {
-    title: 'Armada dan galangan,',
-    titleAccent: 'dalam satu grup usaha.',
-    body1: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Seiring waktu, armada bertambah dan kini mencakup tugboat, tongkang, kapal penumpang, serta SPOB.`,
+    title: 'Perusahaan pelayaran',
+    titleAccent: 'yang tumbuh dari Samarinda.',
+    body1: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Sejak itu armada bertambah, dari tugboat dan tongkang hingga kapal penumpang dan SPOB.`,
     body2:
-      'Pengiriman bukan hanya soal kapal, tetapi juga kesiapan unit di lapangan. Karena itu perawatan armada ditangani galangan kapal grup, PT Syukur Bersaudara, sehingga pekerjaan di lapangan dan di galangan berjalan dalam satu koordinasi.',
-    factLabel: 'Awal perusahaan',
-    groupLabel: 'Grup usaha',
+      'Pengiriman yang baik dimulai dari kapal yang terawat. Karena itu perawatan armada ditangani galangan kapal grup, PT Syukur Bersaudara, di Samarinda.',
+    facts: [
+      { label: 'Didirikan', value: '1994, Samarinda' },
+      { label: 'Grup usaha', value: 'PT Syukur Bersaudara' },
+      { label: 'Fokus', value: 'Angkutan laut dan penumpang' },
+    ],
+    groupLabel: 'Galangan grup',
     groupLink: 'Kunjungi PT Syukur Bersaudara',
     mediaSrc: '/images/boarding.webp',
     mediaAlt: 'Penumpang naik ke kapal penumpang PT Bunga Teratai melalui tangga di Pelabuhan Samarinda',
@@ -205,17 +223,16 @@ export const content = {
     title: `${stats.total} kapal,`,
     titleAccent: 'dikelola sendiri.',
     intro:
-      'Armada kami terdiri dari empat jenis kapal. Semuanya milik perusahaan dan dirawat di galangan grup.',
+      'Empat jenis kapal bekerja bersama. Seluruhnya milik perusahaan dan dirawat di galangan grup.',
     unitLabel: 'unit',
-    groupsLabel: 'Komposisi armada',
     closing:
-      'Komposisi ini memungkinkan kami melayani pengiriman muatan curah, kebutuhan charter, dan angkutan penumpang dari satu koordinasi. Jenis dan jumlah unit yang tersedia dibahas saat diskusi kebutuhan.',
+      'Komposisi ini membuat kami bisa melayani pengiriman muatan curah, charter armada, dan angkutan penumpang dari satu koordinasi. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
   },
   services: {
     title: 'Empat pekerjaan,',
     titleAccent: 'yang saling menopang.',
     intro:
-      'Tongkang dan tugboat mengangkut muatan. Kapal penumpang melayani rute Samarinda dan Parepare. Galangan grup merawat armada agar tetap bisa beroperasi.',
+      'Tongkang dan tugboat mengangkut muatan. Kapal penumpang melayani rute Samarinda dan Parepare. Galangan grup menjaga armada tetap siap beroperasi.',
   },
   steps: {
     title: 'Dari percakapan pertama',

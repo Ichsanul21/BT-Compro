@@ -6,26 +6,24 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="on-dark relative overflow-hidden bg-navy-950 text-white">
-      <span aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-brand/10" />
-      <div className="shell relative z-10 grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1.2fr]">
+    <footer className="on-dark border-t border-line-dark bg-abyss text-white">
+      <div className="shell grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1.2fr]">
         <div>
-          <p className="flex flex-col leading-none">
-            <span className="text-xl font-bold tracking-[-0.02em]">{content.brand.name}</span>
-            <span className="label-mono mt-1.5 text-[11px] text-steel-300">{content.brand.place}</span>
+          <p className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-brand" />
+            <span className="text-lg font-semibold tracking-[-0.02em] text-white">{content.brand.name}</span>
           </p>
-          <p className="mt-5 max-w-[34ch] text-[15px] leading-[1.6] text-steel-300">{content.footer.tagline}</p>
-          <p className="mt-6 text-xs leading-[1.6] text-steel-300">{content.footer.credit}</p>
+          <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-steel-300">{content.footer.tagline}</p>
         </div>
 
         <nav aria-label="Navigasi footer">
-          <p className="label-mono text-steel-300">{content.footer.navLabel}</p>
-          <ul className="mt-4 flex flex-col gap-2.5">
+          <p className="chapter-label text-steel-300">{content.footer.navLabel}</p>
+          <ul className="mt-4 flex flex-col">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="inline-flex min-h-11 items-center text-sm text-paper transition-colors hover:text-red-on-dark"
+                  className="inline-flex min-h-11 items-center text-sm text-steel-300 transition-colors hover:text-white"
                 >
                   {item.label}
                 </a>
@@ -35,8 +33,8 @@ export function Footer() {
         </nav>
 
         <div>
-          <p className="label-mono text-steel-300">{content.footer.contactLabel}</p>
-          <address className="mt-4 text-sm leading-[1.7] text-paper not-italic">
+          <p className="chapter-label text-steel-300">{content.footer.contactLabel}</p>
+          <address className="mt-4 text-sm leading-[1.75] text-steel-300 not-italic">
             {company.legalName}
             <br />
             {company.address.street}
@@ -45,13 +43,16 @@ export function Footer() {
             <br />
             {company.address.region} {company.address.postalCode}
           </address>
+          <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-steel-300 uppercase">
+            {company.coordinates.lat.toFixed(4)}°, {company.coordinates.lng.toFixed(4)}°
+          </p>
           {waDefault ? (
-            <p className="mt-4">
+            <p className="mt-2">
               <a
                 href={waDefault}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-red-on-dark underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-white transition-colors hover:text-red-on-dark"
               >
                 WhatsApp {content.contact.whatsappDisplay}
               </a>
@@ -59,12 +60,13 @@ export function Footer() {
           ) : null}
         </div>
       </div>
+
       <div className="border-t border-line-dark">
-        <div className="shell flex flex-col gap-2 py-5 text-xs text-steel-300 sm:flex-row sm:justify-between">
+        <div className="shell flex flex-col gap-2 py-5 font-mono text-[10px] tracking-[0.08em] text-steel-300 uppercase sm:flex-row sm:justify-between">
           <p>
             © {year} {company.legalName}
           </p>
-          <p>{company.address.region}</p>
+          <p>{content.footer.credit}</p>
         </div>
       </div>
     </footer>
