@@ -7,11 +7,6 @@ export function Context() {
 
   return (
     <section id="lapangan" className="relative overflow-hidden bg-cream text-ink">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-lemonade"
-      />
-
       <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16">
         <div>
           <SectionHeading title={copy.title} titleAccent={copy.titleAccent} />
@@ -24,7 +19,7 @@ export function Context() {
         <div className="relative flex flex-col items-start lg:items-center">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-2 right-0 h-44 w-44 rounded-full border-2 border-punchy/35 sm:h-56 sm:w-56"
+            className="pointer-events-none absolute top-0 right-2 h-32 w-32 rounded-full border-2 border-punchy/35 sm:h-44 sm:w-44"
           />
           <p className="relative text-[clamp(4.6rem,10vw,8.4rem)] leading-[0.82] font-semibold tracking-[-0.05em] text-punchy">
             {copy.statValue}

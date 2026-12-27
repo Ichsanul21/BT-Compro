@@ -14,7 +14,7 @@ export function Contact() {
     <section id="kontak" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-6rem] bottom-36 h-80 w-80 rounded-full bg-lemonade/50 sm:h-96 sm:w-96"
+        className="pointer-events-none absolute right-[-6rem] bottom-36 hidden h-80 w-80 rounded-full bg-lemonade/50 xl:block xl:h-96 xl:w-96"
       />
       <span
         aria-hidden="true"

@@ -9,11 +9,7 @@ export function Fleet() {
     <section id="armada" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 -right-32 h-[420px] w-[420px] rounded-full border-2 border-cherry/15"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-lemonade/50"
+        className="pointer-events-none absolute top-20 -right-32 hidden h-80 w-80 rounded-full border-2 border-cherry/15 lg:block"
       />
 
       <div className="shell relative z-10 pt-20 pb-40 md:pt-24 md:pb-48">

@@ -11,7 +11,7 @@ export function About() {
     <section id="tentang" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 -right-24 h-72 w-72 rounded-full bg-lemonade sm:h-96 sm:w-96"
+        className="pointer-events-none absolute top-24 -right-24 hidden h-96 w-96 rounded-full bg-lemonade lg:block"
       />
 
       <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
