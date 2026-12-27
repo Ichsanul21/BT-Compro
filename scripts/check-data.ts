@@ -106,5 +106,10 @@ for (const vesselName of ['tb syukur', 'bg syukur', 'prince soya', 'tata armada'
   assert.ok(!lowerText.includes(vesselName), `nama kapal per unit muncul di copy: ${vesselName}`)
 }
 assert.ok(!/\b(ISM|ISO)\b/.test(allText), 'teks terlarang muncul: ISM atau ISO')
+assert.ok(!/\bmaka\b/i.test(allText), 'pola kalimat "dengan ..., maka ..." tidak boleh dipakai')
+assert.ok(
+  !/\bdengan\b[^.]*\b(maka|sehingga|agar|supaya|lalu)\b/i.test(allText),
+  'pola kalimat "dengan ..., maka/sehingga/agar ..." tidak boleh dipakai',
+)
 
 console.log('DATA OK: 39 kapal, 6 template WhatsApp, konten lolos guardrail.')

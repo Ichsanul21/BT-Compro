@@ -57,7 +57,7 @@ export const services: readonly ServiceItem[] = [
   {
     id: 'passenger',
     title: 'Kapal penumpang Samarinda dan Parepare',
-    body: 'Kapal penumpang kami melayani rute Samarinda ke Parepare. Salah satunya berjenis Ro-Ro dengan panjang sekitar 97 meter dan lebar 14 meter.',
+    body: 'Kapal penumpang kami melayani rute Samarinda ke Parepare. Salah satunya berjenis Ro-Ro, panjang sekitar 97 meter dan lebar 14 meter.',
   },
   {
     id: 'shipyard',
@@ -130,7 +130,7 @@ export const charterSteps: readonly CharterStep[] = [
   {
     number: '02',
     title: 'Penawaran',
-    body: 'Kebutuhan armada dihitung, lalu penawaran dikirim secara tertulis.',
+    body: 'Kami menghitung kebutuhan armada. Penawaran dikirim secara tertulis.',
   },
   {
     number: '03',
@@ -184,9 +184,9 @@ export const content = {
   about: {
     title: 'Berawal dari Samarinda,',
     titleAccent: 'tumbuh bersama sungai.',
-    body1: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Seiring waktu, armada bertambah dan pekerjaan kami meluas: mengangkut batu bara dan muatan curah, melayani penumpang, hingga merawat kapal sendiri.`,
+    body1: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Armada kami bertambah dan pekerjaan meluas ke angkutan batu bara, muatan curah, kapal penumpang, dan perawatan kapal sendiri.`,
     body2:
-      'Perawatan kapal ditangani galangan PT Syukur Bersaudara, bagian dari grup yang sama. Bagi kami, kapal yang terawat adalah awal dari pengiriman yang bisa diandalkan.',
+      'Perawatan kapal ditangani galangan PT Syukur Bersaudara, bagian dari grup yang sama. Galangan tersebut melayani perawatan dan perbaikan armada kami.',
     pills: ['Berdiri 1994', 'Samarinda, Kaltim', 'Grup PT Syukur Bersaudara'],
     groupLink: 'Kunjungi PT Syukur Bersaudara',
     mediaSrc: '/images/tug-docking.webp',
@@ -202,7 +202,7 @@ export const content = {
       'Armada kami terdiri dari empat jenis kapal. Semuanya milik perusahaan dan dirawat di galangan grup.',
     unitLabel: 'unit',
     closing:
-      'Komposisi ini membuat kami bisa melayani pengiriman muatan curah, charter armada, dan angkutan penumpang dari satu koordinasi. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
+      'Kami melayani pengiriman muatan curah, charter armada, dan angkutan penumpang dari satu koordinasi. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
   },
   services: {
     title: 'Yang kami kerjakan,',
@@ -227,7 +227,7 @@ export const content = {
     body1:
       'Sungai Mahakam adalah jalur utama pengangkutan batu bara dari pedalaman Kalimantan Timur menuju pelabuhan. Arus, pasang surut, dan pendangkalan di muara ikut menentukan waktu keberangkatan yang aman.',
     body2:
-      'Pengalaman di sungai ini membentuk cara kami bekerja. Waktu keberangkatan dapat disesuaikan dengan kondisi air, dan armada dirawat lewat galangan grup agar siap saat jadwal tiba.',
+      'Pengalaman di sungai ini membentuk cara kami bekerja. Kami menyesuaikan waktu keberangkatan mengikuti kondisi air. Perawatan armada dilakukan di galangan grup.',
     statValue: '±200',
     statLabel: 'pergerakan kapal per hari di Sungai Mahakam',
     statSource: 'Sumber: Kaltim Kece, September 2025.',
@@ -241,7 +241,7 @@ export const content = {
     title: 'Mari bicara soal',
     titleAccent: 'pengiriman Anda.',
     intro:
-      'Ceritakan jenis muatan, rute, atau kebutuhan kapal. Pilih topik di bawah dan WhatsApp akan terbuka dengan pesan yang sudah kami siapkan. Anda dapat mengubahnya sebelum mengirim. Tidak ada data yang dikirim atau disimpan di situs ini.',
+      'Ceritakan jenis muatan, rute, atau kebutuhan kapal. Pilih topik di bawah. WhatsApp terbuka berisi pesan yang sudah kami siapkan. Pesan itu bisa diubah sebelum dikirim. Tidak ada data yang dikirim atau disimpan di situs ini.',
     addressLabel: 'Kantor',
     whatsappLabel: 'WhatsApp',
     needsLabel: 'Pilih topik pembicaraan',
