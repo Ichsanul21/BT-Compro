@@ -67,13 +67,14 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 
 ### Desain
 
-- Bahasa visual mengikuti deck referensi `C:\Users\Shifted\Downloads\9de20e659cbaea92c767bb601fc0a5c8.jpg`: kartu slide membulat besar di atas kanvas paper, kartu putih dan navy bergantian, lingkaran/blob merah dan navy, ghost word raksasa di belakang judul, tombol pill, lingkaran merah berisi panah, lingkaran nomor langkah, foto arch. Detail di `docs/DESIGN.md`.
+- Ini situs web sungguhan bergaya editorial industrial, bukan presentasi atau tumpukan kartu slide. DNA visual dari deck referensi `C:\Users\Shifted\Downloads\9de20e659cbaea92c767bb601fc0a5c8.jpg` dipakai sebagai aksen: palet navy dan merah, judul uppercase tebal dengan kata aksen merah, foto berbentuk arch, lencana lingkaran, tombol pill, dan lingkaran nomor langkah. Detail di `docs/DESIGN.md`.
+- Section mengalir full-bleed dengan latar bergantian: paper, navy, putih, merah. Tanpa ghost word, tanpa kartu slide membulat raksasa, tanpa kicker eyebrow di atas judul.
 - Token warna hanya dari `docs/DESIGN.md`, didefinisikan di `@theme` `src/index.css`.
 - `#f40001` (`brand`) untuk teks besar minimal 24px, angka besar, garis, ikon di lingkaran merah, dan bentuk dekoratif. Bukan untuk teks kecil di latar terang.
-- `#c50000` (`brand-strong`) untuk teks kecil, link, tombol, dan lingkaran statistik berteks putih di latar terang. `#ff9b9b` untuk teks kecil merah di latar gelap.
+- `#c50000` (`brand-strong`) untuk teks kecil, link, tombol, dan latar section kontak. `#ff9b9b` untuk teks kecil merah di latar gelap.
 - Tanpa WebGL, 3D, video autoplay, atau library animasi.
-- Radius: kartu `2rem` sampai `2.5rem`, tombol/pill/badge `rounded-full`, baris armada `1.4rem`. Wajib memakai kelas `.card-slide`, `.card-dark`, `.ghost-word`, `.arrow-dot` yang sudah ada.
-- Bayangan hanya `var(--shadow-card)` untuk kartu slide. Tanpa gradient dekoratif, glow, glassmorphism, atau grid background.
+- Radius: pill untuk tombol, label, dan filter; panel/ foto `1.5rem` sampai `2rem`; foto arch `rounded-t-[11rem]`. Tanpa bayangan berlapis; hanya `var(--shadow-panel)` untuk panel daftar armada, peta, dan kartu alamat.
+- Daftar armada wajib memakai `.fleet-scroll`: tinggi tetap 365px, menampilkan 5 baris sekaligus, sisanya digulir di dalam panel, dan wadah bisa difokus keyboard.
 - Blob merah solid tidak boleh berada di belakang teks kecil. Pastikan kontras tetap lolos AA dan cek dengan Lighthouse.
 - Tanpa font di luar Plus Jakarta Sans dan JetBrains Mono.
 

@@ -141,7 +141,7 @@ export const content = {
     kicker: `Pelayaran Samarinda sejak ${company.foundedYear}`,
     titleLead: 'Tongkang bergerak.',
     titleAccent: 'Muatan sampai.',
-    subtitle: `Charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam. Armada ${stats.total} kapal milik sendiri, dikelola sejak ${company.foundedYear}.`,
+    subtitle: `Sejak ${company.foundedYear}, PT Bunga Teratai melayani charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam. Armada ${stats.total} kapal milik sendiri.`,
     ctaQuote: 'Minta penawaran',
     ctaFleet: 'Lihat armada',
     mediaSrc: '/images/hero.webp',

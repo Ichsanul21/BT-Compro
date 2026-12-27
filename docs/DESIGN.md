@@ -1,6 +1,6 @@
 # Desain: Company Profile PT Bunga Teratai
 
-Status: arah visual mengikuti referensi deck `C:\Users\Shifted\Downloads\9de20e659cbaea92c767bb601fc0a5c8.jpg` ("Corporate Business Presentation"), dengan section disesuaikan dengan konten PT Bunga Teratai. Stack mengikuti `D:\ICHSAN\Prototype\compro-sb`.
+Status: situs web editorial industrial dengan DNA visual dari deck referensi `C:\Users\Shifted\Downloads\9de20e659cbaea92c767bb601fc0a5c8.jpg`. Referensi dipakai untuk palet, tipografi, dan aksen bentuk, bukan untuk meniru tata letak slide. Stack mengikuti `D:\ICHSAN\Prototype\compro-sb`.
 Tanggal: 2026-12-27.
 
 ## Ringkasan
@@ -21,7 +21,7 @@ Situs statis murni, bahasa Indonesia, tanpa backend dan tanpa input pengunjung.
 - Primer: klien charter B2B dan calon klien B2B (tambang, logistik, perdagangan batu bara dan curah).
 - Sekunder: mitra galangan, kandidat kerja, penumpang yang mencari informasi rute.
 - Tujuan utama: pengunjung memahami kapasitas armada dan membuka WhatsApp dengan template permintaan penawaran.
-- Ukuran sukses: halaman armada dilihat, filter armada dipakai, tombol WhatsApp diklik.
+- Ukuran sukses: daftar armada dibuka dan digulir, filter armada dipakai, tombol WhatsApp diklik.
 
 ## Non-goals
 
@@ -32,25 +32,17 @@ Situs statis murni, bahasa Indonesia, tanpa backend dan tanpa input pengunjung.
 - Tanpa angka keuangan.
 - Tanpa klaim sertifikasi yang belum diverifikasi.
 
-## Pendekatan yang dipertimbangkan
-
-- A. Slide-deck web (dipilih). Bahasa visual deck presentasi korporat: kartu slide membulat, navy dan merah, lingkaran angka, ghost word, tombol pill. "Wah" dari komposisi dan tipografi, tetap ringan.
-- B. Cinematic scroll video. Hero video drone Mahakam. Dampak filmis, tapi biaya produksi naik dan mobile berat.
-- C. Hybrid 3D interaktif. Paling dekat ke situs maritim Awwwards. Ukuran 5 sampai 10 MB, keluar dari syarat ringan. Ditolak.
-
 ## Arah desain
 
-Reading this as: B2B charter company profile for mining and logistics buyers, dalam bahasa visual corporate presentation deck (kartu slide putih dan navy di atas kanvas paper), dial ENERGY 2 / RHYTHM 3 / MOTION 2.
+Reading this as: B2B charter company profile for mining and logistics buyers, sebagai situs web editorial industrial dengan palet navy, merah, dan paper serta aksen bentuk dari deck referensi, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
 
-- ENERGY 2: percaya diri, tidak kalem, tidak liar.
-- RHYTHM 3: tiap section punya komposisi sendiri: kartu putih, kartu navy, panel navy di dalam kartu putih, pita marquee, dan penutup dengan lingkaran merah.
-- MOTION 2: reveal headline dan angka, marquee nama armada, hover baris armada. Tanpa koreografi berat.
+- ENERGY 2: percaya diri, berani di judul, tidak kalem, tidak liar.
+- RHYTHM 3: section full-bleed berganti latar dan komposisi: hero split, pita angka navy, daftar layanan dua kolom, pita proses navy, panel armada, peta, band klien, tentang split, penutup merah.
+- MOTION 2: reveal judul dan angka, ticker nama kapal tipis, hover baris armada. Tanpa koreografi berat.
 
-Referensi utama (wajib diikuti bahasa visualnya):
+Yang diambil dari referensi deck: palet navy gelap dengan aksen merah, judul uppercase tebal dengan kata aksen merah, tombol pill, panah di dalam lingkaran merah, foto berbentuk arch, lencana lingkaran, dan langkah proses bernomor di lingkaran dengan garis putus-putus.
 
-- `C:\Users\Shifted\Downloads\9de20e659cbaea92c767bb601fc0a5c8.jpg`: deck "Corporate Business Presentation". Ciri yang diambil: latar white/paper dengan kartu membulat besar, bidang navy gelap, bidang merah/coral solid dan setengah lingkaran, kartu angka dengan lingkaran berwarna, proses bernomor di lingkaran navy dengan garis merah putus-putus, judul uppercase tebal dengan kata aksen merah, ghost word raksasa di belakang judul, tombol pill, lingkaran merah berisi panah, foto berbentuk lengkung/arch, panel penutup navy berbentuk kapsul dengan latar merah.
-
-Referensi pendukung: Terminal Industries, SeaHawk Maritime, Olympic Subsea, Oris Maritime (Awwwards), syukurbersaudara.id dan compro-sb (kesinambungan warna dan stack dengan grup).
+Yang tidak diambil: kartu slide membulat besar yang ditumpuk di atas kanvas, ghost word di belakang judul, kicker kecil di atas judul, dan section yang terasa seperti halaman presentasi.
 
 ## Token warna
 
@@ -58,116 +50,126 @@ Definisi di `@theme` pada `src/index.css`.
 
 | Token Tailwind | Nilai | Pakai | Kontras |
 |---|---|---|---|
-| `--color-navy-950` | `#07101f` | Kartu navy, footer, lingkaran angka | - |
-| `--color-navy-900` | `#0f172a` | Teks utama, kartu navy bagian dalam | 16,8:1 dengan paper |
-| `--color-navy-800` | `#1e293b` | Bidang daratan di peta SVG | - |
-| `--color-paper` | `#f3f0ea` | Latar kanvas halaman, panel hero | - |
-| `--color-paper-raised` | `#faf8f4` | Baris armada terbuka, kartu inner | - |
-| `--color-white` | `#ffffff` | Kartu slide putih, teks di atas merah/navy | - |
+| `--color-navy-950` | `#07101f` | Pita stats, pita proses, peta, kartu alamat, footer | - |
+| `--color-navy-900` | `#0f172a` | Teks utama, border tombol sekunder | 16,8:1 dengan paper |
+| `--color-navy-800` | `#1e293b` | Bidang daratan peta, lingkaran langkah | - |
+| `--color-paper` | `#f3f0ea` | Latar hero, section armada, tentang | - |
+| `--color-paper-raised` | `#faf8f4` | Baris hover, header tabel armada | - |
+| `--color-white` | `#ffffff` | Latar section terang, teks di atas navy/merah | - |
 | `--color-steel-600` | `#475569` | Teks sekunder di latar terang | 6,7:1 di paper |
 | `--color-steel-300` | `#cbd5e1` | Teks sekunder di latar navy | di atas 10:1 di navy |
-| `--color-steel-200` | `#e2e8f0` | Pendukung | - |
-| `--color-brand` | `#f40001` | Kata aksen judul besar (min 24px), angka besar, garis, ikon di dalam lingkaran merah, bentuk dekoratif (lingkaran, blob) | 3,8:1 di paper, 4,4:1 di navy |
-| `--color-brand-strong` | `#c50000` | Tombol utama, teks kecil dan link di latar terang, lingkaran statistik merah (dengan teks putih), badge angka di latar navy | 5,5:1 di paper, 6,2:1 di putih |
-| `--color-brand-dark` | `#9c0000` | Hover tombol merah | 7,7:1 di paper |
-| `--color-brand-soft` | `#fff1f1` | Latar pill tipe kapal, hover nav, blob lembut | - |
+| `--color-brand` | `#f40001` | Kata aksen judul besar (min 24px), angka besar, garis, ikon di lingkaran merah, bentuk dekoratif | 3,8:1 di paper, 4,4:1 di navy |
+| `--color-brand-strong` | `#c50000` | Tombol utama, link dan teks kecil merah di latar terang, latar section kontak, lencana | 5,5:1 di paper, 6,2:1 dengan putih |
+| `--color-brand-dark` | `#9c0000` | Hover tombol merah dan link | 7,7:1 di paper |
+| `--color-brand-soft` | `#fff1f1` | Hover nav, blob lembut, label di section merah | - |
 | `--color-red-on-dark` | `#ff9b9b` | Teks kecil merah di latar navy | 9,5:1 di navy |
 | `--color-line` | `rgba(7,16,31,0.14)` | Garis pemisah di terang | - |
 | `--color-line-dark` | `rgba(243,240,234,0.18)` | Garis pemisah di gelap | - |
-| `--shadow-card` | `0 30px 80px -48px rgba(7,16,31,.45), 0 8px 24px -16px rgba(7,16,31,.18)` | Bayangan kartu slide | - |
+| `--shadow-panel` | `0 24px 60px -40px rgba(7,16,31,.38)` | Panel daftar armada, peta, kartu alamat | - |
 
 Aturan:
 
-- `#f40001` tidak pernah untuk teks kecil di latar terang. Teks putih di atas merah memakai `brand-strong` (6,2:1). Teks putih di atas `brand` hanya boleh untuk elemen dekoratif tanpa teks kecil.
+- `#f40001` tidak pernah untuk teks kecil di latar terang. Teks putih di atas merah memakai `brand-strong` (6,2:1). Teks navy di atas `brand-strong` hanya untuk judul besar (3,1:1).
 - Tombol utama: latar `brand-strong`, teks putih, pill. Hover `brand-dark`.
-- Lingkaran statistik selang-seling `navy-950` dan `brand-strong`, teks putih/paper.
-- Blob dekoratif solid merah tidak boleh berada di belakang teks kecil. Bila bertabrakan dengan teks, sembunyikan di mobile atau pindahkan ke area kosong/tertutup kartu opaque.
+- Di section merah (`bg-brand-strong`), tombol memakai `.btn-light` (putih, teks navy).
+- Blob dekoratif tidak boleh berada di belakang teks kecil. Bila mengganggu, sembunyikan di mobile atau pindahkan ke area kosong.
 - Fokus keyboard: outline 2px solid `brand-strong` di latar terang, `red-on-dark` di latar gelap lewat kelas `on-dark`, offset 2px.
-- Tanpa warna di luar token di atas.
 
 ## Tipografi
 
 Plus Jakarta Sans untuk display dan body, JetBrains Mono untuk label data dan angka kecil. Keduanya variable font self-host lewat `@fontsource-variable`.
 
-- Display H1: Plus Jakarta Sans, weight 800, uppercase, letter-spacing -0.04em, `clamp(2.5rem, 6.4vw, 5.4rem)`, line-height 0.93. Kata aksen baris kedua `brand`.
-- H2 section: weight 800, uppercase, letter-spacing -0.035em, `clamp(2rem, 4.8vw, 4rem)`, line-height 0.98. Baris aksen `brand`.
+- Display H1: Plus Jakarta Sans, weight 800, uppercase, letter-spacing -0.04em, `clamp(2.6rem, 6vw, 5rem)`, line-height 0.94. Baris kedua `brand`.
+- H2 section: weight 800, uppercase, letter-spacing -0.035em, `clamp(2rem, 4.6vw, 3.9rem)`, line-height 0.98, `text-balance`. Kata aksen `brand` (atau `navy-950` di section merah).
 - H3: weight 700, `clamp(1.15rem, 2vw, 1.5rem)`.
-- Body: 15 sampai 17px, line-height 1.6 sampai 1.7, maksimal 62ch.
-- Label data: JetBrains Mono, 11 sampai 13px, weight 500, disertai titik merah 8px di kicker section.
-- Ghost word: Plus Jakarta Sans weight 800, uppercase, ukuran `clamp(4.5rem, 15vw, 12rem)`, warna `navy-900/5` di kartu putih dan `paper/5` di kartu navy, `aria-hidden="true"`, di belakang judul.
+- Body: 15 sampai 17px, line-height 1.6 sampai 1.7, maksimal 60ch.
+- Label data: JetBrains Mono, 11 sampai 13px, weight 500. Di pita navy boleh uppercase dengan tracking 0,08em untuk label stat.
+- Tanpa kicker atau eyebrow di atas judul section. Judul harus menjelaskan section dengan sendirinya.
 - Nama kapal ditulis uppercase karena nama properti kapal.
 
 ## Tata letak dan bentuk
 
-- Kanvas halaman `--color-paper`. Konten dalam `.shell` maksimal 1320px dengan gutter `clamp(20px, 4vw, 48px)`.
-- Setiap section adalah kartu slide di dalam shell dengan jarak vertikal `py-5 md:py-6`, sudut `2.5rem`, dan `--shadow-card`. Varian: `.card-slide` (putih) dan `.card-dark` (navy-950). Hero memakai kartu sendiri dengan foto di kiri dan panel paper di kanan.
-- Radius: kartu `2rem` sampai `2.5rem`, panel kapsul `3.5rem`, tombol/pill/badge/lingkaran `rounded-full`, baris armada `1.4rem`, foto about arch `rounded-t-[7rem] rounded-b-[2rem]`.
-- Motif berulang: lingkaran merah dekoratif di sudut kartu, blob `brand-soft`, lingkaran/ring navy, nomor di dalam lingkaran, panah di dalam lingkaran merah (`.arrow-dot`), garis pemisah 1px, dashed line merah pada alur charter.
-- Tombol: pill, tinggi minimal 48px, teks 15px weight 600. Varian utama (merah solid), sekunder (outline navy di putih), terbalik (outline paper di navy; hover paper).
-- Navbar: sticky, putih, border bawah 1px, tinggi 64px mobile dan 76px desktop. Wordmark teks "Bunga Teratai" dengan titik merah di kiri. Link nav berbentuk pill hover `brand-soft`. CTA pill merah. Tanpa logo vektor sampai klien memberi file resmi.
-- Tanpa ikon dekoratif. Ikon Lucide hanya untuk menu mobile, WhatsApp, chevron expand, dan panah tautan luar.
-- Footer: navy-950 dengan sudut atas `2.5rem`, blob dekoratif tipis, tiga blok (identitas, navigasi, alamat dan kanal terverifikasi).
+- Section full-bleed, tanpa kartu slide membulat dan tanpa celah antar-section. Gutter konten `.shell` maksimal 1280px dengan `px-5 sm:px-8 lg:px-12`.
+- Padding vertikal section `py-20 md:py-28`; pita stats dan band klien lebih rapat.
+- Urutan latar: hero paper, stats navy, layanan putih, proses navy, armada paper, ticker navy, rute putih, klien putih dengan border atas-bawah, tentang paper, kontak merah, footer navy.
+- Radius: tombol, filter, dan label `rounded-full`; panel daftar armada, peta, kartu alamat, kartu grup `1.5rem` sampai `2rem`; foto arch `rounded-t-[11rem] rounded-b-[2rem]`.
+- Bayangan hanya `var(--shadow-panel)` pada panel utama (daftar armada, peta, kartu alamat).
+- Motif berulang: lingkaran merah dekoratif di sudut komposisi hero dan tentang, lencana lingkaran "39 kapal" di atas foto hero, panah di lingkaran merah di samping tombol sekunder, garis merah di bawah judul hero, titik merah kecil pada daftar, dan lingkaran nomor langkah.
+- Navbar: sticky, putih, border bawah 1px, tinggi 64px mobile dan 76px desktop. Wordmark teks "Bunga Teratai" dengan titik merah di kiri. Link nav pill hover `brand-soft`. CTA pill merah. Tanpa logo vektor sampai klien memberi file resmi.
+- Footer: navy-950 penuh, tiga blok (identitas, navigasi, alamat dan kanal terverifikasi), lingkaran dekoratif tipis di sudut.
 - Tanpa gradient dekoratif, glassmorphism, atau grid background.
 
 ## Struktur halaman (satu halaman, anchor)
 
 Navbar berisi: Beranda (`#beranda`), Layanan (`#layanan`), Armada (`#armada`), Rute (`#rute`), Tentang (`#tentang`), Kontak (`#kontak`), plus CTA "Minta penawaran" ke WhatsApp template default. Jika nomor WhatsApp belum terverifikasi, CTA diarahkan ke `#kontak`.
 
-### Hero `#beranda` (kartu cover)
+### Hero `#beranda`
 
-- Kartu membulat `2.5rem`: kiri foto KM Prince Soya memenuhi tinggi kolom (min 260px mobile, 680px desktop) dengan chip kredit putih di bawah; kanan panel paper dengan sudut kiri atas `3.5rem` di desktop, lingkaran merah di kanan atas (disembunyikan di bawah 640px), dan blob `brand-soft` di kiri bawah.
-- H1 uppercase dua baris, baris kedua `brand`. Kicker mono bertitik merah, garis merah, paragraf singkat, CTA pill merah "Minta penawaran" dan pill outline "Lihat armada" dengan panah dalam lingkaran merah.
+- Full-bleed latar paper dengan blob `brand-soft` besar di kanan atas (terpotong rapi oleh section).
+- Grid dua kolom di desktop. Kiri: H1 uppercase dua baris dengan baris kedua `brand`, garis merah, paragraf pembuka ("Sejak 1994, PT Bunga Teratai melayani..."), CTA pill merah "Minta penawaran" dan pill outline "Lihat armada" dengan panah di lingkaran merah.
+- Kanan: foto KM Prince Soya berbentuk arch (`rounded-t-[11rem]`), lingkaran merah solid di belakang sudut kanan atas, ring `brand/25` di sudut kiri bawah, dan lencana lingkaran merah di atas foto berisi "39 kapal". Caption kredit kecil di bawah foto.
+- Mobile: satu kolom, teks dulu, lalu foto arch.
 
-### StatsStrip (kartu putih)
+### StatsStrip (pita navy)
 
-- Kartu putih, heading center dengan ghost word `ANGKA`.
-- Enam lingkaran selang-seling navy dan merah: total kapal, tugboat, tongkang, kapal penumpang, SPOB, tahun berdiri. Angka besar di dalam lingkaran, label mono di bawahnya (`<dt>` sebelum `<dd>`, urutan visual dibalik dengan `flex-col-reverse`). Angka dari `getFleetStats()`.
+- Pita full-bleed navy-950 dengan blob merah tipis di kanan atas.
+- Enam angka: total kapal, tugboat, tongkang, kapal penumpang, SPOB, tahun berdiri. Angka besar tabular, total memakai `brand`, lainnya putih. Label mono steel-300 di bawah. Di desktop ada garis pemisah vertikal antar-sel.
+- Nilai dari `getFleetStats()` dan `company.foundedYear`. `<dt>` sebelum `<dd>`, urutan visual dibalik dengan `flex-col-reverse`.
 
-### Layanan `#layanan` (kartu putih)
+### Layanan `#layanan`
 
-- Kartu putih, ghost word `LAYANAN`, judul dua warna.
-- Empat layanan dalam grid 2 kolom. Tiap item: lingkaran merah `.arrow-dot` berisi chevron navy, nomor mono, judul bold, deskripsi. Tautan galangan dengan panah luar. Layanan belum terverifikasi tidak dirender.
+- Full-bleed putih. Dua kolom: kiri judul dan intro (sticky di desktop), kanan daftar empat layanan dengan garis pemisah 1px.
+- Tiap item: judul bold, titik merah kecil di kanan, deskripsi, dan tautan luar galangan dengan panah. Tanpa nomor urut dan tanpa kartu.
+- Layanan belum terverifikasi tidak dirender.
 
-### Alur charter (kartu navy)
+### Alur charter (pita navy)
 
-- Kartu navy (`card-dark`) dengan ghost word `ALUR`.
-- Empat langkah: lingkaran navy-900 berbingkai kertas dengan nomor merah besar, dihubungkan garis merah putus-putus di desktop. Judul paper, deskripsi steel-300.
+- Full-bleed navy-950 dengan blob merah tipis di kanan bawah.
+- Judul dan intro di atas. Empat langkah dalam grid: lingkaran navy-800 bergaris dengan nomor merah besar, dihubungkan garis merah putus-putus di desktop. Judul putih, deskripsi steel-300.
 - CTA pill merah "Kirim kebutuhan charter".
 
-### Armada `#armada` (kartu putih)
+### Armada `#armada`
 
-- Kartu putih, ghost word `ARMADA`, judul dari `getFleetStats()`.
-- Marquee nama armada di dalam pita navy `rounded-[2rem]`, titik merah di antara nama, jeda saat hover, berhenti saat reduced motion.
-- Filter pill: Semua, Tugboat, Tongkang, Kapal penumpang, SPOB. Tombol asli dengan `aria-pressed`, state React, tanpa URL query. Label jumlah `aria-live`.
-- Daftar armada: tiap kapal satu baris kartu `rounded-[1.4rem]` berborder dengan `<details>`. Ringkasan desktop: nama kapital, pill tipe (latar `brand-soft`, teks `brand-strong`), GT, tahun, daya, chevron. Isi terbuka: Jenis, Dibuat, Mesin, Daya. Tongkang berdaya "Tidak bermesin".
-- Catatan dimensi menyusul setelah verifikasi. Tanpa kolom pencarian.
+- Full-bleed paper. Judul dari `getFleetStats()`.
+- Baris alat: filter pill (Semua, Tugboat, Tongkang, Kapal penumpang, SPOB) dengan `aria-pressed`, dan label jumlah `aria-live`.
+- Panel putih `rounded-[1.5rem]` dengan bayangan `--shadow-panel` dan border. Header kolom desktop: Kapal, Jenis, GT, Tahun, Daya.
+- **Daftar dapat digulir di dalam panel** (`.fleet-scroll`): tinggi 365px, menampilkan tepat 5 baris sekaligus, baris 72px, sisanya digulir. Scrollbar bergaya navy di track paper. Wadah `tabIndex={0}`, `role="region"`, berlabel, dan mereset `scrollTop` saat filter berubah.
+- Tiap kapal adalah `<details>` dengan ringkasan 72px: nama uppercase, jenis, GT, tahun, daya, chevron. Mobile menampilkan nama plus baris mono jenis, GT, tahun. Isi terbuka: Jenis, Dibuat, Mesin, Daya. Tongkang berdaya "Tidak bermesin".
+- Keterangan di bawah panel: daftar menampilkan 5 kapal sekaligus dan bisa digulir untuk melihat 39 kapal; catatan dimensi menyusul setelah verifikasi. Tanpa kolom pencarian.
 
-### Rute `#rute` (kartu navy)
+### Ticker armada
 
-- Kartu navy dengan ghost word `RUTE`.
-- Peta SVG di dalam panel `rounded-[2rem]` bg navy-900 border `line-dark`; daratan navy-800, rute merah putus-putus dari Samarinda ke delapan pelabuhan, label mono steel-300.
-- Daftar sembilan pelabuhan sebagai pill baris navy-900 dengan lingkaran nomor merah. Catatan peta ilustrasi.
+- Pita navy-950 tipis full-bleed setelah section armada. Nama kapal berjalan horizontal dengan titik merah, jeda saat hover, berhenti saat reduced motion. `aria-hidden="true"`.
 
-### Klien (kartu putih dengan panel navy)
+### Rute `#rute`
 
-- Kartu putih berisi panel navy membulat di kiri (ghost word `KLIEN`, lingkaran merah di sudut) dan lima baris klien di kanan: kartu paper `rounded-[1.4rem]` dengan lingkaran nomor merah. Tanpa logo, tanpa kutipan, tanpa testimoni.
+- Full-bleed putih, dua kolom.
+- Kiri: judul, intro, label "Pelabuhan tercatat", daftar sembilan pelabuhan dalam dua kolom dengan titik merah dan garis 1px, catatan peta ilustrasi.
+- Kanan: panel navy-950 `rounded-[2rem]` berisi peta SVG; daratan navy-800, rute merah putus-putus dari Samarinda, label mono steel-300. Lingkaran `brand-soft` di belakang sudut kanan atas panel.
 
-### Tentang `#tentang` (kartu putih)
+### Klien (band putih)
 
-- Kartu putih dua kolom, ghost word `TENTANG`. Kiri: judul dua warna, dua paragraf, foto `boarding.webp` berbentuk arch (`rounded-t-[7rem] rounded-b-[2rem]`, tinggi 300 sampai 380px) dengan caption kredit.
-- Kanan: panel paper `rounded-[2rem]` berisi tonggak 1994 dengan angka merah besar, bar navy, titik merah. Di bawahnya kartu navy `rounded-[2rem]` untuk grup PT Syukur Bersaudara dengan tautan pill outline dan panah luar.
+- Band putih dengan border atas-bawah, padding lebih rapat.
+- Kiri: judul compact dan intro. Kanan: lima nama klien dalam grid dua kolom dengan titik merah dan garis pemisah. Tanpa logo, tanpa kutipan, tanpa testimoni.
+
+### Tentang `#tentang`
+
+- Full-bleed paper, dua kolom. Mobile: teks dulu, foto di bawah.
+- Kiri (desktop): foto `boarding.webp` berbentuk arch tinggi 380 sampai 580px, lingkaran merah di belakang sudut kiri atas, ring `brand/25` di kanan bawah, caption kredit.
+- Kanan: judul, dua paragraf, blok tonggak 1994 dengan angka merah besar, judul, deskripsi, dan bar navy. Kartu grup putih `rounded-[1.5rem]` berisi PT Syukur Bersaudara dan tautan pill outline.
 - Garis waktu hanya entri terverifikasi.
 
-### Kontak `#kontak` (kartu putih dengan lingkaran merah)
+### Kontak `#kontak`
 
-- Kartu putih `rounded-[2.5rem]`, ghost word `KONTAK`, lingkaran merah solid besar di kanan bawah (tertutup kartu alamat opaque), blob `brand-soft` di kiri atas.
-- Kiri: panel navy kapsul (`rounded-[2.5rem]` mobile, `3.5rem` desktop) berisi label mono dan lima pill WhatsApp per kebutuhan. Tanpa form. Teks menjelaskan tidak ada data yang dikirim atau disimpan.
-- Kanan: kartu alamat paper `rounded-[2.5rem]` berisi alamat resmi dan tautan nomor WhatsApp besar warna `brand-strong`. Telepon/email hanya tampil bila terverifikasi.
+- Full-bleed `brand-strong` (merah kuat) dengan teks putih. Ring navy transparan di kanan atas dan lingkaran navy-950 besar di kanan bawah.
+- Kiri: judul putih dengan kata aksen navy-950, intro putih, label "Pilih kebutuhan", dan lima tombol pill putih (`.btn-light`) per kebutuhan WhatsApp.
+- Kanan: kartu navy-950 `rounded-[2rem]` berisi alamat resmi dan tautan nomor WhatsApp besar putih. Telepon/email hanya tampil bila terverifikasi.
+- Tanpa form. Teks menjelaskan tidak ada data yang dikirim atau disimpan.
 - Bila nomor WhatsApp belum terverifikasi, tombol tidak dirender; tampil teks arahan.
 
 ### Footer
 
-- Navy-950, sudut atas `2.5rem`, blob dekoratif. Tiga blok: identitas, navigasi, alamat dan WhatsApp. Baris hak cipta di bawah garis.
+- Navy-950 penuh, blob merah tipis di kanan atas. Tiga blok: identitas, navigasi, alamat dan WhatsApp. Baris hak cipta di bawah garis.
 
 ## Penutupan input
 
@@ -183,8 +185,8 @@ Semua animasi opsional dan tidak boleh menyembunyikan konten.
 
 - Reveal headline dan angka saat masuk viewport lewat komponen `Reveal` (IntersectionObserver) dan CSS transition. Section lain tampil langsung. Saat `prefers-reduced-motion: reduce`, langsung tampil tanpa transisi. Saat print, reveal dipaksa terlihat.
 - Foto hero: skala halus 1.04 ke 1 saat load.
-- Marquee: 40 detik linear, pause saat hover atau fokus, `animation: none` saat reduced motion.
-- Baris armada: hover border navy, latar paper, chevron berputar saat terbuka.
+- Ticker: 40 detik linear, pause saat hover atau fokus, `animation: none` saat reduced motion.
+- Baris armada: hover latar paper-raised, chevron berputar saat terbuka.
 - Tanpa fade-up pada semua elemen.
 
 ## SEO dan aksesibilitas
@@ -193,10 +195,11 @@ Semua animasi opsional dan tidak boleh menyembunyikan konten.
 - Satu h1, heading tidak melompati level, landmark header, nav, main, footer.
 - Skip link ke `#main-content` jalan pada Tab pertama.
 - Menu mobile: `aria-controls="mobile-menu"`, `aria-expanded`, Escape menutup dan mengembalikan fokus ke tombol, klik tautan menutup menu.
+- Daftar armada dapat difokus keyboard dan digulir dengan keyboard.
 - Gambar wajib `width`, `height`, `alt`. Teks alternatif menjelaskan isi foto.
 - Semua target sentuh minimal 44px (QA memeriksa minimal 40px di desktop dan mobile).
 - `<noscript>` berisi nama perusahaan, alamat, dan tautan WhatsApp.
-- Ghost word dan bentuk dekoratif selalu `aria-hidden="true"` atau `pointer-events-none`.
+- Bentuk dekoratif selalu `aria-hidden="true"` atau `pointer-events-none`.
 
 ## Anggaran performa
 
@@ -213,15 +216,14 @@ Semua animasi opsional dan tidak boleh menyembunyikan konten.
 ## Teknis
 
 - Vite 8, React 19, TypeScript 7, Tailwind CSS v4.
-- `src/App.tsx` menyusun Navbar, section, Footer. Tiap section dibungkus kartu slide di dalam `.shell`.
+- `src/App.tsx` menyusun Navbar, section full-bleed, Footer.
 - Data lokal: `src/data/content.ts`, `src/data/fleet.ts`, `src/data/whatsapp.ts`.
 - `src/data/fleet.ts` mengekspor `fleet` dan `getFleetStats(fleet)`.
 - `src/data/content.ts` menurunkan angka pada copy dari `getFleetStats(fleet)`.
 - `src/data/whatsapp.ts` mengekspor `whatsappNumber` (`6281258070694`), `templates` per kebutuhan, `needOptions`, dan `waLink(number, message)`.
-- Kelas utilitas visual di `src/index.css`: `.card-slide`, `.card-dark`, `.ghost-word`, `.arrow-dot`, `.rule-red`, `.nav-link`, `.btn-primary`, `.btn-secondary`, `.btn-inverse`.
+- Kelas utilitas di `src/index.css`: `.btn-primary`, `.btn-secondary`, `.btn-inverse`, `.btn-light`, `.arrow-dot`, `.nav-link`, `.rule-red`, `.label-mono`, `.fleet-scroll`.
 - `scripts/fetch-assets.mjs` mengunduh kandidat foto, mengonversi ke WebP, dan membuat favicon serta ikon dari inisial teks.
-- `scripts/build-og.mjs` merender `public/og-image.jpg` 1200x630. Perlu dijalankan ulang bila copy/layout OG berubah.
-- `scripts/qa.mjs` berjalan dengan Chrome lokal lewat `playwright-core`.
+- `scripts/qa.mjs` berjalan dengan Chrome lokal lewat `playwright-core`; memeriksa input lockdown, tautan WhatsApp, tinggi dan jumlah baris terlihat pada `.fleet-scroll`, keyboard, overflow, reduced motion, aset, dan anggaran ukuran.
 - Deploy: `npm run build` menghasilkan `dist/` statis. Cloudflare Pages, Vercel, Netlify, atau GitHub Pages. Semua path aset absolut dari root.
 
 ## Batasan konten

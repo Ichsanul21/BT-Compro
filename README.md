@@ -55,6 +55,7 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 
 - Data perusahaan, alamat, layanan, klien, riwayat, dan copy ada di `src/data/content.ts`.
 - Data 39 kapal ada di `src/data/fleet.ts`. Statistik (total, tugboat, tongkang, kapal penumpang, SPOB, tahun) dihitung `getFleetStats()`, tidak ditulis manual di komponen.
+- Daftar armada di section `#armada` memakai panel gulir `.fleet-scroll`: menampilkan 5 baris sekaligus (tinggi 365px), sisanya digulir di dalam daftar.
 - Nomor WhatsApp dan template ada di `src/data/whatsapp.ts`. Salinan resmi template dan status data ada di `docs/CONTENT.md`.
 - Setelah mengubah data: `npm run check:data`, `npm run build`, lalu `npm run qa` dengan dev server berjalan.
 - Jangan menambah data yang berstatus belum terverifikasi di `docs/CONTENT.md`. Tanpa testimoni, tanpa angka keuangan, tanpa klaim sertifikasi.
@@ -80,17 +81,17 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 
 | Metrik | Hasil |
 |---|---|
-| Performance | 100 |
+| Performance | 99 |
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 100 |
-| LCP | 1,5 detik |
-| CLS | 0,002 |
-| TBT | 46 ms |
+| LCP | 0,8 detik |
+| CLS | 0 |
+| TBT | 143 ms |
 | FCP | 0,8 detik |
 | Transfer halaman | 207 KiB |
 
-Ukuran build (gzip untuk teks): JS 77,9 KB, CSS 12,0 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
+Ukuran build (gzip untuk teks): JS 78,0 KB, CSS 12,0 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
 
 ## Deploy
 

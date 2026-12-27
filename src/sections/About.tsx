@@ -7,74 +7,69 @@ export function About() {
   const about = content.about
 
   return (
-    <section id="tentang" className="relative py-5 md:py-6">
-      <div className="shell">
-        <div className="card-slide">
-          <div className="relative z-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
-            <div>
-              <SectionHeading
-                kicker={about.kicker}
-                title={about.title}
-                titleAccent={about.titleAccent}
-                ghost={about.ghost}
-              />
+    <section id="tentang" className="relative overflow-hidden bg-paper py-20 md:py-28">
+      <div className="shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
+        <div className="relative order-2 lg:order-1">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-4 -left-4 h-32 w-32 rounded-full bg-brand sm:h-40 sm:w-40"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-3 -bottom-4 h-24 w-24 rounded-full border-[10px] border-brand/25"
+          />
+          <Media
+            className="relative"
+            src={about.mediaSrc}
+            alt={about.mediaAlt}
+            width={about.mediaWidth}
+            height={about.mediaHeight}
+            caption={about.mediaCaption}
+            imgClassName="h-[380px] w-full rounded-t-[11rem] rounded-b-[2rem] object-cover sm:h-[500px] lg:h-[580px]"
+          />
+        </div>
 
-              <div className="mt-6 space-y-5 text-[17px] leading-[1.7] text-steel-600">
-                <p>{about.body1}</p>
-                <p>{about.body2}</p>
-              </div>
+        <div className="order-1 lg:order-2">
+          <SectionHeading title={about.title} titleAccent={about.titleAccent} />
 
-              <Media
-                className="mt-9"
-                src={about.mediaSrc}
-                alt={about.mediaAlt}
-                width={about.mediaWidth}
-                height={about.mediaHeight}
-                caption={about.mediaCaption}
-                imgClassName="h-[300px] w-full rounded-t-[7rem] rounded-b-[2rem] object-cover sm:h-[380px]"
-              />
-            </div>
+          <div className="mt-6 space-y-5 text-[17px] leading-[1.7] text-steel-600">
+            <p>{about.body1}</p>
+            <p>{about.body2}</p>
+          </div>
 
-            <div className="flex flex-col gap-6 lg:pt-16">
-              <div className="rounded-[2rem] border border-line bg-paper p-6 sm:p-8">
-                <p className="label-mono text-brand-strong">{about.timelineLabel}</p>
-                <ol className="mt-5 flex flex-col gap-6">
-                  {history.map((item) => (
-                    <li key={item.period}>
-                      <div className="flex items-center gap-4">
-                        <span className="text-4xl font-extrabold tracking-[-0.04em] text-brand">{item.period}</span>
-                        <span aria-hidden="true" className="h-2 flex-1 rounded-full bg-navy-950" />
-                        <span aria-hidden="true" className="h-5 w-5 shrink-0 rounded-full bg-brand" />
-                      </div>
-                      <h3 className="mt-4 text-xl font-bold tracking-[-0.02em] text-navy-900">{item.title}</h3>
-                      <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.65] text-steel-600">{item.body}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="on-dark relative overflow-hidden rounded-[2rem] bg-navy-950 p-6 text-paper sm:p-8">
-                <span aria-hidden="true" className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand/25" />
-                <div className="relative z-10">
-                  <p className="label-mono text-red-on-dark">{about.groupLabel}</p>
-                  <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.025em] text-paper">
-                    {company.shipyard.name}
-                  </h3>
-                  <p className="mt-2 max-w-[44ch] text-[15px] leading-[1.65] text-steel-300">
-                    {company.shipyard.description}
-                  </p>
-                  <a
-                    href={company.shipyard.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-inverse mt-5 min-h-11 px-5 text-sm"
-                  >
-                    {about.groupLink}
-                    <ArrowUpRight aria-hidden="true" size={16} />
-                  </a>
+          <div className="mt-9 border-t border-line pt-7">
+            <p className="label-mono text-brand-strong">{about.timelineLabel}</p>
+            {history.map((item) => (
+              <div key={item.period} className="mt-4 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-6">
+                <p className="text-4xl leading-none font-extrabold tracking-[-0.04em] text-brand">
+                  {item.period}
+                </p>
+                <div>
+                  <h3 className="text-lg font-bold tracking-[-0.02em] text-navy-900">{item.title}</h3>
+                  <p className="mt-1 max-w-[48ch] text-[15px] leading-[1.65] text-steel-600">{item.body}</p>
+                  <span aria-hidden="true" className="mt-4 block h-1.5 w-24 rounded-full bg-navy-950" />
                 </div>
               </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 rounded-[1.5rem] border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="label-mono text-steel-600">{about.groupLabel}</p>
+              <h3 className="mt-1.5 text-xl font-bold tracking-[-0.02em] text-navy-900">
+                {company.shipyard.name}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-steel-600">{company.shipyard.description}</p>
             </div>
+            <a
+              href={company.shipyard.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary min-h-11 shrink-0 px-5 text-sm"
+            >
+              {about.groupLink}
+              <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
           </div>
         </div>
       </div>

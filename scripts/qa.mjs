@@ -224,6 +224,38 @@ async function assertNoOverflow(page, label) {
   if (s.vessels !== 39) issue(`Awalnya harus 39 kapal, dapat ${s.vessels}`)
   if (s.pressed.join(',') !== 'all') issue(`Filter aktif awal salah: ${s.pressed.join(',')}`)
 
+  // Daftar armada: 5 baris terlihat, sisanya digulir di dalam panel
+  const scrollInfo = await page.evaluate(() => {
+    const scroller = document.querySelector('.fleet-scroll')
+    const rows = [...document.querySelectorAll('[data-vessel]')]
+    const rect = scroller.getBoundingClientRect()
+    const visibleRows = rows.filter((el) => {
+      const r = el.getBoundingClientRect()
+      return r.top >= rect.top - 1 && r.bottom <= rect.bottom + 1
+    }).length
+    const before = scroller.scrollTop
+    scroller.scrollTop = scroller.scrollHeight
+    const after = scroller.scrollTop
+    scroller.scrollTop = 0
+    return {
+      clientHeight: scroller.clientHeight,
+      scrollHeight: scroller.scrollHeight,
+      visibleRows,
+      tabIndex: scroller.getAttribute('tabindex'),
+      overflowY: getComputedStyle(scroller).overflowY,
+      scrolled: after > before,
+    }
+  })
+  if (Math.abs(scrollInfo.clientHeight - 365) > 1) issue(`Tinggi wadah armada harus 365px (5 baris), dapat ${scrollInfo.clientHeight}`)
+  if (scrollInfo.visibleRows !== 5) issue(`Harus 5 baris kapal terlihat, dapat ${scrollInfo.visibleRows}`)
+  if (scrollInfo.scrollHeight <= scrollInfo.clientHeight) issue('Daftar armada harus bisa digulir di dalam panel')
+  if (scrollInfo.overflowY !== 'auto' && scrollInfo.overflowY !== 'scroll') issue(`Overflow daftar armada salah: ${scrollInfo.overflowY}`)
+  if (scrollInfo.tabIndex !== '0') issue('Wadah daftar armada tidak bisa difokus dengan keyboard')
+  if (!scrollInfo.scrolled) issue('Daftar armada tidak merespons gulir')
+  INFO.push(
+    `Fleet scroll: clientH=${scrollInfo.clientHeight}, scrollH=${scrollInfo.scrollHeight}, visibleRows=${scrollInfo.visibleRows}`,
+  )
+
   const filterChecks = [
     ['tugboat', 18],
     ['barge', 18],

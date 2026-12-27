@@ -25,7 +25,7 @@
   --color-line: rgba(7, 16, 31, 0.14);
   --color-line-dark: rgba(243, 240, 234, 0.18);
 
-  --shadow-card: 0 30px 80px -48px rgba(7, 16, 31, 0.45), 0 8px 24px -16px rgba(7, 16, 31, 0.18);
+  --shadow-panel: 0 24px 60px -40px rgba(7, 16, 31, 0.38);
 }
 
 @layer base {
@@ -36,7 +36,7 @@
 
   body {
     margin: 0;
-    background-color: var(--color-paper);
+    background-color: var(--color-white);
     color: var(--color-navy-900);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
@@ -45,7 +45,7 @@
   }
 
   ::selection {
-    background: var(--color-brand);
+    background: var(--color-brand-strong);
     color: #fff;
   }
 
@@ -67,27 +67,17 @@
 
   section[id],
   main[id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 84px;
   }
 
   [id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 84px;
   }
 }
 
 @layer components {
   .shell {
-    @apply relative mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
-  }
-
-  .card-slide {
-    @apply relative overflow-hidden rounded-[2.5rem] bg-white px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20;
-    box-shadow: var(--shadow-card);
-  }
-
-  .card-dark {
-    @apply relative overflow-hidden rounded-[2.5rem] bg-navy-950 px-5 py-12 text-paper sm:px-10 sm:py-16 lg:px-16 lg:py-20;
-    box-shadow: var(--shadow-card);
+    @apply relative mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
   }
 
   .btn-primary {
@@ -95,11 +85,15 @@
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-navy-900 bg-white px-6 py-3 text-[15px] font-semibold text-navy-900 transition-colors duration-200 hover:bg-navy-900 hover:text-paper focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-navy-900 bg-white px-6 py-3 text-[15px] font-semibold text-navy-900 transition-colors duration-200 hover:bg-navy-900 hover:text-white focus-visible:outline-offset-4;
   }
 
   .btn-inverse {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-paper/30 bg-navy-900/60 px-6 py-3 text-[15px] font-semibold text-paper transition-colors duration-200 hover:bg-paper hover:text-navy-950 focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 bg-transparent px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-navy-950 focus-visible:outline-offset-4;
+  }
+
+  .btn-light {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-semibold text-navy-900 transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong focus-visible:outline-offset-4;
   }
 
   .label-mono {
@@ -127,17 +121,32 @@
   }
 }
 
-.ghost-word {
-  pointer-events: none;
-  user-select: none;
-  position: absolute;
-  z-index: 0;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  font-size: clamp(4.5rem, 15vw, 12rem);
+/* Daftar armada: tampil 5 baris, sisanya digulir di dalam panel. */
+.fleet-scroll {
+  max-height: 365px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-navy-900) var(--color-paper);
+}
+
+.fleet-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.fleet-scroll::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+.fleet-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-navy-900);
+  border-radius: 999px;
+  border: 2px solid var(--color-paper);
+}
+
+.fleet-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-strong);
 }
 
 .reveal {

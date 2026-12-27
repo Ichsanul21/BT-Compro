@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react'
 import { whatsappHref, type NeedKey } from '../data/whatsapp'
 
-type Variant = 'primary' | 'secondary' | 'inverse'
+type Variant = 'primary' | 'secondary' | 'inverse' | 'light'
 
 type WhatsAppButtonProps = {
   need?: NeedKey
@@ -15,6 +15,7 @@ const variantClass: Record<Variant, string> = {
   primary: 'btn-primary',
   secondary: 'btn-secondary',
   inverse: 'btn-inverse',
+  light: 'btn-light',
 }
 
 export function WhatsAppButton({

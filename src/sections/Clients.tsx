@@ -1,42 +1,27 @@
 import { clients, content } from '../data/content'
-import { SectionHeading } from '../components/SectionHeading'
 
 export function Clients() {
   return (
-    <section aria-label={content.clients.kicker} className="relative py-5 md:py-6">
-      <div className="shell">
-        <div className="card-slide">
-          <div className="relative z-10 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch">
-            <div className="on-dark relative overflow-hidden rounded-[2rem] bg-navy-950 p-7 text-paper sm:p-10 lg:p-12">
-              <span aria-hidden="true" className="absolute -right-14 -top-14 h-44 w-44 rounded-full bg-brand" />
-              <span aria-hidden="true" className="absolute -bottom-16 -left-16 h-44 w-44 rounded-full border-[14px] border-paper/10" />
-              <div className="relative z-10">
-                <SectionHeading
-                  tone="dark"
-                  kicker={content.clients.kicker}
-                  title={content.clients.title}
-                  titleAccent={content.clients.titleAccent}
-                  intro={content.clients.intro}
-                  ghost={content.clients.ghost}
-                />
-              </div>
-            </div>
-
-            <ul className="flex flex-col justify-center gap-3">
-              {clients.map((name, index) => (
-                <li
-                  key={name}
-                  className="flex items-center gap-4 rounded-[1.4rem] border border-line bg-paper px-5 py-4"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-strong text-xs font-semibold text-white">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-[15px] font-bold tracking-[-0.01em] text-navy-900">{name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section aria-label="Klien" className="border-y border-line bg-white py-14 md:py-16">
+      <div className="shell grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
+        <div>
+          <h2 className="text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance text-navy-900 uppercase">
+            {content.clients.title} <span className="text-brand">{content.clients.titleAccent}</span>
+          </h2>
+          <p className="mt-3 max-w-[42ch] text-[15px] leading-[1.6] text-steel-600">{content.clients.intro}</p>
         </div>
+
+        <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
+          {clients.map((name) => (
+            <li
+              key={name}
+              className="flex min-h-12 items-center gap-3 border-b border-line py-2.5 text-[15px] font-semibold tracking-[-0.01em] text-navy-900"
+            >
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

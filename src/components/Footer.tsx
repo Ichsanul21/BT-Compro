@@ -6,9 +6,8 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="on-dark relative overflow-hidden rounded-t-[2.5rem] bg-navy-950 text-paper shadow-[var(--shadow-card)]">
-      <span aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-brand/15" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full border-[18px] border-paper/5" />
+    <footer className="on-dark relative overflow-hidden bg-navy-950 text-white">
+      <span aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-brand/10" />
       <div className="shell relative z-10 grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1.2fr]">
         <div>
           <p className="flex flex-col leading-none">
