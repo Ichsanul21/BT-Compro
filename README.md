@@ -80,13 +80,13 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 
 | Metrik | Hasil |
 |---|---|
-| Performance | 99 |
+| Performance | 100 |
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 100 |
 | LCP | 1,5 detik |
-| CLS | 0,020 |
-| TBT | 135 ms |
+| CLS | 0,021 |
+| TBT | 90 ms |
 | FCP | 0,8 detik |
 | Transfer halaman | 204 KiB |
 

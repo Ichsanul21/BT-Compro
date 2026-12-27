@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { fleet, filterFleet, getFleetStats } from '../src/data/fleet.ts'
 import { needOptions, templates, waLink, whatsappHref, whatsappNumber } from '../src/data/whatsapp.ts'
 import { clients, content, history, services } from '../src/data/content.ts'
@@ -68,6 +69,18 @@ for (const [key, message] of Object.entries(templates)) {
   assert.ok(message.trim().length > 20, `template ${key} terlalu pendek`)
 }
 
+// Template di kode harus sama persis dengan tabel di docs/CONTENT.md
+const contentMd = readFileSync(new URL('../docs/CONTENT.md', import.meta.url), 'utf8')
+const documented = new Map<string, string>()
+for (const line of contentMd.split(/\r?\n/)) {
+  const match = line.match(/^\|\s*`([a-z-]+)`\s*\|\s*[^|]+\|\s*([^|]+?)\s*\|\s*$/)
+  if (match) documented.set(match[1], match[2])
+}
+assert.equal(documented.size, 6, 'tabel template di docs/CONTENT.md harus 6 baris')
+for (const [key, message] of Object.entries(templates)) {
+  assert.equal(documented.get(key), message, `template ${key} beda dengan docs/CONTENT.md`)
+}
+
 // Content guardrails
 assert.equal(services.length, 4)
 assert.equal(clients.length, 5)
@@ -75,8 +88,10 @@ assert.equal(history.length, 1)
 assert.equal(history[0].period, '1994')
 
 const allText = JSON.stringify({ content, clients, history, services, templates })
-for (const banned of ['\u2014', 'Badranaya', 'Kaltaqa', 'testimoni', '254', 'ISM', 'ISO', 'Jasa tunda', '2002', '2004', '1970', '1982']) {
-  assert.ok(!allText.includes(banned), `teks terlarang muncul: ${banned}`)
+const lowerText = allText.toLowerCase()
+for (const banned of ['\u2014', 'badranaya', 'kaltaqa', 'testimoni', '254', 'jasa tunda', '2002', '2004', '1970', '1982']) {
+  assert.ok(!lowerText.includes(banned), `teks terlarang muncul: ${banned}`)
 }
+assert.ok(!/\b(ISM|ISO)\b/.test(allText), 'teks terlarang muncul: ISM atau ISO')
 
 console.log('DATA OK: 39 kapal, 6 template WhatsApp, konten lolos guardrail.')

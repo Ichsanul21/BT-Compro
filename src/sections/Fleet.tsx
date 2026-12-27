@@ -5,7 +5,6 @@ import { content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
 import { FleetFilter } from '../components/FleetFilter'
 import { FleetMarquee } from './FleetMarquee'
-import { Reveal } from '../components/Reveal'
 
 const stats = getFleetStats(fleet)
 
@@ -50,8 +49,7 @@ export function Fleet() {
           </p>
         </div>
 
-        <Reveal>
-          <ul className="mt-8 border-t border-line">
+        <ul className="mt-8 border-t border-line">
             {visible.map((vessel) => (
               <li key={vessel.name}>
                 <details className="fleet-row group border-b border-line" data-vessel={vessel.name} data-type={vessel.type}>
@@ -102,7 +100,6 @@ export function Fleet() {
               </li>
             ))}
           </ul>
-        </Reveal>
 
         <p className="mt-6 text-sm text-steel-600">{content.fleet.note}</p>
       </div>

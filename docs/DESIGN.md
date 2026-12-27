@@ -80,7 +80,7 @@ Aturan:
 
 - `#f40001` tidak pernah untuk body copy atau teks di bawah 24px.
 - Tombol utama: latar `brand-strong`, teks putih. Hover `brand-dark`.
-- Fokus keyboard: outline 2px solid `brand-strong` di latar terang, `red-on-dark` di latar gelap, offset 2px.
+- Fokus keyboard: outline 2px solid `brand-strong` di latar terang, `red-on-dark` di latar gelap lewat kelas `on-dark`, offset 2px.
 - Tanpa warna di luar token di atas.
 - Tanpa gradient dekoratif. Latar solid.
 
@@ -119,7 +119,7 @@ Ikut compro-sb: Plus Jakarta Sans untuk display dan body, JetBrains Mono untuk l
 
 Semua animasi opsional dan tidak boleh menyembunyikan konten.
 
-- Reveal headline, angka, dan blok saat masuk viewport lewat komponen `Reveal` (IntersectionObserver) dan CSS transition. Saat `prefers-reduced-motion: reduce`, elemen langsung tampil tanpa transisi.
+- Reveal headline dan angka saat masuk viewport lewat komponen `Reveal` (IntersectionObserver) dan CSS transition. Section lain tampil langsung tanpa animasi. Saat `prefers-reduced-motion: reduce`, elemen langsung tampil tanpa transisi. Saat print, reveal dipaksa terlihat.
 - Foto hero: skala halus 1.04 ke 1 dengan CSS saat load awal. Tanpa parallax di mobile.
 - Marquee: durasi 40 detik linear, pause saat hover atau fokus, `animation: none` di reduced motion.
 - Baris armada: hover dan focus mengubah latar ke paper-raised. Tanpa JS tambahan.
@@ -138,7 +138,7 @@ Navbar berisi: Beranda (`#beranda`), Layanan (`#layanan`), Armada (`#armada`), R
 
 ### Layanan `#layanan`
 
-- Empat layanan terverifikasi dari `verifiedServices()`: charter tongkang dan tugboat, angkutan batu bara dan curah, kapal penumpang Samarinda sampai Parepare, galangan PT Syukur Bersaudara (tautan keluar).
+- Empat layanan dari `services` di `src/data/content.ts`: charter tongkang dan tugboat, angkutan batu bara dan curah, kapal penumpang Samarinda sampai Parepare, galangan PT Syukur Bersaudara (tautan keluar).
 - Layanan berstatus belum terverifikasi (jasa tunda) tidak dirender.
 - Alur charter 4 langkah ditulis sebagai daftar bernomor besar: kirim kebutuhan, penawaran, kontrak, operasi.
 
@@ -163,7 +163,7 @@ Navbar berisi: Beranda (`#beranda`), Layanan (`#layanan`), Armada (`#armada`), R
 
 ### Tentang `#tentang`
 
-- Narasi singkat perusahaan keluarga, didirikan 1994 di Samarinda.
+- Narasi singkat pendirian 1994 di Samarinda, tanpa klaim riwayat yang belum terverifikasi.
 - Garis waktu hanya entri berstatus verified di `src/data/content.ts`. Sampai klien mengonfirmasi, hanya 1994 yang tampil.
 - Blok grup: PT Bunga Teratai dan PT Syukur Bersaudara (galangan kapal) dengan tautan keluar, tanpa tahun.
 
@@ -188,7 +188,7 @@ Navbar berisi: Beranda (`#beranda`), Layanan (`#layanan`), Armada (`#armada`), R
 - `index.html`: title, description, canonical domain final, OG dan Twitter card, JSON-LD `Organization` hanya dengan field terverifikasi.
 - Satu h1, heading tidak melompati level, landmark header, nav, main, footer.
 - Skip link ke `#main-content` jalan pada Tab pertama.
-- Menu mobile: `aria-controls="mobile-menu"`, `aria-expanded`, Escape menutup, klik tautan menutup, fokus kembali ke tombol saat ditutup.
+- Menu mobile: `aria-controls="mobile-menu"`, `aria-expanded`, Escape menutup dan mengembalikan fokus ke tombol, klik tautan menutup menu.
 - Gambar wajib `width`, `height`, `alt`. Teks alternatif menjelaskan isi foto.
 - Semua target sentuh minimal 44px.
 - `<noscript>` berisi nama perusahaan dan alamat.

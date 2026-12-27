@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-line-dark bg-navy-950 text-paper">
+    <footer className="on-dark border-t border-line-dark bg-navy-950 text-paper">
       <div className="shell grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1.2fr]">
         <div>
           <p className="flex flex-col leading-none">

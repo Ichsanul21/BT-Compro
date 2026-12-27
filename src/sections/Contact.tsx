@@ -2,7 +2,6 @@ import { company, content } from '../data/content'
 import { needOptions, whatsappHref } from '../data/whatsapp'
 import { SectionHeading } from '../components/SectionHeading'
 import { WhatsAppButton } from '../components/WhatsAppButton'
-import { Reveal } from '../components/Reveal'
 
 export function Contact() {
   const waDefault = whatsappHref('default')
@@ -10,7 +9,7 @@ export function Contact() {
   const address = company.address
 
   return (
-    <section id="kontak" className="border-t border-line-dark bg-navy-950 py-20 text-paper md:py-28">
+    <section id="kontak" className="on-dark border-t border-line-dark bg-navy-950 py-20 text-paper md:py-28">
       <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <SectionHeading
@@ -21,7 +20,7 @@ export function Contact() {
           />
 
           {hasWhatsapp ? (
-            <Reveal delay={80}>
+            <div>
               <p className="label-mono mt-10 text-steel-300">{content.contact.needsLabel}</p>
               <div className="mt-4 flex max-w-xl flex-col gap-3">
                 {needOptions.map((option) => (
@@ -34,7 +33,7 @@ export function Contact() {
                   />
                 ))}
               </div>
-            </Reveal>
+            </div>
           ) : (
             <p className="mt-8 max-w-[52ch] text-[15px] leading-[1.65] text-steel-300">
               {content.contact.emptyNote}
@@ -42,7 +41,7 @@ export function Contact() {
           )}
         </div>
 
-        <Reveal delay={120}>
+        <div>
           <div className="border border-line-dark p-6 md:p-8">
             <p className="label-mono text-red-on-dark">{content.contact.addressLabel}</p>
             <address className="mt-4 text-[17px] leading-[1.7] text-paper not-italic">
@@ -74,7 +73,7 @@ export function Contact() {
               )}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

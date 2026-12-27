@@ -1,7 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { content, services } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
-import { Reveal } from '../components/Reveal'
 
 export function Services() {
   return (
@@ -15,8 +14,10 @@ export function Services() {
 
         <div className="mt-12 border-t border-line">
           {services.map((service, index) => (
-            <Reveal key={service.id} delay={index * 60}>
-              <article className="grid gap-3 border-b border-line py-7 md:grid-cols-[72px_1.1fr_1.3fr] md:items-start md:gap-8">
+            <article
+              key={service.id}
+              className="grid gap-3 border-b border-line py-7 md:grid-cols-[72px_1.1fr_1.3fr] md:items-start md:gap-8"
+            >
                 <p className="label-mono text-brand-strong">{String(index + 1).padStart(2, '0')}</p>
                 <h3 className="text-[clamp(1.25rem,2vw,1.6rem)] leading-tight font-semibold tracking-[-0.02em] text-navy-900">
                   {service.title}
@@ -36,7 +37,6 @@ export function Services() {
                   ) : null}
                 </div>
               </article>
-            </Reveal>
           ))}
         </div>
       </div>

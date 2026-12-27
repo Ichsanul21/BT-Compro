@@ -2,6 +2,7 @@ import { chromium } from 'playwright-core'
 import { gzipSync } from 'node:zlib'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { templates } from '../src/data/whatsapp.ts'
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const CHROME_PATH = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
@@ -11,20 +12,6 @@ const BASE_HOST = new URL(BASE).hostname
 const ISSUES = []
 const INFO = []
 const issue = (message) => ISSUES.push(message)
-
-const templates = {
-  default:
-    'Halo PT Bunga Teratai, saya ingin menanyakan penawaran untuk kebutuhan charter kapal. Mohon informasinya.',
-  'charter-barge':
-    'Halo PT Bunga Teratai, saya ingin menanyakan penawaran charter tongkang untuk kebutuhan pengiriman kami.',
-  'charter-tug':
-    'Halo PT Bunga Teratai, saya ingin menanyakan penawaran charter tugboat untuk kebutuhan operasional kami.',
-  bulk: 'Halo PT Bunga Teratai, saya ingin menanyakan penawaran angkutan batu bara dan curah.',
-  passenger:
-    'Halo PT Bunga Teratai, saya ingin menanyakan informasi kapal penumpang rute Samarinda sampai Parepare.',
-  shipyard:
-    'Halo PT Bunga Teratai, saya ingin menanyakan layanan galangan kapal dan reparasi kapal.',
-}
 
 const browser = await chromium.launch({ executablePath: CHROME_PATH, headless: true })
 
@@ -181,12 +168,26 @@ async function assertNoOverflow(page, label) {
     if (new URL(ws).hostname !== BASE_HOST) issue(`WebSocket eksternal: ${ws}`)
   }
 
-  // Forbidden text
-  const forbidden = ['\u2014', 'Badranaya', 'Kaltaqa', 'testimoni', '254', 'ISM', 'ISO', 'Jasa tunda', '2002', '2004', '1970', '1982', 'href="#"']
-  for (const word of forbidden) {
-    if (word === 'href="#"') continue
-    if (s.text.includes(word)) issue(`Teks terlarang muncul di halaman: ${word}`)
+  // Forbidden text (case-insensitive for words, exact case for acronyms)
+  const lowerText = s.text.toLowerCase()
+  for (const word of ['\u2014', 'badranaya', 'kaltaqa', 'testimoni', '254', 'jasa tunda', '2002', '2004', '1970', '1982']) {
+    if (lowerText.includes(word)) issue(`Teks terlarang muncul di halaman: ${word}`)
   }
+  if (/\b(ISM|ISO)\b/.test(s.text)) issue('Teks terlarang muncul di halaman: ISM atau ISO')
+
+  // Tap targets on desktop
+  const smallDesktopTargets = await page.evaluate(() =>
+    [...document.querySelectorAll('a[href], button, summary')]
+      .filter((el) => {
+        if (el.closest('[hidden]')) return false
+        if (el.classList.contains('sr-only')) return false
+        const r = el.getBoundingClientRect()
+        const style = getComputedStyle(el)
+        return r.width > 0 && r.height > 0 && style.visibility !== 'hidden' && r.height < 40
+      })
+      .map((el) => `${el.tagName} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24)}" h=${Math.round(el.getBoundingClientRect().height)}`),
+  )
+  if (smallDesktopTargets.length) issue(`Target sentuh desktop di bawah 40px: ${smallDesktopTargets.join(' | ')}`)
 
   // Stats
   const expectedStats = { total: '39', tugboats: '18', barges: '18', passenger: '2', spob: '1', since: '1994' }

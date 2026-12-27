@@ -1,3 +1,7 @@
+import { fleet, getFleetStats } from './fleet.ts'
+
+const stats = getFleetStats(fleet)
+
 export const company = {
   legalName: 'PT Bunga Teratai',
   shortName: 'Bunga Teratai',
@@ -44,7 +48,7 @@ export const services: readonly ServiceItem[] = [
   {
     id: 'charter',
     title: 'Charter tongkang dan tugboat',
-    body: '18 tugboat dan 18 tongkang milik sendiri untuk kebutuhan angkutan laut dan sungai. Tersedia dalam pasangan tugboat dan tongkang.',
+    body: `${stats.tugboats} tugboat dan ${stats.barges} tongkang milik sendiri untuk kebutuhan angkutan laut dan sungai. Tersedia dalam pasangan tugboat dan tongkang.`,
   },
   {
     id: 'bulk',
@@ -134,11 +138,10 @@ export const content = {
     legal: 'PT Bunga Teratai',
   },
   hero: {
-    kicker: 'Pelayaran Samarinda sejak 1994',
+    kicker: `Pelayaran Samarinda sejak ${company.foundedYear}`,
     titleLead: 'Tongkang bergerak.',
     titleAccent: 'Muatan sampai.',
-    subtitle:
-      'Charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam. Armada 39 kapal milik sendiri, dikelola sejak 1994.',
+    subtitle: `Charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam. Armada ${stats.total} kapal milik sendiri, dikelola sejak ${company.foundedYear}.`,
     ctaQuote: 'Minta penawaran',
     ctaFleet: 'Lihat armada',
     mediaSrc: '/images/hero.webp',
@@ -169,7 +172,7 @@ export const content = {
   },
   fleet: {
     kicker: 'Armada',
-    title: '39 kapal, satu daftar yang bisa diperiksa.',
+    title: `${stats.total} kapal, satu daftar yang bisa diperiksa.`,
     intro: 'Data dari daftar armada perusahaan. Pilih jenis kapal untuk menyaring.',
     filterLabel: 'Saring jenis kapal',
     emptyEngine: 'Belum tersedia',

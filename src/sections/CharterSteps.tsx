@@ -1,6 +1,5 @@
 import { charterSteps, content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
-import { Reveal } from '../components/Reveal'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 
 export function CharterSteps() {
@@ -14,15 +13,13 @@ export function CharterSteps() {
         />
 
         <ol className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {charterSteps.map((step, index) => (
+          {charterSteps.map((step) => (
             <li key={step.number} className="bg-paper-raised p-6 md:p-7">
-              <Reveal delay={index * 70}>
-                <p className="font-mono text-4xl leading-none font-medium text-brand" aria-hidden="true">
-                  {step.number}
-                </p>
-                <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-navy-900">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-[1.6] text-steel-600">{step.body}</p>
-              </Reveal>
+              <p className="font-mono text-4xl leading-none font-medium text-brand" aria-hidden="true">
+                {step.number}
+              </p>
+              <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-navy-900">{step.title}</h3>
+              <p className="mt-2 text-[15px] leading-[1.6] text-steel-600">{step.body}</p>
             </li>
           ))}
         </ol>

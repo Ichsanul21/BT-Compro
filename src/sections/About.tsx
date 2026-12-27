@@ -1,7 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { company, content, history } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
-import { Reveal } from '../components/Reveal'
 import { Media } from '../components/Media'
 
 export function About() {
@@ -13,7 +12,7 @@ export function About() {
         <div>
           <SectionHeading kicker={about.kicker} title={about.title} />
 
-          <Reveal delay={80}>
+          <div>
             <div className="mt-6 space-y-5 text-[17px] leading-[1.7] text-steel-600">
               <p>{about.body1}</p>
               <p>{about.body2}</p>
@@ -26,11 +25,11 @@ export function About() {
               height={about.mediaHeight}
               caption={about.mediaCaption}
             />
-          </Reveal>
+          </div>
         </div>
 
         <div className="lg:pt-16">
-          <Reveal delay={140}>
+          <div>
             <p className="label-mono text-brand-strong">{about.timelineLabel}</p>
             <ol className="mt-5 border-t border-line">
               {history.map((item) => (
@@ -62,7 +61,7 @@ export function About() {
                 <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

@@ -23,7 +23,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper">
-      <div className="shell flex h-[72px] items-center justify-between gap-6">
+      <div className="shell flex h-16 items-center justify-between gap-6 lg:h-[72px]">
         <a
           href="#beranda"
           className="flex min-h-11 flex-col justify-center leading-none"

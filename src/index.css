@@ -39,7 +39,6 @@
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
   }
 
   ::selection {
@@ -50,6 +49,10 @@
   :focus-visible {
     outline: 2px solid var(--color-brand-strong);
     outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-red-on-dark);
   }
 
   a[href],
@@ -95,7 +98,7 @@
   }
 
   .nav-link {
-    @apply text-sm font-medium text-navy-900 transition-colors duration-200 hover:text-brand-strong;
+    @apply inline-flex min-h-11 items-center text-sm font-medium text-navy-900 transition-colors duration-200 hover:text-brand-strong;
   }
 
   .fleet-row summary {
@@ -154,6 +157,19 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .marquee-track,
+  .hero-media img {
+    animation: none !important;
   }
 }
 
