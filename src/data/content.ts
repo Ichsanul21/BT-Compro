@@ -2,10 +2,6 @@ import { fleet, getFleetStats } from './fleet.ts'
 
 const stats = getFleetStats(fleet)
 
-const tugboats = fleet.filter((vessel) => vessel.type === 'tugboat')
-const barges = fleet.filter((vessel) => vessel.type === 'barge')
-const range = (years: number[]) => `${Math.min(...years)} dan ${Math.max(...years)}`
-
 export const company = {
   legalName: 'PT Bunga Teratai',
   shortName: 'Bunga Teratai',
@@ -61,7 +57,7 @@ export const services: readonly ServiceItem[] = [
   {
     id: 'passenger',
     title: 'Kapal penumpang Samarinda dan Parepare',
-    body: 'Kapal penumpang kami melayani rute Samarinda ke Parepare. Salah satu unit berjenis Ro-Ro dengan panjang sekitar 97 meter dan lebar 14 meter.',
+    body: 'Kapal penumpang kami melayani rute Samarinda ke Parepare. Salah satunya berjenis Ro-Ro dengan panjang sekitar 97 meter dan lebar 14 meter.',
   },
   {
     id: 'shipyard',
@@ -83,25 +79,25 @@ export const fleetGroups: readonly FleetGroup[] = [
     key: 'tugboat',
     count: stats.tugboats,
     label: 'Tugboat',
-    body: `Menggerakkan tongkang di Sungai Mahakam dan perairan sekitarnya. Dibangun di Samarinda antara ${range(tugboats.map((v) => v.year))}.`,
+    body: 'Bekerja menarik tongkang di Sungai Mahakam dan perairan sekitarnya, menjaga muatan tetap bergerak mengikuti arus.',
   },
   {
     key: 'barge',
     count: stats.barges,
     label: 'Tongkang',
-    body: `Mengangkut batu bara dan muatan curah. Dibuat di Batam antara ${range(barges.map((v) => v.year))}.`,
+    body: 'Membawa batu bara dan muatan curah dari pedalaman menuju pelabuhan tujuan.',
   },
   {
     key: 'passenger',
     count: stats.passenger,
     label: 'Kapal penumpang',
-    body: 'Menghubungkan Samarinda dan Parepare. Salah satunya berjenis Ro-Ro dengan panjang sekitar 97 meter.',
+    body: 'Menghubungkan Samarinda dan Parepare, membawa orang pulang dan memulai perjalanan.',
   },
   {
     key: 'spob',
     count: stats.spob,
     label: 'SPOB',
-    body: 'Self-propelled oil barge dalam armada perusahaan.',
+    body: 'Melengkapi operasi armada sebagai self-propelled oil barge.',
   },
 ]
 
@@ -156,16 +152,6 @@ export const clients: readonly string[] = [
   'PT Krakatau Samudera Solusi',
 ]
 
-export const chapters = {
-  about: { number: '01', label: 'Perusahaan' },
-  fleet: { number: '02', label: 'Armada' },
-  services: { number: '03', label: 'Layanan' },
-  process: { number: '04', label: 'Cara kerja' },
-  context: { number: '05', label: 'Konteks' },
-  clients: { number: '06', label: 'Klien' },
-  contact: { number: '07', label: 'Kontak' },
-} as const
-
 export const content = {
   brand: {
     name: 'Bunga Teratai',
@@ -176,20 +162,16 @@ export const content = {
     cta: 'Hubungi kami',
   },
   hero: {
-    coords: '0°30′S · 117°09′E',
-    location: 'Samarinda, Kalimantan Timur',
-    titleLead: 'Pelayaran yang berangkat',
-    titleAccent: 'dari Samarinda.',
-    subtitle: `PT Bunga Teratai mengelola armada sendiri untuk mengangkut batu bara, muatan curah, dan penumpang. Kami berbasis di Samarinda dan bekerja di jalur Sungai Mahakam sejak ${company.foundedYear}.`,
+    titleLead: 'Dari Sungai Mahakam,',
+    titleAccent: 'ke pelabuhan tujuan.',
+    subtitle: `Sejak ${company.foundedYear}, PT Bunga Teratai mengelola armada sendiri untuk mengangkut batu bara, muatan curah, dan penumpang. Kami tumbuh bersama Samarinda dan sungai yang membentuk kotanya.`,
     ctaQuote: 'Hubungi via WhatsApp',
-    ctaAbout: 'Kenali perusahaan',
-    mediaSrc: '/images/hero.webp',
-    mediaAlt: 'Kapal penumpang PT Bunga Teratai berlayar di perairan Parepare didampingi tugboat',
-    mediaCaption: 'Kapal penumpang PT Bunga Teratai bertolak dari Parepare. Foto: Tribun Parepare.',
+    ctaStory: 'Baca cerita kami',
+    mediaSrc: '/images/tug.webp',
+    mediaAlt: 'Tugboat PT Bunga Teratai berlayar di perairan',
+    mediaCaption: 'Tugboat PT Bunga Teratai saat berlayar. Foto: dokumentasi PT Syukur Bersaudara.',
   },
   stats: {
-    eyebrowLeft: 'Ringkasan armada',
-    eyebrowRight: 'Samarinda · Sejak 1994',
     labels: {
       total: 'Total kapal',
       tugboats: 'Tugboat',
@@ -200,39 +182,38 @@ export const content = {
     },
   },
   about: {
-    title: 'Perusahaan pelayaran',
-    titleAccent: 'yang tumbuh dari Samarinda.',
-    body1: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Sejak itu armada bertambah, dari tugboat dan tongkang hingga kapal penumpang dan SPOB.`,
+    title: 'Berawal dari Samarinda,',
+    titleAccent: 'tumbuh bersama sungai.',
+    body1: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Seiring waktu, armada bertambah dan pekerjaan kami meluas: mengangkut batu bara dan muatan curah, melayani penumpang, hingga merawat kapal sendiri.`,
     body2:
-      'Pengiriman yang baik dimulai dari kapal yang terawat. Karena itu perawatan armada ditangani galangan kapal grup, PT Syukur Bersaudara, di Samarinda.',
-    facts: [
-      { label: 'Didirikan', value: '1994, Samarinda' },
-      { label: 'Grup usaha', value: 'PT Syukur Bersaudara' },
-      { label: 'Fokus', value: 'Angkutan laut dan penumpang' },
-    ],
-    groupLabel: 'Galangan grup',
+      'Perawatan kapal ditangani galangan PT Syukur Bersaudara, bagian dari grup yang sama. Bagi kami, kapal yang terawat adalah awal dari pengiriman yang bisa diandalkan.',
+    pills: ['Berdiri 1994', 'Samarinda, Kaltim', 'Grup PT Syukur Bersaudara'],
     groupLink: 'Kunjungi PT Syukur Bersaudara',
-    mediaSrc: '/images/boarding.webp',
-    mediaAlt: 'Penumpang naik ke kapal penumpang PT Bunga Teratai melalui tangga di Pelabuhan Samarinda',
-    mediaCaption:
-      'Penumpang memasuki kapal di Pelabuhan Samarinda. Foto: Dimas / MKN / Radar Media Network.',
-    mediaWidth: 1400,
-    mediaHeight: 1050,
+    mediaSrc: '/images/tug-docking.webp',
+    mediaAlt: 'Tugboat PT Bunga Teratai menjalani perawatan di galangan PT Syukur Bersaudara',
+    mediaCaption: 'Perawatan tugboat di galangan grup PT Syukur Bersaudara. Foto: dokumentasi PT Syukur Bersaudara.',
+    mediaWidth: 1200,
+    mediaHeight: 900,
   },
   fleet: {
     title: `${stats.total} kapal,`,
-    titleAccent: 'dikelola sendiri.',
+    titleAccent: 'satu tim di air.',
     intro:
-      'Empat jenis kapal bekerja bersama. Seluruhnya milik perusahaan dan dirawat di galangan grup.',
+      'Armada kami terdiri dari empat jenis kapal. Semuanya milik perusahaan dan dirawat di galangan grup.',
     unitLabel: 'unit',
     closing:
       'Komposisi ini membuat kami bisa melayani pengiriman muatan curah, charter armada, dan angkutan penumpang dari satu koordinasi. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
   },
   services: {
-    title: 'Empat pekerjaan,',
-    titleAccent: 'yang saling menopang.',
+    title: 'Yang kami kerjakan,',
+    titleAccent: 'di air dan di galangan.',
     intro:
-      'Tongkang dan tugboat mengangkut muatan. Kapal penumpang melayani rute Samarinda dan Parepare. Galangan grup menjaga armada tetap siap beroperasi.',
+      'Kapal bukan satu-satunya pekerjaan kami. Di balik setiap pengiriman ada jadwal, muatan, dan perawatan yang harus berjalan bersamaan.',
+    mediaSrc: '/images/hero.webp',
+    mediaAlt: 'Kapal penumpang PT Bunga Teratai berlayar di perairan Parepare didampingi tugboat',
+    mediaCaption: 'Kapal penumpang PT Bunga Teratai bertolak dari Parepare. Foto: Tribun Parepare.',
+    insetSrc: '/images/boarding.webp',
+    insetAlt: 'Penumpang naik ke kapal penumpang PT Bunga Teratai di Pelabuhan Samarinda',
   },
   steps: {
     title: 'Dari percakapan pertama',
@@ -241,12 +222,12 @@ export const content = {
     cta: 'Sampaikan kebutuhan Anda',
   },
   context: {
-    title: 'Jadwal mengikuti',
-    titleAccent: 'irama Sungai Mahakam.',
+    title: 'Sungai menentukan jadwal,',
+    titleAccent: 'kami menyesuaikan diri.',
     body1:
       'Sungai Mahakam adalah jalur utama pengangkutan batu bara dari pedalaman Kalimantan Timur menuju pelabuhan. Arus, pasang surut, dan pendangkalan di muara ikut menentukan waktu keberangkatan yang aman.',
     body2:
-      'Pengalaman di sungai ini membentuk cara kami bekerja. Waktu keberangkatan dapat disesuaikan dengan kondisi air, dan armada dirawat sendiri lewat galangan grup agar siap saat jadwal tiba.',
+      'Pengalaman di sungai ini membentuk cara kami bekerja. Waktu keberangkatan dapat disesuaikan dengan kondisi air, dan armada dirawat lewat galangan grup agar siap saat jadwal tiba.',
     statValue: '±200',
     statLabel: 'pergerakan kapal per hari di Sungai Mahakam',
     statSource: 'Sumber: Kaltim Kece, September 2025.',

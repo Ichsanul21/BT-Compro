@@ -1,23 +1,36 @@
 import { company, content, navItems } from '../data/content'
 import { whatsappHref } from '../data/whatsapp'
+import { Wave } from './Wave'
 
 export function Footer() {
   const waDefault = whatsappHref('default')
   const year = new Date().getFullYear()
 
   return (
-    <footer className="on-dark border-t border-line-dark bg-abyss text-white">
-      <div className="shell grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1.2fr]">
+    <footer className="on-dark relative overflow-hidden bg-navy-deep text-white">
+      <Wave fill="text-brand-strong" />
+
+      <div className="shell relative z-10 grid gap-10 pt-28 pb-12 md:grid-cols-[1.5fr_1fr_1.2fr]">
         <div>
-          <p className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-brand" />
-            <span className="text-lg font-semibold tracking-[-0.02em] text-white">{content.brand.name}</span>
+          <p className="flex items-center gap-2">
+            <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true" className="shrink-0">
+              <path
+                d="M2 13 C6 3 10 3 14 10 C17 15 21 16 25 9 C28 4 31 5 32 8"
+                fill="none"
+                stroke="#f40001"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span className="font-display text-2xl leading-none font-extrabold tracking-[0.03em] text-white uppercase">
+              {content.brand.name}
+            </span>
           </p>
           <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-steel-300">{content.footer.tagline}</p>
         </div>
 
         <nav aria-label="Navigasi footer">
-          <p className="chapter-label text-steel-300">{content.footer.navLabel}</p>
+          <p className="label-mono tracking-[0.12em] text-red-on-dark uppercase">{content.footer.navLabel}</p>
           <ul className="mt-4 flex flex-col">
             {navItems.map((item) => (
               <li key={item.id}>
@@ -33,7 +46,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <p className="chapter-label text-steel-300">{content.footer.contactLabel}</p>
+          <p className="label-mono tracking-[0.12em] text-red-on-dark uppercase">{content.footer.contactLabel}</p>
           <address className="mt-4 text-sm leading-[1.75] text-steel-300 not-italic">
             {company.legalName}
             <br />
@@ -43,11 +56,8 @@ export function Footer() {
             <br />
             {company.address.region} {company.address.postalCode}
           </address>
-          <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-steel-300 uppercase">
-            {company.coordinates.lat.toFixed(4)}°, {company.coordinates.lng.toFixed(4)}°
-          </p>
           {waDefault ? (
-            <p className="mt-2">
+            <p className="mt-3">
               <a
                 href={waDefault}
                 target="_blank"
@@ -61,7 +71,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-line-dark">
+      <div className="relative z-10 border-t border-line-dark">
         <div className="shell flex flex-col gap-2 py-5 font-mono text-[10px] tracking-[0.08em] text-steel-300 uppercase sm:flex-row sm:justify-between">
           <p>
             © {year} {company.legalName}

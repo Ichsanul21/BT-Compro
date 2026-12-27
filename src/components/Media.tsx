@@ -9,6 +9,8 @@ type MediaProps = {
   className?: string
   caption?: string
   imgClassName?: string
+  srcSet?: string
+  sizes?: string
 }
 
 export function Media({
@@ -20,6 +22,8 @@ export function Media({
   className = '',
   caption,
   imgClassName = '',
+  srcSet,
+  sizes,
 }: MediaProps) {
   const [failed, setFailed] = useState(false)
 
@@ -49,6 +53,8 @@ export function Media({
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : undefined}
         decoding={priority ? 'sync' : 'async'}
+        srcSet={srcSet}
+        sizes={sizes}
         onError={() => setFailed(true)}
         className={`block w-full ${imgClassName}`.trim()}
       />

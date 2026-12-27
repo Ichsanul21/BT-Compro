@@ -13,21 +13,21 @@ export function SectionHeading({ title, titleAccent, intro, tone = 'light' }: Se
     <Reveal>
       <div className="max-w-4xl">
         <h2
-          className={`text-[clamp(2rem,4.4vw,3.7rem)] leading-[1.06] font-light tracking-[-0.035em] text-balance ${
-            dark ? 'text-white' : 'text-navy-950'
+          className={`font-display text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[0.95] font-bold tracking-[0.005em] text-balance uppercase ${
+            dark ? 'text-white' : 'text-navy'
           }`}
         >
           {title}
           {titleAccent ? (
             <>
               {' '}
-              <span className="font-normal text-brand">{titleAccent}</span>
+              <span className="text-brand">{titleAccent}</span>
             </>
           ) : null}
         </h2>
         {intro ? (
           <p
-            className={`mt-5 max-w-[58ch] text-[17px] leading-[1.7] ${
+            className={`mt-5 max-w-[60ch] text-[17px] leading-[1.7] ${
               dark ? 'text-steel-300' : 'text-steel-600'
             }`}
           >

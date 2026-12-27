@@ -15,6 +15,9 @@ Semua foto di `public/images/` menampilkan KM Prince Soya milik PT Bunga Teratai
 |---|---|---|---|---|
 | `hero.webp` | KM Prince Soya bertolak dari Parepare dibantu tugboat, Desember 2026 | https://makassar.tribunnews.com/parepare/1861812/angin-kencang-dan-gelombang-tinggi-di-parepare-km-prince-soya-tetap-berlayar-ke-samarinda | Tribun Parepare | pending |
 | `boarding.webp` | Penumpang memasuki KM Prince Soya di Pelabuhan Samarinda, Maret 2026 | https://radarmedia.id/arus-mudik-di-pelabuhan-samarinda-penumpang-kapal-capai-1-750-orang | Dimas / MKN / Radar Media Network | pending |
+| `tug.webp` | Tugboat SYUKUR 78 berlayar di perairan | https://syukurbersaudara.id/images/hero.webp | Dokumentasi PT Syukur Bersaudara (grup usaha) | pending |
+| `tug-900.webp` | Turunan 900px dari `tug.webp` untuk layar kecil | https://syukurbersaudara.id/images/hero.webp | Dokumentasi PT Syukur Bersaudara (grup usaha) | pending |
+| `tug-docking.webp` | Tugboat SYUKUR 78 menjalani perawatan di galangan | https://syukurbersaudara.id/images/closing-3.webp | Dokumentasi PT Syukur Bersaudara (grup usaha) | pending |
 
 Kandidat lain yang belum dipakai ada di `docs/ASSETS.md`.
 

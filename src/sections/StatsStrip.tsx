@@ -1,5 +1,6 @@
 import { fleet, getFleetStats } from '../data/fleet'
 import { company, content } from '../data/content'
+import { Wave } from '../components/Wave'
 
 const stats = getFleetStats(fleet)
 
@@ -14,26 +15,23 @@ const items = [
 
 export function StatsStrip() {
   return (
-    <section aria-label="Ringkasan armada" className="border-b border-line bg-sand text-navy-950">
-      <div className="shell pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
-          <p className="chapter-label text-steel-600">{content.stats.eyebrowLeft}</p>
-          <p className="chapter-label text-steel-600">{content.stats.eyebrowRight}</p>
-        </div>
+    <section aria-label="Ringkasan armada" className="relative overflow-hidden bg-white pb-14 text-navy md:pb-16">
+      <Wave fill="text-navy-deep" />
 
-        <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="shell relative z-10 pt-24 sm:pt-28">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
           {items.map((item, index) => (
             <div
               key={item.key}
-              className={`flex flex-col-reverse py-8 pr-4 ${
+              className={`flex flex-col-reverse ${
                 index > 0 ? 'lg:border-line lg:border-l lg:pl-6' : ''
               }`}
             >
               <dt className="label-mono mt-3 tracking-[0.14em] text-steel-600 uppercase">{item.label}</dt>
               <dd
                 data-stat={item.key}
-                className={`text-[clamp(2.5rem,4.8vw,3.9rem)] leading-none font-light tracking-[-0.04em] tabular-nums ${
-                  item.key === 'total' ? 'text-brand' : 'text-navy-950'
+                className={`font-display text-[clamp(3rem,5.6vw,4.8rem)] leading-[0.85] font-bold tracking-[0.01em] tabular-nums ${
+                  item.key === 'total' ? 'text-brand' : 'text-navy'
                 }`}
               >
                 {item.value}

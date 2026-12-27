@@ -1,15 +1,40 @@
 import { ArrowUpRight } from 'lucide-react'
-import { chapters, content, services } from '../data/content'
+import { content, services } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
-import { ChapterLabel } from '../components/ChapterLabel'
+import { Media } from '../components/Media'
+import { Wave } from '../components/Wave'
 
 export function Services() {
+  const media = content.services
+
   return (
-    <section id="layanan" className="border-b border-line bg-sand py-20 text-navy-950 md:py-28">
-      <div className="shell grid gap-8 lg:grid-cols-[180px_1fr] lg:gap-12">
-        <div>
-          <div className="lg:sticky lg:top-24">
-            <ChapterLabel number={chapters.services.number} label={chapters.services.label} />
+    <section id="layanan" className="relative overflow-hidden bg-white py-20 text-navy md:py-28">
+      <Wave fill="text-navy" />
+
+      <div className="shell relative z-10 grid gap-14 pt-4 lg:grid-cols-[0.94fr_1.06fr] lg:items-start lg:gap-16">
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-8 -left-5 h-32 w-32 rounded-full bg-brand-soft sm:h-44 sm:w-44"
+          />
+          <Media
+            src={media.mediaSrc}
+            alt={media.mediaAlt}
+            width={1200}
+            height={675}
+            caption={media.mediaCaption}
+            className="relative"
+            imgClassName="h-[320px] w-full rounded-[6rem_2.5rem_6rem_2.5rem] object-cover sm:h-[420px]"
+          />
+          <div className="absolute -right-2 bottom-14 h-32 w-32 overflow-hidden rounded-full border-4 border-white shadow-[var(--shadow-float)] sm:h-40 sm:w-40 lg:bottom-16 lg:h-44 lg:w-44">
+            <img
+              src={media.insetSrc}
+              alt={media.insetAlt}
+              width={1400}
+              height={1050}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
 
@@ -20,15 +45,15 @@ export function Services() {
             intro={content.services.intro}
           />
 
-          <div className="mt-10 border-t border-line">
+          <div className="mt-8">
             {services.map((service) => (
-              <article
-                key={service.id}
-                className="grid gap-3 border-b border-line py-7 md:grid-cols-[280px_1fr] md:gap-8"
-              >
-                <h3 className="text-xl font-medium tracking-[-0.015em] text-navy-950">{service.title}</h3>
+              <article key={service.id} className="flex gap-4 border-b border-line py-6 first:border-t">
+                <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
                 <div>
-                  <p className="max-w-[58ch] text-[15px] leading-[1.75] text-steel-600">{service.body}</p>
+                  <h3 className="font-display text-[26px] leading-tight font-semibold tracking-[0.02em] uppercase">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.7] text-steel-600">{service.body}</p>
                   {service.link ? (
                     <a
                       href={service.link.href}

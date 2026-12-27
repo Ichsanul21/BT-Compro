@@ -1,19 +1,17 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/barlow-condensed/latin-800.css";
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans Variable", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-abyss: #04141f;
-  --color-ink: #0a2230;
-  --color-sand: #f4f1e9;
-  --color-navy-950: #07101f;
-  --color-navy-900: #0f172a;
-  --color-navy-800: #1e293b;
-  --color-paper: #f3f0ea;
-  --color-paper-raised: #faf8f4;
+  --color-navy: #0b2a40;
+  --color-navy-deep: #071d2e;
+  --color-ice: #f3f5f8;
   --color-white: #ffffff;
   --color-steel-600: #475569;
   --color-steel-300: #cbd5e1;
@@ -25,8 +23,10 @@
   --color-brand-soft: #fff1f1;
   --color-red-on-dark: #ff9b9b;
 
-  --color-line: rgba(4, 20, 31, 0.16);
-  --color-line-dark: rgba(244, 241, 233, 0.16);
+  --color-line: rgba(11, 42, 64, 0.14);
+  --color-line-dark: rgba(255, 255, 255, 0.18);
+
+  --shadow-float: 0 24px 60px -28px rgba(11, 42, 64, 0.4);
 }
 
 @layer base {
@@ -37,8 +37,8 @@
 
   body {
     margin: 0;
-    background-color: var(--color-abyss);
-    color: var(--color-white);
+    background-color: var(--color-white);
+    color: var(--color-navy);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
@@ -59,6 +59,10 @@
     outline-color: var(--color-red-on-dark);
   }
 
+  .on-red :focus-visible {
+    outline-color: #fff;
+  }
+
   a[href],
   button,
   summary,
@@ -68,111 +72,84 @@
 
   section[id],
   main[id] {
-    scroll-margin-top: 64px;
+    scroll-margin-top: 88px;
   }
 
   [id] {
-    scroll-margin-top: 64px;
+    scroll-margin-top: 88px;
   }
 }
 
 @layer components {
   .shell {
-    @apply relative mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-14;
+    @apply relative mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-brand-strong px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-brand-dark focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-strong px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-dark focus-visible:outline-offset-4;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none border border-navy-950 px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-navy-950 transition-colors duration-200 hover:bg-navy-950 hover:text-white focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-navy/25 bg-white px-6 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-offset-4;
   }
 
   .btn-inverse {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none border border-white/45 px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-white hover:text-abyss focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-navy focus-visible:outline-offset-4;
   }
 
   .btn-light {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-white px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-navy-950 transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong focus-visible:outline-offset-4;
   }
 
   .label-mono {
     @apply font-mono text-[11px] font-medium;
   }
 
-  .chapter-label {
-    @apply font-mono text-[11px] font-medium tracking-[0.18em] uppercase;
-  }
-
-  .rule-red {
-    @apply block h-px w-12 bg-brand;
-  }
-
-  .arrow-box {
-    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-brand text-abyss;
-  }
-
   .nav-link {
-    @apply inline-flex min-h-11 items-center text-sm font-medium text-white/75 transition-colors duration-200 hover:text-white;
+    @apply inline-flex min-h-11 items-center font-display text-[16px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200;
   }
 
-  .text-link {
+  .display-title {
+    @apply font-display font-bold uppercase;
+    letter-spacing: 0.005em;
+  }
+
+  .text-link-light {
     @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-red-on-dark;
   }
 
   .text-link-dark {
-    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy-950 transition-colors hover:text-brand-strong;
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-brand-strong;
   }
 }
 
-/* Tanda sudut tipis ala lembar peta, dipakai pada bingkai foto. */
-.photo-frame {
-  position: relative;
+/* Lapisan gelap di atas foto hero supaya teks terbaca. */
+.hero-overlay {
+  background: linear-gradient(100deg, #071d2e 4%, rgba(7, 29, 46, 0.9) 34%, rgba(7, 29, 46, 0.42) 66%, rgba(7, 29, 46, 0.08) 100%);
 }
 
-.photo-frame::before,
-.photo-frame::after {
-  content: "";
-  position: absolute;
-  z-index: 10;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-
-.photo-frame::before {
-  top: 0;
-  left: 0;
-  border-top: 1px solid var(--color-brand);
-  border-left: 1px solid var(--color-brand);
-}
-
-.photo-frame::after {
-  right: 0;
-  bottom: 0;
-  border-right: 1px solid var(--color-brand);
-  border-bottom: 1px solid var(--color-brand);
+@media (max-width: 767px) {
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(7, 29, 46, 0.72) 0%, rgba(7, 29, 46, 0.58) 42%, rgba(7, 29, 46, 0.9) 100%);
+  }
 }
 
 .hero-media img {
-  animation: hero-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes hero-in {
   from {
-    opacity: 0;
-    transform: scale(1.03);
+    transform: scale(1.05);
   }
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(22px);
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);

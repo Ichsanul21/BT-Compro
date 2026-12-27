@@ -1,69 +1,67 @@
 import { ArrowUpRight } from 'lucide-react'
-import { chapters, company, content } from '../data/content'
+import { company, content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
-import { ChapterLabel } from '../components/ChapterLabel'
 import { Media } from '../components/Media'
+import { Wave } from '../components/Wave'
 
 export function About() {
   const about = content.about
 
   return (
-    <section id="tentang" className="border-b border-line bg-white py-20 text-navy-950 md:py-28">
-      <div className="shell grid gap-8 lg:grid-cols-[180px_1fr] lg:gap-12">
-        <div>
-          <div className="lg:sticky lg:top-24">
-            <ChapterLabel number={chapters.about.number} label={chapters.about.label} />
-          </div>
-        </div>
+    <section id="tentang" className="relative overflow-hidden bg-ice py-20 text-navy md:py-28">
+      <Wave fill="text-white" />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-32 -right-24 h-72 w-72 rounded-full bg-brand-soft sm:h-96 sm:w-96"
+      />
 
+      <div className="shell relative z-10 grid gap-12 pt-4 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
         <div>
           <SectionHeading title={about.title} titleAccent={about.titleAccent} />
 
-          <div className="mt-9 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
-            <div>
-              <div className="space-y-5 text-[17px] leading-[1.75] text-steel-600">
-                <p>{about.body1}</p>
-                <p>{about.body2}</p>
-              </div>
-
-              <dl className="mt-8 border-t border-line">
-                {about.facts.map((fact) => (
-                  <div key={fact.label} className="grid grid-cols-[110px_1fr] gap-4 border-b border-line py-3.5">
-                    <dt className="label-mono tracking-[0.12em] text-steel-600 uppercase">{fact.label}</dt>
-                    <dd className="text-[15px] text-navy-950">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-5">
-                <a
-                  href={company.shipyard.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link-dark"
-                >
-                  {about.groupLink}
-                  <ArrowUpRight aria-hidden="true" size={16} />
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <div className="photo-frame relative">
-                <Media
-                  src={about.mediaSrc}
-                  alt={about.mediaAlt}
-                  width={about.mediaWidth}
-                  height={about.mediaHeight}
-                  className="overflow-hidden"
-                  imgClassName="h-[360px] w-full object-cover sm:h-[480px]"
-                />
-              </div>
-              <p className="mt-4 font-mono text-[10px] leading-relaxed tracking-[0.06em] text-steel-600 uppercase">
-                {about.mediaCaption}
-              </p>
-            </div>
+          <div className="mt-6 space-y-5 text-[17px] leading-[1.75] text-steel-600">
+            <p>{about.body1}</p>
+            <p>{about.body2}</p>
           </div>
+
+          <ul className="mt-7 flex flex-wrap gap-2.5">
+            {about.pills.map((pill) => (
+              <li
+                key={pill}
+                className="rounded-full border border-line bg-white px-4 py-2 font-mono text-[11px] tracking-[0.04em] text-navy"
+              >
+                {pill}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6">
+            <a
+              href={company.shipyard.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link-dark"
+            >
+              {about.groupLink}
+              <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-6 -right-4 h-36 w-36 rounded-full bg-brand sm:h-48 sm:w-48"
+          />
+          <Media
+            src={about.mediaSrc}
+            alt={about.mediaAlt}
+            width={about.mediaWidth}
+            height={about.mediaHeight}
+            caption={about.mediaCaption}
+            className="relative"
+            imgClassName="h-[360px] w-full rounded-[2.5rem_6rem_2.5rem_6rem] object-cover sm:h-[500px] sm:rounded-[3rem_8rem_3rem_8rem]"
+          />
         </div>
       </div>
     </section>
