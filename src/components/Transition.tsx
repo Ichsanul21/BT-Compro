@@ -1,6 +1,7 @@
 ﻿type TransitionProps = {
   seed: number
   flip?: boolean
+  shift?: number
   className?: string
 }
 
@@ -74,7 +75,7 @@ function ribbonPath(seed: number, cfg: RibbonConfig) {
   )
 }
 
-export function Transition({ seed, flip = false, className = '' }: TransitionProps) {
+export function Transition({ seed, flip = false, shift = 0, className = '' }: TransitionProps) {
   const pale = ribbonPath(seed, {
     y: 66,
     amp: 18,
@@ -98,6 +99,7 @@ export function Transition({ seed, flip = false, className = '' }: TransitionPro
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[96px] overflow-hidden sm:h-[130px] ${className}`}
+      style={shift ? { transform: `translateY(${shift}px)` } : undefined}
     >
       <div className={`relative h-full w-full ${flip ? '-scale-x-100' : ''}`}>
         <svg
