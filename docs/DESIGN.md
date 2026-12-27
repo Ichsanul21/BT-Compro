@@ -76,7 +76,7 @@ Plus Jakarta Sans (display dan body) dan JetBrains Mono (label data), self-host 
 
 ### Navbar
 
-- Fixed di atas. Di posisi paling atas: full-width putih dengan border bawah, tinggi 64px mobile dan 80px desktop, konten dalam lebar maksimal 1280px. Setelah scroll lebih dari 24px: menyusut jadi pill mengambang (`rounded-full`, tinggi 64px, lebar maksimal 1040px, latar putih, border, shadow) dengan transisi 300ms.
+- Fixed di atas. Di posisi paling atas: full-width putih tanpa border, tinggi 64px mobile dan 80px desktop, konten dalam lebar maksimal 1280px. Setelah scroll lebih dari 24px: menyusut jadi pill mengambang (`rounded-full`, tinggi 64px, lebar maksimal 1040px, latar putih, tanpa border, hanya shadow lembut) dengan transisi 300ms.
 - Kiri: ikon `/icon-512.png` 40px dengan sudut 12px, wordmark teks "Bunga Teratai", subjudul mono "Samarinda". Kanan: CTA pill merah "Hubungi kami" (44px) dan tombol menu mobile 44px.
 - Link nav: Beranda, Tentang, Armada, Layanan, Kontak. Saat pill, jarak dan padding dijaga rapi: ikon dan teks tidak terpotong, CTA tidak menempel tepi pill.
 - Menu mobile memakai `button[aria-controls="mobile-menu"]`, Escape menutup dan mengembalikan fokus, klik tautan menutup. Panel mobile putih: di atas menempel penuh di bawah bar, saat scrolled menjadi dropdown `rounded-3xl` di bawah pill.

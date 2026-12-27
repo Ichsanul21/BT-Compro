@@ -31,15 +31,13 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? '' : 'border-b border-line bg-white'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled ? '' : 'bg-white'}`}
     >
       <div
         data-navbar
         className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-out ${
           scrolled
-            ? 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1040px] rounded-full border border-line bg-white px-3 shadow-[0_18px_44px_-24px_rgba(7,16,31,0.45)] sm:px-4'
+            ? 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1040px] rounded-full bg-white px-3 shadow-[0_18px_44px_-24px_rgba(7,16,31,0.45)] sm:px-4'
             : 'h-16 w-full max-w-[1280px] px-5 sm:h-20 sm:px-8 lg:px-12'
         }`}
       >
@@ -97,8 +95,8 @@ export function Navbar() {
         hidden={!open}
         className={
           scrolled
-            ? 'absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1040px] rounded-3xl border border-line bg-white p-3 shadow-[0_24px_50px_-28px_rgba(7,16,31,0.5)] lg:hidden'
-            : 'border-t border-line bg-white lg:hidden'
+            ? 'absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1040px] rounded-3xl bg-white p-3 shadow-[0_24px_50px_-28px_rgba(7,16,31,0.5)] lg:hidden'
+            : 'bg-white shadow-[0_24px_50px_-28px_rgba(7,16,31,0.25)] lg:hidden'
         }
       >
         <nav aria-label="Navigasi seluler" className={scrolled ? '' : 'shell py-3'}>
