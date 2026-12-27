@@ -88,7 +88,7 @@ export function Hero() {
         </div>
       </div>
 
-      <Transition seed={11} shift={34} />
+      <Transition seed={11} shift={84} />
     </section>
   )
 }
