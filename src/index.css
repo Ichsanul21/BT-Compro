@@ -160,8 +160,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -2%;
-  width: 104%;
+  left: -10%;
+  width: 120%;
   height: 100%;
   animation: wave-drift 13s ease-in-out infinite alternate;
   will-change: transform;
@@ -186,10 +186,10 @@
 
 @keyframes wave-drift {
   from {
-    transform: translate3d(-1.3%, 0, 0);
+    transform: translate3d(-0.8%, 0, 0);
   }
   to {
-    transform: translate3d(1.3%, 0, 0);
+    transform: translate3d(0.8%, 0, 0);
   }
 }
 
