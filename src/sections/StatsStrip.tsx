@@ -16,7 +16,7 @@ const items = [
 export function StatsStrip() {
   return (
     <section aria-label="Ringkasan armada" className="relative overflow-hidden bg-cream text-ink">
-      <div className="shell relative z-10 flex min-h-[300px] items-center pt-10 pb-36 sm:min-h-[340px] sm:pt-12 sm:pb-44">
+      <div className="shell relative z-10 flex min-h-[260px] items-center pt-8 pb-32 sm:min-h-[300px] sm:pt-10 sm:pb-40">
         <dl className="grid w-full grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
           {items.map((item, index) => (
             <div

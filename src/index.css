@@ -126,7 +126,7 @@
     top: 88px;
     bottom: auto;
     left: auto;
-    width: 54%;
+    width: 58%;
     height: calc(100% - 88px - 44px);
     clip-path: url(#hero-photo-edge);
     -webkit-mask-image: linear-gradient(

@@ -39,17 +39,17 @@ export function Hero() {
         />
       </div>
 
-      <div className="shell relative z-10 flex min-h-[660px] flex-col justify-center pt-32 pb-[356px] sm:pt-36 sm:pb-[404px] lg:min-h-[660px] lg:items-start lg:pb-36">
-        <div className="w-full lg:w-[48%]">
+      <div className="shell relative z-10 flex min-h-[620px] flex-col justify-center pt-32 pb-[356px] sm:pt-36 sm:pb-[404px] lg:min-h-[620px] lg:items-start lg:pt-28 lg:pb-32">
+        <div className="w-full lg:w-[46%]">
           <Reveal>
-            <h1 className="text-[clamp(2.4rem,4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-ink">
+            <h1 className="text-[clamp(2.3rem,3.6vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-ink">
               {content.hero.titleLead}{' '}
               <span className="block text-punchy">{content.hero.titleAccent}</span>
             </h1>
-            <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.7] text-ink-soft sm:text-[17px]">
+            <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.7] text-ink-soft sm:text-[17px]">
               {content.hero.subtitle}
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <WhatsAppButton
                 need="default"
                 label={content.hero.ctaQuote}
@@ -64,7 +64,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={140}>
-            <ul className="mt-9 grid gap-2.5 sm:grid-cols-3">
+            <ul className="mt-7 grid gap-2.5 sm:grid-cols-3">
               {shortcuts.map((item) => (
                 <li key={item.href}>
                   <a
