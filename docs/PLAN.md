@@ -1,4 +1,4 @@
-# Company Profile PT Bunga Teratai Implementation Plan
+﻿# Company Profile PT Bunga Teratai Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -46,10 +46,10 @@
 - `tsconfig.json` sama dengan compro-sb: target ES2022, JSX react-jsx, strict, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, `types: ["vite/client"]`, `include: ["src"]`.
 - `index.html`: `lang="id"`, viewport tanpa `user-scalable=no`, title "PT Bunga Teratai | Charter Tongkang dan Tugboat Samarinda", meta description, theme-color `#07101f`, OG/Twitter dasar dengan `/og-image.jpg` 1200x630, JSON-LD `Organization` hanya field terverifikasi (nama, foundingDate 1994, alamat Mulawarman, areaServed Indonesia), preload hero bila sudah ada, `<div id="root">`, `<noscript>` berisi nama dan alamat, script `/src/main.tsx`. Canonical ditulis sebagai komentar sampai domain final.
 
-- [ ] Jalankan `git init` di root.
-- [ ] Tulis file konfigurasi, `index.html`, `src/main.tsx`, stub `App.tsx` minimal, `src/index.css` dengan `@import "tailwindcss";`, `.gitignore` (node_modules, dist, .asset-cache, test-results, playwright-report), README berisi perintah dan catatan domain.
-- [ ] `npm install`, `npm run check:data` belum ada (lewati), `npm run build` lulus dan menghasilkan `dist/index.html`.
-- [ ] Commit: `chore: scaffold vite react tailwind project`.
+- [x] Jalankan `git init` di root.
+- [x] Tulis file konfigurasi, `index.html`, `src/main.tsx`, stub `App.tsx` minimal, `src/index.css` dengan `@import "tailwindcss";`, `.gitignore` (node_modules, dist, .asset-cache, test-results, playwright-report), README berisi perintah dan catatan domain.
+- [x] `npm install`, `npm run check:data` belum ada (lewati), `npm run build` lulus dan menghasilkan `dist/index.html`.
+- [x] Commit: `chore: scaffold vite react tailwind project`.
 
 ### Task 2: Data armada, konten, WhatsApp, dan pemeriksa data
 
@@ -109,10 +109,10 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 - Semua `templates` tidak kosong, tidak mengandung `—`, dan sama persis dengan tabel di `docs/CONTENT.md`; `whatsappNumber === '6281258070694'`; `needOptions` punya 5 key; `whatsappHref('default')` diawali `'https://wa.me/6281258070694?text='`; `waLink('6281258070694', templates.default)` tidak memuat spasi atau karakter mentah yang belum ter-encode.
 - `services.length === 4`, `clients.length === 5`, `history.length === 1` dengan periode 1994; nama klien dan semua teks content tidak memuat `Badranaya`, `Kaltaqa`, `testimoni`, `254`, `ISM`, `ISO`, `jasa tunda`.
 
-- [ ] Tulis `scripts/check-data.ts` lebih dulu, jalankan `npm run check:data`, pastikan gagal karena modul data belum ada.
-- [ ] Implementasi `fleet.ts` (data persis tabel `docs/CONTENT.md`), `whatsapp.ts`, `content.ts` sampai `npm run check:data` lulus.
-- [ ] Jalankan `npm run build` dan `npm run check:data`.
-- [ ] Commit: `feat: add fleet, whatsapp templates, and content data`.
+- [x] Tulis `scripts/check-data.ts` lebih dulu, jalankan `npm run check:data`, pastikan gagal karena modul data belum ada.
+- [x] Implementasi `fleet.ts` (data persis tabel `docs/CONTENT.md`), `whatsapp.ts`, `content.ts` sampai `npm run check:data` lulus.
+- [x] Jalankan `npm run build` dan `npm run check:data`.
+- [x] Commit: `feat: add fleet, whatsapp templates, and content data`.
 
 ### Task 3: Tema Tailwind v4, Reveal, Navbar, Footer
 
@@ -129,9 +129,9 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 - `WhatsAppButton.tsx`: props `{ need?: NeedKey; label: string; variant: 'primary' | 'secondary' | 'inverse'; fallbackHref?: string; className?: string }`. Memanggil `whatsappHref(need)`. Bila tidak null: `<a href target="_blank" rel="noopener noreferrer">` dengan ikon `MessageCircle` `aria-hidden`. Bila null dan `fallbackHref` ada: anchor ke fallback. Bila null tanpa fallback: return `null`. Tidak pernah merender `href="#"`.
 - `App.tsx`: skip link ke `#main-content` (sr-only sampai fokus), `Navbar`, `<main id="main-content">` dengan section sementara ber-id `beranda`, `layanan`, `armada`, `rute`, `tentang`, `kontak` berisi heading, `Footer`.
 
-- [ ] Implementasi `index.css`, `Reveal`, `SectionHeading`, `WhatsAppButton`, `Navbar`, `Footer`, susun `App.tsx`.
-- [ ] `npm run build` lulus. Jalankan `npm run dev` lalu cek manual Tab pertama fokus ke skip link, Enter pindah ke `#main-content`, menu mobile buka tutup.
-- [ ] Commit: `feat: add theme, reveal, navbar, footer, and whatsapp button`.
+- [x] Implementasi `index.css`, `Reveal`, `SectionHeading`, `WhatsAppButton`, `Navbar`, `Footer`, susun `App.tsx`.
+- [x] `npm run build` lulus. Jalankan `npm run dev` lalu cek manual Tab pertama fokus ke skip link, Enter pindah ke `#main-content`, menu mobile buka tutup.
+- [x] Commit: `feat: add theme, reveal, navbar, footer, and whatsapp button`.
 
 ### Task 4: Pipeline aset gambar, favicon, CREDITS
 
@@ -145,10 +145,10 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 - Favicon: inisial "BT" teks pada latar navy-950, huruf paper; `sharp` membuat `public/favicon.png` 64, `apple-touch-icon.png` 180, `icon-512.png` 512.
 - `CREDITS.md`: tabel semua file di `public/images/` dan ikon, kolom file, subjek, sumber, kredit, status lisensi (`pending` semua untuk foto internet), plus bagian font dan ikon. Setiap file gambar yang dihasilkan script wajib tercantum.
 
-- [ ] Tulis `scripts/fetch-assets.mjs` dan `CREDITS.md`.
-- [ ] Jalankan `npm run assets`, periksa `public/images/*.webp` ada dan ukurannya. Hero (foto terbaik yang tersedia, sementara `prince-soya-radar`) harus ≤ 250 KB; turunkan quality atau width bila lebih.
-- [ ] Tambahkan `<link rel="preload" as="image" href="/images/hero.webp" fetchpriority="high">` di `index.html` bila hero sudah ada.
-- [ ] Commit: `chore: add asset pipeline, icons, and credits`.
+- [x] Tulis `scripts/fetch-assets.mjs` dan `CREDITS.md`.
+- [x] Jalankan `npm run assets`, periksa `public/images/*.webp` ada dan ukurannya. Hero (foto terbaik yang tersedia, sementara `prince-soya-radar`) harus ≤ 250 KB; turunkan quality atau width bila lebih.
+- [x] Tambahkan `<link rel="preload" as="image" href="/images/hero.webp" fetchpriority="high">` di `index.html` bila hero sudah ada.
+- [x] Commit: `chore: add asset pipeline, icons, and credits`.
 
 ### Task 5: Hero, Stats, Media
 
@@ -161,9 +161,9 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 - `Hero.tsx`: `<section id="beranda">`, h1 dari copy, satu frasa ditekankan `text-brand` hanya untuk kata besar, subjudul, dua CTA (`WhatsAppButton need="default" label="Minta penawaran"`, anchor "Lihat armada" ke `#armada`), `Media priority` foto hero. Background paper, garis `.rule-red`.
 - `StatsStrip.tsx`: memanggil `getFleetStats(fleet)`, menampilkan `39`, `18`, `18`, `2`, `1`, dan `1994` dengan angka besar Plus Jakarta Sans dan label mono kecil. Angka berasal dari fungsi, bukan literal.
 
-- [ ] Implementasi `Media`, `StatsStrip`, `Hero`, sambungkan di `App.tsx`.
-- [ ] `npm run build`, cek di dev server tampilan 1440 dan 390.
-- [ ] Commit: `feat: add hero, stats, and media component`.
+- [x] Implementasi `Media`, `StatsStrip`, `Hero`, sambungkan di `App.tsx`.
+- [x] `npm run build`, cek di dev server tampilan 1440 dan 390.
+- [x] Commit: `feat: add hero, stats, and media component`.
 
 ### Task 6: Layanan, alur charter, klien
 
@@ -176,9 +176,9 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 - `CharterSteps.tsx`: memetakan `charterSteps` (4 langkah), nomor besar, ditutup CTA `WhatsAppButton need="default" label="Kirim kebutuhan charter"`.
 - `Clients.tsx`: memetakan `clients`, nama teks, tanpa logo dan tanpa kutipan.
 
-- [ ] Implementasi ketiga section dan urutkan di `App.tsx`: setelah StatsStrip, `Services`, `CharterSteps`, `Clients`.
-- [ ] `npm run build`, cek teks "Jasa tunda" tidak muncul.
-- [ ] Commit: `feat: add services, charter steps, and clients sections`.
+- [x] Implementasi ketiga section dan urutkan di `App.tsx`: setelah StatsStrip, `Services`, `CharterSteps`, `Clients`.
+- [x] `npm run build`, cek teks "Jasa tunda" tidak muncul.
+- [x] Commit: `feat: add services, charter steps, and clients sections`.
 
 ### Task 7: Armada dengan filter dan marquee
 
@@ -191,9 +191,9 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 - `FleetFilter.tsx`: tombol `Semua`, `Tugboat`, `Tongkang`, `Kapal penumpang`, `SPOB`; props `{ value: FleetCategory; onChange: (v: FleetCategory) => void; counts: Record<FleetCategory, number> }`. Setiap tombol `type="button"`, `aria-pressed={value === key}`, minimal 44px, label menyertakan jumlah.
 - `Fleet.tsx`: state `category: FleetCategory` default `'all'`. Daftar memakai `filterFleet(fleet, category)`. Tiap kapal ditampilkan sebagai baris dengan nama (uppercase untuk nama kapal), jenis, GT, tahun, mesin, daya. Baris memakai `<details>` dengan `<summary>` untuk spesifikasi lengkap. Hitungan tampil di heading memakai `getFleetStats(fleet)`. Tidak ada kolom pencarian. Layout mobile bertumpuk, desktop grid baris.
 
-- [ ] Implementasi `FleetMarquee`, `FleetFilter`, `Fleet`, sambungkan di `App.tsx` sebagai `<section id="armada">`.
-- [ ] `npm run build`, cek filter 5 kategori dan semua 39 kapal tampil.
-- [ ] Commit: `feat: add fleet section with filter and marquee`.
+- [x] Implementasi `FleetMarquee`, `FleetFilter`, `Fleet`, sambungkan di `App.tsx` sebagai `<section id="armada">`.
+- [x] `npm run build`, cek filter 5 kategori dan semua 39 kapal tampil.
+- [x] Commit: `feat: add fleet section with filter and marquee`.
 
 ### Task 8: Rute, Tentang, Kontak, Footer aktif
 
@@ -206,9 +206,9 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 - `About.tsx`: `<section id="tentang">`, narasi singkat, timeline memetakan `history` (hanya 1994), blok grup dengan tautan `shipyard.url`, `target="_blank" rel="noopener noreferrer"`.
 - `Contact.tsx`: `<section id="kontak">`, alamat dari `company.address`, tombol WhatsApp untuk semua `needOptions` lewat `WhatsAppButton need={key} label={label} variant="secondary"`. Bila `whatsappHref` null semua, tampilkan paragraf arahan kontak tanpa tombol. Telepon atau email hanya tampil bila field terverifikasi di `content.ts` (saat ini tidak ada).
 
-- [ ] Implementasi keempat bagian, urutkan: Hero, StatsStrip, Services, CharterSteps, Fleet, RouteMap, Clients, About, Contact, Footer.
-- [ ] `npm run build`, cek anchor semua section dan tautan eksternal.
-- [ ] Commit: `feat: add route map, about, contact, and footer`.
+- [x] Implementasi keempat bagian, urutkan: Hero, StatsStrip, Services, CharterSteps, Fleet, RouteMap, Clients, About, Contact, Footer.
+- [x] `npm run build`, cek anchor semua section dan tautan eksternal.
+- [x] Commit: `feat: add route map, about, contact, and footer`.
 
 ### Task 9: QA otomatis Playwright
 
@@ -230,9 +230,9 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
   - Aset: setiap file di `public/images/` tercantum di `CREDITS.md`; `public/images/hero.webp` ada dan ≤ 256000 byte; jalankan pemeriksaan ukuran `dist` bila folder ada: total JS gzip ≤ 92160 byte, CSS gzip ≤ 30720 byte, total woff2 ≤ 204800 byte.
   - Console error, pageerror, response ≥ 400, dan requestfailed tercatat sebagai issue.
 
-- [ ] Tulis `scripts/qa.mjs`.
-- [ ] Jalankan `npm run build`, `npm run preview` atau `npm run dev` di terminal terpisah, lalu `npm run qa`. Perbaiki semua issue sampai `QA PASSED`.
-- [ ] Commit: `test: add automated qa checks`.
+- [x] Tulis `scripts/qa.mjs`.
+- [x] Jalankan `npm run build`, `npm run preview` atau `npm run dev` di terminal terpisah, lalu `npm run qa`. Perbaiki semua issue sampai `QA PASSED`.
+- [x] Commit: `test: add automated qa checks`.
 
 ### Task 10: README, audit performa manual, dan checklist rilis
 
@@ -242,10 +242,10 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 **Interfaces:**
 - `README.md`: cara menjalankan, struktur folder, cara mengubah data (`src/data`), cara mengisi nomor WhatsApp dan template, cara menambah foto (`fetch-assets.mjs` + `CREDITS.md`), catatan tanpa backend/input, script npm, catatan Chrome path untuk QA, deploy statis `dist/`, checklist rilis.
 
-- [ ] Jalankan `npm run build`, `npm run check:data`, `npm run qa` dan catat hasil nyata.
-- [ ] Jalankan Lighthouse mobile manual terhadap `npm run preview` untuk beranda dan catat skor nyata di README. Jangan tulis target sebagai hasil.
-- [ ] Tulis checklist rilis: ganti foto `pending` dengan foto berizin atau kiriman klien; verifikasi ulang nomor WhatsApp dan template; konfirmasi telepon, email, logo; tambahkan canonical setelah domain final; set `noindex` sementara bila masih prototipe.
-- [ ] Commit: `docs: add readme, release checklist, and measured performance notes`.
+- [x] Jalankan `npm run build`, `npm run check:data`, `npm run qa` dan catat hasil nyata.
+- [x] Jalankan Lighthouse mobile manual terhadap `npm run preview` untuk beranda dan catat skor nyata di README. Jangan tulis target sebagai hasil.
+- [x] Tulis checklist rilis: ganti foto `pending` dengan foto berizin atau kiriman klien; verifikasi ulang nomor WhatsApp dan template; konfirmasi telepon, email, logo; tambahkan canonical setelah domain final; set `noindex` sementara bila masih prototipe.
+- [x] Commit: `docs: add readme, release checklist, and measured performance notes`.
 
 ## Catatan ketergantungan data
 
