@@ -64,10 +64,7 @@ export function About() {
         </div>
       </div>
 
-      <Transition
-        variant="ribbons"
-        layers={['text-lemonade', 'text-punchy', 'text-cherry', 'text-cream']}
-      />
+      <Transition seed={37} />
     </section>
   )
 }

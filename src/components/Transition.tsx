@@ -1,53 +1,119 @@
-﻿type Variant = 'ribbons' | 'sweep' | 'dip' | 'scallop'
-
-type TransitionProps = {
-  variant: Variant
-  layers: readonly string[]
+﻿type TransitionProps = {
+  seed: number
   flip?: boolean
   className?: string
 }
 
-const PATHS: Record<Variant, readonly string[]> = {
-  ribbons: [
-    'M0,30 C220,54 380,14 600,34 C820,54 1000,62 1180,40 C1300,26 1380,28 1440,38 L1440,160 L0,160 Z',
-    'M0,50 C240,72 420,36 660,56 C880,72 1040,80 1220,62 C1320,50 1390,54 1440,62 L1440,160 L0,160 Z',
-    'M0,72 C260,90 460,58 700,76 C920,92 1080,98 1260,84 C1350,76 1400,80 1440,86 L1440,160 L0,160 Z',
-    'M0,94 C280,108 500,82 740,98 C960,112 1120,116 1300,106 C1370,102 1410,104 1440,110 L1440,160 L0,160 Z',
-  ],
-  sweep: [
-    'M0,40 C260,14 520,72 840,50 C1100,32 1300,10 1440,28 L1440,160 L0,160 Z',
-    'M0,76 C320,56 600,102 920,82 C1160,64 1330,54 1440,64 L1440,160 L0,160 Z',
-  ],
-  dip: [
-    'M0,36 C340,90 620,94 920,60 C1140,30 1310,32 1440,48 L1440,160 L0,160 Z',
-    'M0,70 C360,108 660,108 980,80 C1190,60 1340,66 1440,80 L1440,160 L0,160 Z',
-  ],
-  scallop: [
-    'M0,40 Q90,18 180,40 T360,40 T540,40 T720,40 T900,40 T1080,40 T1260,40 T1440,40 L1440,160 L0,160 Z',
-    'M0,62 Q110,42 220,62 T440,62 T660,62 T880,62 T1100,62 T1320,62 T1540,62 L1540,160 L0,160 Z',
-    'M0,84 Q130,66 260,84 T520,84 T780,84 T1040,84 T1300,84 T1560,84 L1560,160 L0,160 Z',
-  ],
+type Point = [number, number]
+
+type RibbonConfig = {
+  y: number
+  amp: number
+  freq: number
+  thick: number
+  thickVar: number
+  jitter: number
+  points: number
 }
 
-export function Transition({ variant, layers, flip = false, className = '' }: TransitionProps) {
-  const paths = PATHS[variant]
+function mulberry32(seed: number) {
+  let a = seed
+  return () => {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function curveSegments(points: Point[]) {
+  let d = ''
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const p0 = points[i - 1] ?? points[i]
+    const p1 = points[i]
+    const p2 = points[i + 1]
+    const p3 = points[i + 2] ?? p2
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6
+    d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`
+  }
+  return d
+}
+
+function ribbonPath(seed: number, cfg: RibbonConfig) {
+  const rand = mulberry32(seed)
+  const phaseA = rand() * Math.PI * 2
+  const phaseB = rand() * Math.PI * 2
+  const phaseC = rand() * Math.PI * 2
+  const top: Point[] = []
+  const bottom: Point[] = []
+
+  for (let i = 0; i < cfg.points; i += 1) {
+    const t = i / (cfg.points - 1)
+    const x = t * 1440
+    const wave =
+      Math.sin(t * Math.PI * cfg.freq + phaseA) * cfg.amp +
+      Math.sin(t * Math.PI * (cfg.freq * 1.9) + phaseB) * cfg.amp * 0.45
+    const y = cfg.y + wave + (rand() - 0.5) * cfg.jitter
+    const bulge = Math.pow(Math.sin(t * Math.PI * 2.3 + phaseC) * 0.5 + 0.5, 1.4)
+    const thick = cfg.thick + bulge * cfg.thickVar + (rand() - 0.5) * 3
+    top.push([x, Math.max(18, y - thick / 2)])
+    bottom.push([x, Math.min(142, y + thick / 2)])
+  }
+
+  const reverseBottom = [...bottom].reverse()
+  return (
+    `M${top[0][0].toFixed(1)},${top[0][1].toFixed(1)}` +
+    curveSegments(top) +
+    ` L${reverseBottom[0][0].toFixed(1)},${reverseBottom[0][1].toFixed(1)}` +
+    curveSegments(reverseBottom) +
+    ' Z'
+  )
+}
+
+export function Transition({ seed, flip = false, className = '' }: TransitionProps) {
+  const pale = ribbonPath(seed, {
+    y: 66,
+    amp: 18,
+    freq: 1.15 + (seed % 3) * 0.12,
+    thick: 12,
+    thickVar: 26,
+    jitter: 10,
+    points: 6 + (seed % 2),
+  })
+  const red = ribbonPath(seed * 7 + 113, {
+    y: 88,
+    amp: 15,
+    freq: 1.35 + (seed % 4) * 0.1,
+    thick: 8,
+    thickVar: 20,
+    jitter: 9,
+    points: 6 + ((seed + 1) % 2),
+  })
+
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-x-0 -bottom-2 z-0 h-[96px] overflow-hidden sm:h-[140px] ${className}`}
+      className={`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[96px] overflow-hidden sm:h-[130px] ${className}`}
     >
       <div className={`relative h-full w-full ${flip ? '-scale-x-100' : ''}`}>
-        {paths.map((d, index) => (
-          <svg
-            key={index}
-            viewBox="0 0 1440 160"
-            preserveAspectRatio="none"
-            className={`wave-layer wave-${index} ${layers[index] ?? layers[layers.length - 1]}`}
-            style={{ zIndex: index }}
-          >
-            <path d={d} fill="currentColor" />
-          </svg>
-        ))}
+        <svg
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+          className="wave-layer wave-0 text-lemonade opacity-75"
+        >
+          <path d={pale} fill="currentColor" />
+        </svg>
+        <svg
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+          className="wave-layer wave-1 text-punchy"
+        >
+          <path d={red} fill="currentColor" />
+        </svg>
       </div>
     </div>
   )

@@ -121,7 +121,7 @@ export function Contact() {
         </div>
       </div>
 
-      <Transition variant="sweep" layers={['text-punchy', 'text-cream']} />
+      <Transition seed={137} />
     </section>
   )
 }

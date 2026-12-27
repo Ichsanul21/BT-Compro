@@ -35,7 +35,7 @@ export function CharterSteps() {
         </div>
       </div>
 
-      <Transition variant="sweep" flip layers={['text-cherry-dark', 'text-cream']} />
+      <Transition seed={83} />
     </section>
   )
 }

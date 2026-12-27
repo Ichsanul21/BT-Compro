@@ -38,7 +38,7 @@ export function Context() {
         </div>
       </div>
 
-      <Transition variant="dip" flip layers={['text-punchy', 'text-cream']} />
+      <Transition seed={96} />
     </section>
   )
 }

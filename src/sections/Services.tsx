@@ -70,7 +70,7 @@ export function Services() {
         </div>
       </div>
 
-      <Transition variant="sweep" layers={['text-cherry', 'text-cream']} />
+      <Transition seed={68} />
     </section>
   )
 }

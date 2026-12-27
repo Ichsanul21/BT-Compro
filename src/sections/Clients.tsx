@@ -26,11 +26,7 @@ export function Clients() {
         </ul>
       </div>
 
-      <Transition
-        variant="ribbons"
-        flip
-        layers={['text-lemonade', 'text-punchy', 'text-cherry', 'text-cream']}
-      />
+      <Transition seed={119} />
     </section>
   )
 }

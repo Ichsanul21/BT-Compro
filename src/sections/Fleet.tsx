@@ -50,7 +50,7 @@ export function Fleet() {
         <p className="mt-20 max-w-[76ch] text-sm leading-relaxed text-ink-soft lg:mt-28">{fleet.closing}</p>
       </div>
 
-      <Transition variant="scallop" layers={['text-lemonade', 'text-punchy', 'text-cream']} />
+      <Transition seed={52} />
     </section>
   )
 }

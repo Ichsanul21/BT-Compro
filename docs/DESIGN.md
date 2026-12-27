@@ -28,19 +28,7 @@ Pill cream mengambang (`rounded-full`, bg cream, `shadow-soft`, `data-navbar`). 
 
 ## Transisi
 
-`src/components/Transition.tsx`, 4 varian (ribbons, sweep, dip, scallop), 2 sampai 4 layer. Layer memakai warna palet: lemonade, punchy, cherry, cherry-dark, dan warna latar section berikutnya (cream/cherry) sebagai layer bawah. Animasi `wave-drift` horizontal 13 sampai 23 detik, layer 104% lebar. Wrapper wave diperpanjang 6px melewati tepi bawah section dan section memakai `overflow-x-clip`, sehingga layer bawah tertutup latar section berikutnya tanpa garis sambungan. Berhenti di reduced motion dan print.
-
-| Batas | Varian | Layer (atas ke bawah) |
-|---|---|---|
-| Hero ke Stats | ribbons | punchy, cherry, cherry-dark, cream |
-| Stats ke Tentang | dip | punchy, cream |
-| Tentang ke Armada | ribbons | lemonade, punchy, cherry-dark, cherry |
-| Armada ke Layanan | scallop | lemonade, punchy, cream |
-| Layanan ke Cara kerja | sweep | cherry, cream |
-| Cara kerja ke Konteks | sweep flip | cherry-dark, cream |
-| Konteks ke Klien | dip flip | punchy, cream |
-| Klien ke Kontak | ribbons flip | lemonade, punchy, cherry-dark, cherry |
-| Kontak ke Footer | sweep | punchy, cream |
+Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita tipis bergelombang: pita lemonade pucat di belakang dan pita punchy di depan, saling menyilang seperti referensi. Bentuk tiap pita dihasilkan dari seed berbeda sehingga setiap batas section punya pola unik. Pita memakai layer 120% lebar dengan drift horizontal pelan (`wave-drift`), berhenti di reduced motion dan print. Latar transisi transparan sehingga menyatu dengan cream.
 
 ## Section
 

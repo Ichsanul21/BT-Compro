@@ -39,7 +39,7 @@ export function StatsStrip() {
         </dl>
       </div>
 
-      <Transition variant="dip" layers={['text-punchy', 'text-cream']} />
+      <Transition seed={24} />
     </section>
   )
 }

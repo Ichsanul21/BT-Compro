@@ -88,10 +88,7 @@ export function Hero() {
             </Reveal>
           </div>
 
-          <Transition
-            variant="ribbons"
-            layers={['text-punchy', 'text-cherry', 'text-cherry-dark', 'text-cream']}
-          />
+          <Transition seed={11} />
         </div>
       </div>
     </section>
