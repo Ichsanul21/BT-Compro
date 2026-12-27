@@ -23,6 +23,7 @@ export function StatsStrip() {
             {items.map((item) => (
               <div key={item.key}>
                 <dd
+                  data-stat={item.key}
                   className={`text-[clamp(2.4rem,5vw,4rem)] leading-none font-bold tracking-[-0.04em] ${
                     item.accent ? 'text-brand' : 'text-paper'
                   }`}

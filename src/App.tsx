@@ -4,10 +4,11 @@ import { Hero } from './sections/Hero'
 import { StatsStrip } from './sections/StatsStrip'
 import { Services } from './sections/Services'
 import { CharterSteps } from './sections/CharterSteps'
+import { Fleet } from './sections/Fleet'
 import { Clients } from './sections/Clients'
 import { navItems } from './data/content'
 
-const pendingSections = navItems.filter((item) => !['beranda', 'layanan'].includes(item.id))
+const pendingSections = navItems.filter((item) => !['beranda', 'layanan', 'armada'].includes(item.id))
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <StatsStrip />
         <Services />
         <CharterSteps />
+        <Fleet />
         <Clients />
         {pendingSections.map((item) => (
           <section key={item.id} id={item.id} className="py-24">
