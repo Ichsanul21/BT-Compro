@@ -3,7 +3,7 @@ import { Transition } from '../components/Transition'
 
 export function Clients() {
   return (
-    <section aria-label="Klien" className="relative overflow-x-clip bg-cream text-ink">
+    <section aria-label="Klien" className="relative overflow-hidden bg-cream text-ink">
       <div className="shell relative z-10 grid gap-8 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-14">
         <div>
           <h2 className="text-[clamp(1.9rem,3.8vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-ink">

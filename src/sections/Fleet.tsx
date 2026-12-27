@@ -6,7 +6,7 @@ export function Fleet() {
   const fleet = content.fleet
 
   return (
-    <section id="armada" className="relative overflow-x-clip bg-cream text-ink">
+    <section id="armada" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-24 -right-32 h-[420px] w-[420px] rounded-full border-2 border-cherry/15"

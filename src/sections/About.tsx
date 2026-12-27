@@ -8,7 +8,7 @@ export function About() {
   const about = content.about
 
   return (
-    <section id="tentang" className="relative overflow-x-clip bg-cream text-ink">
+    <section id="tentang" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-24 -right-24 h-72 w-72 rounded-full bg-lemonade sm:h-96 sm:w-96"

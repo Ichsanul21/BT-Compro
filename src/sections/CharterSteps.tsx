@@ -5,7 +5,7 @@ import { Transition } from '../components/Transition'
 
 export function CharterSteps() {
   return (
-    <section className="relative overflow-x-clip bg-cream text-ink">
+    <section className="relative overflow-hidden bg-cream text-ink">
       <div className="shell relative z-10 pt-20 pb-40 md:pt-24 md:pb-48">
         <SectionHeading
           title={content.steps.title}

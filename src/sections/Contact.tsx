@@ -11,10 +11,10 @@ export function Contact() {
   const address = company.address
 
   return (
-    <section id="kontak" className="relative overflow-x-clip bg-cream text-ink">
+    <section id="kontak" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-lemonade/50"
+        className="pointer-events-none absolute right-[-6rem] bottom-36 h-80 w-80 rounded-full bg-lemonade/50 sm:h-96 sm:w-96"
       />
       <span
         aria-hidden="true"

@@ -13,7 +13,7 @@ const shortcuts = [
 
 export function Hero() {
   return (
-    <section id="beranda" className="relative overflow-x-clip bg-cream text-ink">
+    <section id="beranda" className="relative overflow-hidden bg-cream text-ink">
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         <defs>
           <clipPath id="hero-photo-edge" clipPathUnits="objectBoundingBox">

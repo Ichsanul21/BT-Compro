@@ -6,7 +6,7 @@ export function Context() {
   const copy = content.context
 
   return (
-    <section id="lapangan" className="relative overflow-x-clip bg-cream text-ink">
+    <section id="lapangan" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-lemonade"
