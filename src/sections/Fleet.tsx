@@ -132,7 +132,7 @@ export function Fleet() {
 
         <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <p className="text-xs leading-relaxed text-steel-600">
-            Daftar menampilkan 5 kapal sekaligus. Gulir di dalam daftar untuk melihat {stats.total} kapal.
+            Lima kapal ditampilkan sekaligus. Gulir di dalam panel untuk melihat seluruh {stats.total} kapal.
           </p>
           <p className="text-xs leading-relaxed text-steel-600">{content.fleet.note}</p>
         </div>

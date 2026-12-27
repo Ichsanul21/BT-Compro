@@ -48,22 +48,22 @@ export const services: readonly ServiceItem[] = [
   {
     id: 'charter',
     title: 'Charter tongkang dan tugboat',
-    body: `${stats.tugboats} tugboat dan ${stats.barges} tongkang milik sendiri untuk kebutuhan angkutan laut dan sungai. Tersedia dalam pasangan tugboat dan tongkang.`,
+    body: 'Tongkang dan tugboat dapat dicharter sebagai satu paket untuk pengiriman laut maupun sungai. Seluruh unit adalah milik perusahaan.',
   },
   {
     id: 'bulk',
     title: 'Angkutan batu bara dan curah',
-    body: 'Pengangkutan batu bara dan muatan curah dari Sungai Mahakam menuju pelabuhan tujuan.',
+    body: 'Mengangkut batu bara dan muatan curah dari Sungai Mahakam ke pelabuhan tujuan. Rute dan jadwal dibahas per pengiriman.',
   },
   {
     id: 'passenger',
-    title: 'Kapal penumpang Samarinda sampai Parepare',
-    body: 'KM Prince Soya melayani rute Samarinda ke Parepare. Kapal Ro-Ro dengan panjang sekitar 97 meter dan lebar 14 meter.',
+    title: 'Kapal penumpang rute Samarinda dan Parepare',
+    body: 'KM Prince Soya melayani rute Samarinda ke Parepare. Kapal Ro-Ro ini panjangnya sekitar 97 meter dengan lebar 14 meter.',
   },
   {
     id: 'shipyard',
     title: 'Galangan kapal dan reparasi',
-    body: 'Perawatan dan perbaikan armada lewat PT Syukur Bersaudara, galangan kapal dalam grup usaha yang sama.',
+    body: 'Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di grup yang sama.',
     link: { label: 'Lihat PT Syukur Bersaudara', href: company.shipyard.url },
   },
 ]
@@ -78,7 +78,7 @@ export const history: readonly HistoryItem[] = [
   {
     period: '1994',
     title: 'PT Bunga Teratai didirikan',
-    body: 'Dimulai sebagai perusahaan jasa transportasi laut penumpang dan barang di Samarinda.',
+    body: 'Didirikan di Samarinda untuk melayani transportasi laut penumpang dan barang.',
   },
 ]
 
@@ -109,17 +109,17 @@ export const charterSteps: readonly CharterStep[] = [
   {
     number: '02',
     title: 'Penawaran',
-    body: 'Kami hitung kebutuhan armada lalu mengirim penawaran.',
+    body: 'Kebutuhan armada dihitung, lalu penawaran dikirim secara tertulis.',
   },
   {
     number: '03',
     title: 'Kontrak',
-    body: 'Kesepakatan charter dituangkan dalam kontrak.',
+    body: 'Ketentuan charter, jadwal, dan biaya dituangkan dalam kontrak.',
   },
   {
     number: '04',
     title: 'Operasi',
-    body: 'Armada beroperasi sesuai jadwal dalam kontrak.',
+    body: 'Armada berangkat sesuai jadwal yang sudah disepakati.',
   },
 ]
 
@@ -139,9 +139,9 @@ export const content = {
   },
   hero: {
     kicker: `Pelayaran Samarinda sejak ${company.foundedYear}`,
-    titleLead: 'Tongkang bergerak.',
-    titleAccent: 'Muatan sampai.',
-    subtitle: `Sejak ${company.foundedYear}, PT Bunga Teratai melayani charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam. Armada ${stats.total} kapal milik sendiri.`,
+    titleLead: 'Charter tongkang dan tugboat',
+    titleAccent: 'dari Samarinda.',
+    subtitle: `PT Bunga Teratai melayani charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam sejak ${company.foundedYear}. Armada kami mencakup ${stats.total} kapal yang dikelola langsung dari Samarinda.`,
     ctaQuote: 'Minta penawaran',
     ctaFleet: 'Lihat armada',
     mediaSrc: '/images/hero.webp',
@@ -164,25 +164,25 @@ export const content = {
   },
   services: {
     kicker: 'Layanan',
-    title: 'Empat lini',
-    titleAccent: 'yang berjalan di air.',
+    title: 'Layanan',
+    titleAccent: 'pelayaran dan armada.',
     ghost: 'LAYANAN',
-    intro: 'Dari charter armada sampai perawatan di galangan grup.',
+    intro: 'Charter tongkang dan tugboat, angkutan curah, kapal penumpang, serta perawatan kapal melalui galangan grup.',
   },
   steps: {
     kicker: 'Alur charter',
-    title: 'Dari kebutuhan',
-    titleAccent: 'ke kapal berangkat.',
+    title: 'Cara kerja',
+    titleAccent: 'pengajuan charter.',
     ghost: 'ALUR',
-    intro: 'Empat langkah, dikerjakan tim yang sama.',
+    intro: 'Empat langkah yang dijalani setiap permintaan charter.',
     cta: 'Kirim kebutuhan charter',
   },
   fleet: {
     kicker: 'Armada',
-    title: `${stats.total} kapal`,
-    titleAccent: 'satu daftar yang bisa diperiksa.',
+    title: 'Armada kami',
+    titleAccent: `${stats.total} kapal.`,
     ghost: 'ARMADA',
-    intro: 'Data dari daftar armada perusahaan. Pilih jenis kapal untuk menyaring.',
+    intro: 'Rincian kapal berdasarkan daftar armada perusahaan. Gunakan filter jenis kapal untuk melihat unit tertentu.',
     filterLabel: 'Saring jenis kapal',
     emptyEngine: 'Belum tersedia',
     noEngine: 'Tidak bermesin',
@@ -208,7 +208,7 @@ export const content = {
       gt: 'GT',
     },
     shownSuffix: 'kapal ditampilkan',
-    note: 'Dimensi dan kapasitas muatan menyusul setelah verifikasi.',
+    note: 'Dimensi dan kapasitas muatan akan ditambahkan setelah diverifikasi.',
   },
   route: {
     kicker: 'Wilayah operasi',
@@ -216,26 +216,26 @@ export const content = {
     titleAccent: 'ke pelabuhan tujuan.',
     ghost: 'RUTE',
     intro:
-      'Peta ilustrasi wilayah operasi berdasarkan pelabuhan yang tercatat disinggahi armada. Rute aktual mengikuti kesepakatan charter.',
+      'Peta ilustrasi berdasarkan pelabuhan yang pernah disinggahi armada. Rute tiap pengiriman mengikuti kesepakatan charter.',
     note: 'Peta ilustrasi, bukan skala geografis.',
     regionsLabel: 'Pelabuhan tercatat',
   },
   clients: {
     kicker: 'Klien',
-    title: 'Dipercaya pengirim',
-    titleAccent: 'batu bara dan logistik.',
+    title: 'Klien kami,',
+    titleAccent: 'pengirim batu bara dan logistik.',
     ghost: 'KLIEN',
-    intro: 'Nama klien yang tercatat dalam kontrak dan pengiriman armada.',
+    intro: 'Perusahaan yang tercatat dalam kontrak dan pengiriman armada.',
   },
   about: {
     kicker: 'Tentang',
-    title: 'Pelayaran Sungai Mahakam',
+    title: 'Berlayar dari Samarinda',
     titleAccent: 'sejak 1994.',
     ghost: 'TENTANG',
     body1:
-      'PT Bunga Teratai didirikan di Samarinda pada 1994 untuk jasa transportasi laut penumpang dan barang. Armada terus bertambah dan kini mencakup tugboat, tongkang, kapal penumpang, dan SPOB.',
+      'PT Bunga Teratai didirikan di Samarinda pada 1994 untuk melayani transportasi laut penumpang dan barang. Sejak itu armada bertambah hingga mencakup tugboat, tongkang, kapal penumpang, dan SPOB.',
     body2:
-      'Perawatan armada ditopang galangan kapal grup PT Syukur Bersaudara di Samarinda.',
+      'Perawatan kapal ditangani galangan PT Syukur Bersaudara, bagian dari grup yang sama.',
     timelineLabel: 'Tonggak',
     groupLabel: 'Grup usaha',
     groupLink: 'Lihat galangan',
@@ -251,7 +251,7 @@ export const content = {
     titleAccent: 'charter.',
     ghost: 'KONTAK',
     intro:
-      'Pilih kebutuhan, WhatsApp terbuka dengan pesan yang sudah terisi. Tidak ada data yang dikirim atau disimpan di situs ini.',
+      'Pilih jenis kebutuhan di bawah. WhatsApp akan terbuka dengan pesan yang sudah kami siapkan. Tidak ada data yang dikirim atau disimpan di situs ini.',
     addressLabel: 'Alamat',
     whatsappLabel: 'WhatsApp',
     needsLabel: 'Pilih kebutuhan',

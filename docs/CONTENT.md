@@ -176,7 +176,7 @@ Hanya entri berstatus TERVERIFIKASI yang boleh dirender di halaman Tentang.
 
 ## Copy rules
 
-- Bahasa Indonesia saja. Nada: tenang, teknis, spesifik. Bukan slogan.
+- Bahasa Indonesia saja. Nada korporat dan manusiawi: informatif, tenang, spesifik, seperti staf perusahaan menjelaskan layanan. Bukan slogan, bukan iklan, tanpa hard-selling, tanpa metafora.
 - Tanpa em dash. Tanpa kata buzzword. Tanpa klaim "terbaik", "terpercaya nomor 1", "aman tanpa risiko".
 - Tanpa angka tanpa sumber.
 - Tanpa data keuangan dari presentasi bank (omzet, pinjaman, agunan, neraca).

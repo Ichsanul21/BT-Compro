@@ -91,7 +91,7 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 | FCP | 0,8 detik |
 | Transfer halaman | 207 KiB |
 
-Ukuran build (gzip untuk teks): JS 78,0 KB, CSS 12,0 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
+Ukuran build (gzip untuk teks): JS 78,1 KB, CSS 12,0 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
 
 ## Deploy
 

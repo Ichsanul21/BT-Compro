@@ -18,7 +18,7 @@ export function Hero() {
       <div className="shell grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
         <Reveal>
           <h1 className="text-[clamp(2.6rem,6vw,5rem)] leading-[0.94] font-extrabold tracking-[-0.04em] text-navy-900 uppercase">
-            {content.hero.titleLead}
+            {content.hero.titleLead}{' '}
             <span className="block text-brand">{content.hero.titleAccent}</span>
           </h1>
           <span className="rule-red mt-7" aria-hidden="true" />

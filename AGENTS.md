@@ -60,6 +60,7 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 
 - Bahasa Indonesia saja. Tanpa versi Inggris di versi ini.
 - Tanpa em dash di seluruh teks.
+- Nada korporat dan manusiawi: informatif, tenang, spesifik. Tanpa hard-selling, tanpa slogan, tanpa metafora, tanpa kalimat iklan. Tulis seperti staf perusahaan menjelaskan layanan kepada calon klien.
 - CTA spesifik: "Minta penawaran", "Lihat armada", "Kirim kebutuhan charter". Bukan "Learn more", "Get started", "Explore".
 - Tanpa buzzword: seamless, revolutionary, cutting-edge, next-generation, powerful, effortless.
 - Tanpa klaim keselamatan berlebihan. Tidak ada kata "aman tanpa risiko".
