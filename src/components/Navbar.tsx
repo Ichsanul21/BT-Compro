@@ -5,7 +5,15 @@ import { WhatsAppButton } from './WhatsAppButton'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -22,8 +30,15 @@ export function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white">
-      <div className="shell flex h-16 items-center justify-between gap-4 lg:h-[76px]">
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        data-navbar
+        className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-out ${
+          scrolled
+            ? 'mt-3 h-14 w-[calc(100%-2rem)] max-w-[1040px] rounded-full border border-line bg-white px-4 shadow-[0_18px_44px_-24px_rgba(7,16,31,0.45)] sm:px-5'
+            : 'h-20 w-full max-w-[1280px] border-b border-line bg-paper px-5 sm:px-8 lg:px-12'
+        }`}
+      >
         <a
           href="#beranda"
           className="flex min-h-11 items-center gap-2.5"
@@ -34,7 +49,9 @@ export function Navbar() {
             <span className="text-[17px] font-extrabold tracking-[-0.03em] text-navy-900">
               {content.brand.name}
             </span>
-            <span className="label-mono mt-1 text-[10px] text-steel-600">{content.brand.place}</span>
+            <span className={`label-mono mt-1 text-[10px] text-steel-600 ${scrolled ? 'hidden' : ''}`}>
+              {content.brand.place}
+            </span>
           </span>
         </a>
 
@@ -48,7 +65,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <WhatsAppButton
-            label={content.hero.ctaQuote}
+            label={content.nav.cta}
             variant="primary"
             fallbackHref="#kontak"
             className="hidden min-h-11 px-5 lg:inline-flex"
@@ -67,8 +84,16 @@ export function Navbar() {
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-white lg:hidden">
-        <nav aria-label="Navigasi seluler" className="shell py-3">
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className={
+          scrolled
+            ? 'absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1040px] rounded-3xl border border-line bg-white p-3 shadow-[0_24px_50px_-28px_rgba(7,16,31,0.5)] lg:hidden'
+            : 'border-t border-line bg-paper lg:hidden'
+        }
+      >
+        <nav aria-label="Navigasi seluler" className={scrolled ? '' : 'shell py-3'}>
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => (
               <li key={item.id}>
@@ -84,7 +109,7 @@ export function Navbar() {
           </ul>
           <div className="pt-4">
             <WhatsAppButton
-              label={content.hero.ctaQuote}
+              label={content.nav.cta}
               variant="primary"
               fallbackHref="#kontak"
               className="w-full"

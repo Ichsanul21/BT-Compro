@@ -47,12 +47,12 @@ Nomor: `6281258070694`. Semua pesan dibuka lewat `https://wa.me/6281258070694?te
 
 | Key | Label tombol | Pesan |
 |---|---|---|
-| `default` | Minta penawaran | Halo PT Bunga Teratai, saya ingin menanyakan penawaran untuk kebutuhan charter kapal. Mohon informasinya. |
-| `charter-barge` | Charter tongkang | Halo PT Bunga Teratai, saya ingin menanyakan penawaran charter tongkang untuk kebutuhan pengiriman kami. |
-| `charter-tug` | Charter tugboat | Halo PT Bunga Teratai, saya ingin menanyakan penawaran charter tugboat untuk kebutuhan operasional kami. |
-| `bulk` | Angkutan batu bara dan curah | Halo PT Bunga Teratai, saya ingin menanyakan penawaran angkutan batu bara dan curah. |
-| `passenger` | Kapal penumpang | Halo PT Bunga Teratai, saya ingin menanyakan informasi kapal penumpang rute Samarinda sampai Parepare. |
-| `shipyard` | Galangan kapal | Halo PT Bunga Teratai, saya ingin menanyakan layanan galangan kapal dan reparasi kapal. |
+| `default` | Hubungi via WhatsApp | Halo PT Bunga Teratai, saya ingin berdiskusi mengenai kebutuhan charter kapal. Apakah bisa dibantu? |
+| `charter-barge` | Charter tongkang | Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tongkang untuk pengiriman kami. |
+| `charter-tug` | Charter tugboat | Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tugboat untuk kebutuhan operasional kami. |
+| `bulk` | Angkutan batu bara dan curah | Halo PT Bunga Teratai, saya ingin berdiskusi mengenai pengangkutan batu bara atau muatan curah. |
+| `passenger` | Kapal penumpang | Halo PT Bunga Teratai, saya ingin menanyakan informasi kapal penumpang rute Samarinda ke Parepare. |
+| `shipyard` | Galangan kapal | Halo PT Bunga Teratai, saya ingin menanyakan layanan galangan dan perbaikan kapal. |
 
 Ubah template di `src/data/whatsapp.ts`, lalu jalankan `npm run build`. Tanpa em dash.
 
@@ -68,6 +68,21 @@ Ringkasan terverifikasi:
 - Kapal penumpang: KM Prince Soya (3.655 GT, 1994, Jepang, 2 x 3000 PS) dan KM Tata Armada 01 (1.462 GT, 1995, Jepang).
 - SPOB: SPOB Bunga Teratai (66 GT, 2001, Samarinda, 1 x 170 PS).
 - Rentang tahun seluruh armada: 1994 sampai 2025.
+
+Tampilan situs: hanya ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1). Nama dan spesifikasi per kapal tidak ditampilkan di situs, cukup di data internal `src/data/fleet.ts`. Foto kapal boleh tampil dengan caption yang menyebut kapal secara umum ("kapal penumpang PT Bunga Teratai"), tanpa nama unit.
+
+Rentang tahun per jenis yang boleh disebut di narasi ringkasan: tugboat dibangun di Samarinda 1997 dan 2025; tongkang dibuat di Batam 2007 dan 2025.
+
+## Konteks operasi (Sungai Mahakam)
+
+Fakta publik untuk section narasi operasi:
+
+- Sungai Mahakam adalah jalur utama pengangkutan batu bara dari pedalaman Kalimantan Timur menuju pelabuhan. Sumber: Bisnis.com Kalimantan, 18 September 2025; Kaltim Kece, 25 September 2025.
+- Sekitar 200 pergerakan kapal per hari di Sungai Mahakam. Sumber: Kaltim Kece, 25 September 2025 (data Pelindo).
+- Arus, pasang surut, dan pendangkalan di muara ikut menentukan waktu keberangkatan. Sumber: Media Kaltim, 15 Maret 2026 (pernyataan Direktur Utama PT Bunga Teratai).
+- Waktu keberangkatan dapat disesuaikan dengan kondisi air. Sumber: Media Kaltim, 15 Maret 2026.
+
+Sitasi sumber ditampilkan kecil di bawah angka pada section tersebut.
 
 Catatan klasifikasi: di PDF, SPOB Bunga Teratai masuk kelompok PASSANGER. SPOB adalah self-propelled oil barge, bukan kapal penumpang. Di situs dipisah ke kategori SPOB.
 
@@ -181,7 +196,8 @@ Hanya entri berstatus TERVERIFIKASI yang boleh dirender di halaman Tentang.
 - Tanpa angka tanpa sumber.
 - Tanpa data keuangan dari presentasi bank (omzet, pinjaman, agunan, neraca).
 - Tanpa nama pengurus selain Direktur Utama sampai dikonfirmasi.
-- CTA: "Minta penawaran", "Lihat armada", "Kirim kebutuhan charter", "Hubungi kami".
+- CTA: "Hubungi kami", "Hubungi via WhatsApp", "Sampaikan kebutuhan Anda", "Kenali perusahaan".
+- Gaya copy: jelaskan dulu situasi dan peran perusahaan, baru layanan. Tiap section tersambung: asal-usul, armada, cara merawat, layanan, cara kerja, konteks sungai, klien, kontak. Hindari kalimat jualan dan metafora.
 - Kontak hanya lewat tautan WhatsApp dengan template tetap. Tidak ada form, input, atau data ketikan pengunjung.
 
 ## Tidak boleh dipublikasikan

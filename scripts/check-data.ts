@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fleet, filterFleet, getFleetStats } from '../src/data/fleet.ts'
 import { needOptions, templates, waLink, whatsappHref, whatsappNumber } from '../src/data/whatsapp.ts'
-import { clients, content, history, services } from '../src/data/content.ts'
+import { clients, content, fleetGroups, history, services } from '../src/data/content.ts'
 
 // Fleet data integrity
 assert.equal(fleet.length, 39, 'total kapal harus 39')
@@ -87,10 +87,23 @@ assert.equal(clients.length, 5)
 assert.equal(history.length, 1)
 assert.equal(history[0].period, '1994')
 
-const allText = JSON.stringify({ content, clients, history, services, templates })
+assert.deepEqual(
+  fleetGroups.map((group) => [group.key, group.count]),
+  [
+    ['tugboat', 18],
+    ['barge', 18],
+    ['passenger', 2],
+    ['spob', 1],
+  ],
+)
+
+const allText = JSON.stringify({ content, clients, history, services, templates, fleetGroups })
 const lowerText = allText.toLowerCase()
 for (const banned of ['\u2014', 'badranaya', 'kaltaqa', 'testimoni', '254', 'jasa tunda', '2002', '2004', '1970', '1982']) {
   assert.ok(!lowerText.includes(banned), `teks terlarang muncul: ${banned}`)
+}
+for (const vesselName of ['tb syukur', 'bg syukur', 'prince soya', 'tata armada', 'spob bunga teratai']) {
+  assert.ok(!lowerText.includes(vesselName), `nama kapal per unit muncul di copy: ${vesselName}`)
 }
 assert.ok(!/\b(ISM|ISO)\b/.test(allText), 'teks terlarang muncul: ISM atau ISO')
 

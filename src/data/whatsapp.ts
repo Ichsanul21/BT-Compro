@@ -5,16 +5,15 @@ export const whatsappNumber: string | null = '6281258070694'
 
 export const templates: Record<NeedKey, string> = {
   default:
-    'Halo PT Bunga Teratai, saya ingin menanyakan penawaran untuk kebutuhan charter kapal. Mohon informasinya.',
+    'Halo PT Bunga Teratai, saya ingin berdiskusi mengenai kebutuhan charter kapal. Apakah bisa dibantu?',
   'charter-barge':
-    'Halo PT Bunga Teratai, saya ingin menanyakan penawaran charter tongkang untuk kebutuhan pengiriman kami.',
+    'Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tongkang untuk pengiriman kami.',
   'charter-tug':
-    'Halo PT Bunga Teratai, saya ingin menanyakan penawaran charter tugboat untuk kebutuhan operasional kami.',
-  bulk: 'Halo PT Bunga Teratai, saya ingin menanyakan penawaran angkutan batu bara dan curah.',
+    'Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tugboat untuk kebutuhan operasional kami.',
+  bulk: 'Halo PT Bunga Teratai, saya ingin berdiskusi mengenai pengangkutan batu bara atau muatan curah.',
   passenger:
-    'Halo PT Bunga Teratai, saya ingin menanyakan informasi kapal penumpang rute Samarinda sampai Parepare.',
-  shipyard:
-    'Halo PT Bunga Teratai, saya ingin menanyakan layanan galangan kapal dan reparasi kapal.',
+    'Halo PT Bunga Teratai, saya ingin menanyakan informasi kapal penumpang rute Samarinda ke Parepare.',
+  shipyard: 'Halo PT Bunga Teratai, saya ingin menanyakan layanan galangan dan perbaikan kapal.',
 }
 
 export const needOptions: readonly { key: Exclude<NeedKey, 'default'>; label: string }[] = [

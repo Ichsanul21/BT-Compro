@@ -2,6 +2,10 @@ import { fleet, getFleetStats } from './fleet.ts'
 
 const stats = getFleetStats(fleet)
 
+const tugboats = fleet.filter((vessel) => vessel.type === 'tugboat')
+const barges = fleet.filter((vessel) => vessel.type === 'barge')
+const range = (years: number[]) => `${Math.min(...years)} dan ${Math.max(...years)}`
+
 export const company = {
   legalName: 'PT Bunga Teratai',
   shortName: 'Bunga Teratai',
@@ -19,7 +23,7 @@ export const company = {
     name: 'PT Syukur Bersaudara',
     url: 'https://syukurbersaudara.id/',
     label: 'Galangan kapal grup',
-    description: 'Galangan kapal dan reparasi di Samarinda.',
+    description: 'Galangan kapal dan reparasi di Samarinda, bagian dari grup usaha yang sama.',
   },
 } as const
 
@@ -30,10 +34,9 @@ export interface NavItem {
 
 export const navItems: readonly NavItem[] = [
   { id: 'beranda', label: 'Beranda' },
-  { id: 'layanan', label: 'Layanan' },
-  { id: 'armada', label: 'Armada' },
-  { id: 'rute', label: 'Rute' },
   { id: 'tentang', label: 'Tentang' },
+  { id: 'armada', label: 'Armada' },
+  { id: 'layanan', label: 'Layanan' },
   { id: 'kontak', label: 'Kontak' },
 ]
 
@@ -48,23 +51,57 @@ export const services: readonly ServiceItem[] = [
   {
     id: 'charter',
     title: 'Charter tongkang dan tugboat',
-    body: 'Tongkang dan tugboat dapat dicharter sebagai satu paket untuk pengiriman laut maupun sungai. Seluruh unit adalah milik perusahaan.',
+    body: 'Tongkang dan tugboat dapat dicharter sebagai satu paket untuk pengiriman sungai maupun laut. Seluruh unit milik perusahaan sendiri.',
   },
   {
     id: 'bulk',
     title: 'Angkutan batu bara dan curah',
-    body: 'Mengangkut batu bara dan muatan curah dari Sungai Mahakam ke pelabuhan tujuan. Rute dan jadwal dibahas per pengiriman.',
+    body: 'Batu bara dan muatan curah diangkut dari Sungai Mahakam menuju pelabuhan tujuan. Rute, jadwal, dan volume dibicarakan per pengiriman.',
   },
   {
     id: 'passenger',
-    title: 'Kapal penumpang rute Samarinda dan Parepare',
-    body: 'KM Prince Soya melayani rute Samarinda ke Parepare. Kapal Ro-Ro ini panjangnya sekitar 97 meter dengan lebar 14 meter.',
+    title: 'Kapal penumpang Samarinda dan Parepare',
+    body: 'Kapal penumpang kami melayani rute Samarinda ke Parepare. Salah satu unit berjenis Ro-Ro dengan panjang sekitar 97 meter dan lebar 14 meter.',
   },
   {
     id: 'shipyard',
     title: 'Galangan kapal dan reparasi',
     body: 'Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di grup yang sama.',
     link: { label: 'Lihat PT Syukur Bersaudara', href: company.shipyard.url },
+  },
+]
+
+export interface FleetGroup {
+  key: string
+  count: number
+  label: string
+  body: string
+}
+
+export const fleetGroups: readonly FleetGroup[] = [
+  {
+    key: 'tugboat',
+    count: stats.tugboats,
+    label: 'Tugboat',
+    body: `Menggerakkan tongkang di Sungai Mahakam dan perairan sekitarnya. Seluruh unit dibangun di Samarinda antara ${range(tugboats.map((v) => v.year))}.`,
+  },
+  {
+    key: 'barge',
+    count: stats.barges,
+    label: 'Tongkang',
+    body: `Mengangkut batu bara dan muatan curah. Seluruh tongkang dibuat di Batam antara ${range(barges.map((v) => v.year))}.`,
+  },
+  {
+    key: 'passenger',
+    count: stats.passenger,
+    label: 'Kapal penumpang',
+    body: 'Menghubungkan Samarinda dan Parepare untuk penumpang. Salah satunya berjenis Ro-Ro dengan panjang sekitar 97 meter.',
+  },
+  {
+    key: 'spob',
+    count: stats.spob,
+    label: 'SPOB',
+    body: 'Self-propelled oil barge dalam armada kami.',
   },
 ]
 
@@ -82,18 +119,6 @@ export const history: readonly HistoryItem[] = [
   },
 ]
 
-export const regions: readonly string[] = [
-  'Samarinda',
-  'Muara Berau',
-  'Banjarmasin',
-  'Bontang',
-  'Kendari',
-  'Majene',
-  'Parepare',
-  'Senipah',
-  'Semarang',
-]
-
 export interface CharterStep {
   number: string
   title: string
@@ -104,7 +129,7 @@ export const charterSteps: readonly CharterStep[] = [
   {
     number: '01',
     title: 'Kirim kebutuhan',
-    body: 'Sampaikan jenis muatan, rute, dan perkiraan jadwal lewat WhatsApp.',
+    body: 'Ceritakan jenis muatan, rute, dan perkiraan jadwal melalui WhatsApp.',
   },
   {
     number: '02',
@@ -114,12 +139,12 @@ export const charterSteps: readonly CharterStep[] = [
   {
     number: '03',
     title: 'Kontrak',
-    body: 'Ketentuan charter, jadwal, dan biaya dituangkan dalam kontrak.',
+    body: 'Jadwal, ruang lingkup, dan biaya dituangkan dalam kontrak.',
   },
   {
     number: '04',
     title: 'Operasi',
-    body: 'Armada berangkat sesuai jadwal yang sudah disepakati.',
+    body: 'Armada berangkat sesuai jadwal yang disepakati.',
   },
 ]
 
@@ -137,22 +162,20 @@ export const content = {
     place: 'Samarinda',
     legal: 'PT Bunga Teratai',
   },
+  nav: {
+    cta: 'Hubungi kami',
+  },
   hero: {
-    kicker: `Pelayaran Samarinda sejak ${company.foundedYear}`,
-    titleLead: 'Charter tongkang dan tugboat',
-    titleAccent: 'dari Samarinda.',
-    subtitle: `PT Bunga Teratai melayani charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam sejak ${company.foundedYear}. Armada kami mencakup ${stats.total} kapal yang dikelola langsung dari Samarinda.`,
-    ctaQuote: 'Minta penawaran',
-    ctaFleet: 'Lihat armada',
+    titleLead: 'Berangkat dari Samarinda.',
+    titleAccent: 'Sejak 1994.',
+    subtitle: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear}. Kini kami mengelola ${stats.total} kapal milik sendiri untuk mengangkut batu bara, muatan curah, dan penumpang dari Kalimantan Timur.`,
+    ctaQuote: 'Hubungi via WhatsApp',
+    ctaAbout: 'Kenali perusahaan',
     mediaSrc: '/images/hero.webp',
-    mediaAlt: 'KM Prince Soya berlayar di perairan Parepare didampingi tugboat',
-    mediaCaption: 'KM Prince Soya bertolak dari Parepare. Foto: Tribun Parepare.',
+    mediaAlt: 'Kapal penumpang PT Bunga Teratai berlayar di perairan Parepare didampingi tugboat',
+    mediaCaption: 'Kapal penumpang PT Bunga Teratai bertolak dari Parepare. Foto: Tribun Parepare.',
   },
   stats: {
-    kicker: 'Armada hari ini',
-    title: 'Armada dalam',
-    titleAccent: 'angka.',
-    ghost: 'ANGKA',
     labels: {
       total: 'Total kapal',
       tugboats: 'Tugboat',
@@ -162,104 +185,73 @@ export const content = {
       since: 'Berdiri',
     },
   },
-  services: {
-    kicker: 'Layanan',
-    title: 'Layanan',
-    titleAccent: 'pelayaran dan armada.',
-    ghost: 'LAYANAN',
-    intro: 'Charter tongkang dan tugboat, angkutan curah, kapal penumpang, serta perawatan kapal melalui galangan grup.',
-  },
-  steps: {
-    kicker: 'Alur charter',
-    title: 'Cara kerja',
-    titleAccent: 'pengajuan charter.',
-    ghost: 'ALUR',
-    intro: 'Empat langkah yang dijalani setiap permintaan charter.',
-    cta: 'Kirim kebutuhan charter',
-  },
-  fleet: {
-    kicker: 'Armada',
-    title: 'Armada kami',
-    titleAccent: `${stats.total} kapal.`,
-    ghost: 'ARMADA',
-    intro: 'Rincian kapal berdasarkan daftar armada perusahaan. Gunakan filter jenis kapal untuk melihat unit tertentu.',
-    filterLabel: 'Saring jenis kapal',
-    emptyEngine: 'Belum tersedia',
-    noEngine: 'Tidak bermesin',
-    typeLabels: {
-      tugboat: 'Tugboat',
-      barge: 'Tongkang',
-      passenger: 'Kapal penumpang',
-      spob: 'SPOB',
-    } as Record<string, string>,
-    categories: [
-      { key: 'all', label: 'Semua' },
-      { key: 'tugboat', label: 'Tugboat' },
-      { key: 'barge', label: 'Tongkang' },
-      { key: 'passenger', label: 'Kapal penumpang' },
-      { key: 'spob', label: 'SPOB' },
-    ],
-    fields: {
-      type: 'Jenis',
-      builtIn: 'Dibuat',
-      engine: 'Mesin',
-      power: 'Daya',
-      year: 'Tahun',
-      gt: 'GT',
-    },
-    shownSuffix: 'kapal ditampilkan',
-    note: 'Dimensi dan kapasitas muatan akan ditambahkan setelah diverifikasi.',
-  },
-  route: {
-    kicker: 'Wilayah operasi',
-    title: 'Dari Mahakam',
-    titleAccent: 'ke pelabuhan tujuan.',
-    ghost: 'RUTE',
-    intro:
-      'Peta ilustrasi berdasarkan pelabuhan yang pernah disinggahi armada. Rute tiap pengiriman mengikuti kesepakatan charter.',
-    note: 'Peta ilustrasi, bukan skala geografis.',
-    regionsLabel: 'Pelabuhan tercatat',
-  },
-  clients: {
-    kicker: 'Klien',
-    title: 'Klien kami,',
-    titleAccent: 'pengirim batu bara dan logistik.',
-    ghost: 'KLIEN',
-    intro: 'Perusahaan yang tercatat dalam kontrak dan pengiriman armada.',
-  },
   about: {
-    kicker: 'Tentang',
-    title: 'Berlayar dari Samarinda',
-    titleAccent: 'sejak 1994.',
-    ghost: 'TENTANG',
-    body1:
-      'PT Bunga Teratai didirikan di Samarinda pada 1994 untuk melayani transportasi laut penumpang dan barang. Sejak itu armada bertambah hingga mencakup tugboat, tongkang, kapal penumpang, dan SPOB.',
+    title: 'Armada dan galangan,',
+    titleAccent: 'dalam satu grup usaha.',
+    body1: `PT Bunga Teratai didirikan di Samarinda pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Seiring waktu, armada bertambah dan kini mencakup tugboat, tongkang, kapal penumpang, serta SPOB.`,
     body2:
-      'Perawatan kapal ditangani galangan PT Syukur Bersaudara, bagian dari grup yang sama.',
-    timelineLabel: 'Tonggak',
+      'Pengiriman bukan hanya soal kapal, tetapi juga kesiapan unit di lapangan. Karena itu perawatan armada ditangani galangan kapal grup, PT Syukur Bersaudara, sehingga pekerjaan di lapangan dan di galangan berjalan dalam satu koordinasi.',
+    factLabel: 'Awal perusahaan',
     groupLabel: 'Grup usaha',
-    groupLink: 'Lihat galangan',
+    groupLink: 'Kunjungi PT Syukur Bersaudara',
     mediaSrc: '/images/boarding.webp',
-    mediaAlt: 'Penumpang naik ke KM Prince Soya melalui tangga di Pelabuhan Samarinda',
-    mediaCaption: 'Penumpang memasuki KM Prince Soya di Pelabuhan Samarinda. Foto: Dimas / MKN / Radar Media Network.',
+    mediaAlt: 'Penumpang naik ke kapal penumpang PT Bunga Teratai melalui tangga di Pelabuhan Samarinda',
+    mediaCaption:
+      'Penumpang memasuki kapal di Pelabuhan Samarinda. Foto: Dimas / MKN / Radar Media Network.',
     mediaWidth: 1400,
     mediaHeight: 1050,
   },
-  contact: {
-    kicker: 'Kontak',
-    title: 'Kirim kebutuhan',
-    titleAccent: 'charter.',
-    ghost: 'KONTAK',
+  fleet: {
+    title: `${stats.total} kapal,`,
+    titleAccent: 'dikelola sendiri.',
     intro:
-      'Pilih jenis kebutuhan di bawah. WhatsApp akan terbuka dengan pesan yang sudah kami siapkan. Tidak ada data yang dikirim atau disimpan di situs ini.',
-    addressLabel: 'Alamat',
+      'Armada kami terdiri dari empat jenis kapal. Semuanya milik perusahaan dan dirawat di galangan grup.',
+    unitLabel: 'unit',
+    groupsLabel: 'Komposisi armada',
+    closing:
+      'Komposisi ini memungkinkan kami melayani pengiriman muatan curah, kebutuhan charter, dan angkutan penumpang dari satu koordinasi. Jenis dan jumlah unit yang tersedia dibahas saat diskusi kebutuhan.',
+  },
+  services: {
+    title: 'Empat pekerjaan,',
+    titleAccent: 'yang saling menopang.',
+    intro:
+      'Tongkang dan tugboat mengangkut muatan. Kapal penumpang melayani rute Samarinda dan Parepare. Galangan grup merawat armada agar tetap bisa beroperasi.',
+  },
+  steps: {
+    title: 'Dari percakapan pertama',
+    titleAccent: 'ke jadwal berangkat.',
+    intro: 'Setiap pengiriman dimulai dari kebutuhan yang jelas. Empat tahap ini berlaku untuk semua permintaan charter.',
+    cta: 'Sampaikan kebutuhan Anda',
+  },
+  context: {
+    title: 'Jadwal mengikuti',
+    titleAccent: 'irama Sungai Mahakam.',
+    body1:
+      'Sungai Mahakam adalah jalur utama pengangkutan batu bara dari pedalaman Kalimantan Timur menuju pelabuhan. Arus, pasang surut, dan pendangkalan di muara ikut menentukan waktu keberangkatan yang aman.',
+    body2:
+      'Pengalaman di sungai ini membentuk cara kami bekerja. Waktu keberangkatan dapat disesuaikan dengan kondisi air, dan armada dirawat sendiri lewat galangan grup agar siap saat jadwal tiba.',
+    statValue: '±200',
+    statLabel: 'pergerakan kapal per hari di Sungai Mahakam',
+    statSource: 'Sumber: Kaltim Kece, September 2025.',
+  },
+  clients: {
+    title: 'Klien kami,',
+    titleAccent: 'pengirim batu bara dan logistik.',
+    intro: 'Perusahaan yang tercatat dalam kontrak dan pengiriman armada.',
+  },
+  contact: {
+    title: 'Mari bicara soal',
+    titleAccent: 'pengiriman Anda.',
+    intro:
+      'Ceritakan jenis muatan, rute, atau kebutuhan kapal. Pilih topik di bawah dan WhatsApp akan terbuka dengan pesan yang sudah kami siapkan. Anda dapat mengubahnya sebelum mengirim. Tidak ada data yang dikirim atau disimpan di situs ini.',
+    addressLabel: 'Kantor',
     whatsappLabel: 'WhatsApp',
-    needsLabel: 'Pilih kebutuhan',
+    needsLabel: 'Pilih topik pembicaraan',
     whatsappDisplay: '+62 812-5807-0694',
     emptyNote: 'Nomor WhatsApp sedang dikonfirmasi. Silakan gunakan alamat di samping.',
   },
   footer: {
-    tagline: 'Pelayaran dan charter tongkang serta tugboat dari Samarinda.',
+    tagline: 'Pelayaran, charter tongkang dan tugboat, serta kapal penumpang dari Samarinda. Berdiri sejak 1994.',
     navLabel: 'Navigasi',
     contactLabel: 'Kontak',
     credit: 'Kredit foto tercantum pada keterangan gambar.',

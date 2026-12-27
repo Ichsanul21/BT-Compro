@@ -2,13 +2,12 @@ import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { Hero } from './sections/Hero'
 import { StatsStrip } from './sections/StatsStrip'
+import { About } from './sections/About'
+import { Fleet } from './sections/Fleet'
 import { Services } from './sections/Services'
 import { CharterSteps } from './sections/CharterSteps'
-import { Fleet } from './sections/Fleet'
-import { FleetMarquee } from './sections/FleetMarquee'
-import { RouteMap } from './sections/RouteMap'
+import { Context } from './sections/Context'
 import { Clients } from './sections/Clients'
-import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 
 export default function App() {
@@ -26,13 +25,12 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <StatsStrip />
+        <About />
+        <Fleet />
         <Services />
         <CharterSteps />
-        <Fleet />
-        <FleetMarquee />
-        <RouteMap />
+        <Context />
         <Clients />
-        <About />
         <Contact />
       </main>
 

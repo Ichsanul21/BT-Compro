@@ -112,41 +112,6 @@
     @apply inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium text-navy-900 transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong;
   }
 
-  .fleet-row summary {
-    list-style: none;
-  }
-
-  .fleet-row summary::-webkit-details-marker {
-    display: none;
-  }
-}
-
-/* Daftar armada: tampil 5 baris, sisanya digulir di dalam panel. */
-.fleet-scroll {
-  max-height: 365px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-navy-900) var(--color-paper);
-}
-
-.fleet-scroll::-webkit-scrollbar {
-  width: 10px;
-}
-
-.fleet-scroll::-webkit-scrollbar-track {
-  background: var(--color-paper);
-}
-
-.fleet-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-navy-900);
-  border-radius: 999px;
-  border: 2px solid var(--color-paper);
-}
-
-.fleet-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brand-strong);
 }
 
 .reveal {
@@ -175,30 +140,6 @@
   }
 }
 
-.marquee {
-  overflow: hidden;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media print {
   .reveal {
     opacity: 1 !important;
@@ -206,7 +147,6 @@
     transition: none !important;
   }
 
-  .marquee-track,
   .hero-media img {
     animation: none !important;
   }
@@ -223,7 +163,6 @@
     transition: none;
   }
 
-  .marquee-track,
   .hero-media img {
     animation: none;
   }

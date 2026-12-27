@@ -47,6 +47,7 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 ### Data dan konten
 
 - Hanya tayangkan fakta dari `docs/CONTENT.md` yang berstatus TERVERIFIKASI.
+- Nama kapal per unit (TB Syukur, BG Syukur, KM Prince Soya, KM Tata Armada, SPOB Bunga Teratai) dilarang muncul di halaman, termasuk di alt dan caption foto. `src/data/fleet.ts` tetap menyimpan 39 kapal untuk menghitung statistik dan rentang tahun.
 - Semua data ada di file lokal: `src/data/content.ts`, `src/data/fleet.ts`, `src/data/whatsapp.ts`. Tidak ada data dari server.
 - Semua angka armada berasal dari `src/data/fleet.ts` (sumber: `list kapal.pdf`). Jangan hardcode angka di komponen.
 - Jangan mengarang statistik, sertifikasi, testimoni, nama klien, nomor telepon, atau nomor WhatsApp. Nomor WhatsApp resmi dari pemilik proyek: +62 812-5807-0694 (`6281258070694`).
@@ -74,8 +75,10 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 - `#f40001` (`brand`) untuk teks besar minimal 24px, angka besar, garis, ikon di lingkaran merah, dan bentuk dekoratif. Bukan untuk teks kecil di latar terang.
 - `#c50000` (`brand-strong`) untuk teks kecil, link, tombol, dan latar section kontak. `#ff9b9b` untuk teks kecil merah di latar gelap.
 - Tanpa WebGL, 3D, video autoplay, atau library animasi.
-- Radius: pill untuk tombol, label, dan filter; panel/ foto `1.5rem` sampai `2rem`; foto arch `rounded-t-[11rem]`. Tanpa bayangan berlapis; hanya `var(--shadow-panel)` untuk panel daftar armada, peta, dan kartu alamat.
-- Daftar armada wajib memakai `.fleet-scroll`: tinggi tetap 365px, menampilkan 5 baris sekaligus, sisanya digulir di dalam panel, dan wadah bisa difokus keyboard.
+- Radius: pill untuk tombol dan label; panel dan foto `1.5rem` sampai `2rem`; foto arch `rounded-t-[11rem]`. Tanpa bayangan berlapis; hanya `var(--shadow-panel)` untuk kartu alamat di section kontak.
+- Navbar fixed di atas. Saat halaman di posisi paling atas: tinggi 80px, latar paper, border bawah. Setelah scroll lebih dari 24px: menyusut jadi pill mengambang (`rounded-full`, tinggi 56px, lebar maksimal 1040px, latar putih, border, shadow). Elemen bar wajib punya atribut `data-navbar`.
+- Section armada hanya ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1) beserta peran tiap jenis. Nama dan spesifikasi per kapal tidak boleh tampil di halaman.
+- Urutan section dan cerita: hero (asal-usul), pita angka, tentang (perusahaan dan galangan grup), armada (komposisi), layanan (yang dikerjakan), alur charter (cara kerja), konteks Sungai Mahakam (alasan di balik cara kerja), klien, kontak. Tidak ada peta rute, ticker nama kapal, atau daftar kapal memanjang.
 - Blob merah solid tidak boleh berada di belakang teks kecil. Pastikan kontras tetap lolos AA dan cek dengan Lighthouse.
 - Tanpa font di luar Plus Jakarta Sans dan JetBrains Mono.
 

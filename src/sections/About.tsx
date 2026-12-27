@@ -5,9 +5,10 @@ import { Media } from '../components/Media'
 
 export function About() {
   const about = content.about
+  const beginning = history[0]
 
   return (
-    <section id="tentang" className="relative overflow-hidden bg-paper py-20 md:py-28">
+    <section id="tentang" className="relative overflow-hidden bg-white py-20 md:py-28">
       <div className="shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
         <div className="relative order-2 lg:order-1">
           <span
@@ -37,29 +38,25 @@ export function About() {
             <p>{about.body2}</p>
           </div>
 
-          <div className="mt-9 border-t border-line pt-7">
-            <p className="label-mono text-brand-strong">{about.timelineLabel}</p>
-            {history.map((item) => (
-              <div key={item.period} className="mt-4 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-6">
-                <p className="text-4xl leading-none font-extrabold tracking-[-0.04em] text-brand">
-                  {item.period}
-                </p>
-                <div>
-                  <h3 className="text-lg font-bold tracking-[-0.02em] text-navy-900">{item.title}</h3>
-                  <p className="mt-1 max-w-[48ch] text-[15px] leading-[1.65] text-steel-600">{item.body}</p>
-                  <span aria-hidden="true" className="mt-4 block h-1.5 w-24 rounded-full bg-navy-950" />
-                </div>
-              </div>
-            ))}
+          <div className="mt-8 border-l-2 border-brand pl-5">
+            <p className="label-mono text-brand-strong">{about.factLabel}</p>
+            <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.65] text-navy-900">
+              <span className="mr-2 text-2xl font-extrabold tracking-[-0.03em] text-brand">
+                {beginning.period}
+              </span>
+              {beginning.body}
+            </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 rounded-[1.5rem] border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-[1.5rem] border border-line bg-paper p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="label-mono text-steel-600">{about.groupLabel}</p>
               <h3 className="mt-1.5 text-xl font-bold tracking-[-0.02em] text-navy-900">
                 {company.shipyard.name}
               </h3>
-              <p className="mt-1 text-sm leading-relaxed text-steel-600">{company.shipyard.description}</p>
+              <p className="mt-1 max-w-[44ch] text-sm leading-relaxed text-steel-600">
+                {company.shipyard.description}
+              </p>
             </div>
             <a
               href={company.shipyard.url}

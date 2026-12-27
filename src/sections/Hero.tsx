@@ -15,14 +15,14 @@ export function Hero() {
         className="pointer-events-none absolute -top-32 right-[-8%] h-[420px] w-[420px] rounded-full bg-brand-soft"
       />
 
-      <div className="shell grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
+      <div className="shell grid gap-12 pt-28 pb-12 sm:pt-32 sm:pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pt-36 lg:pb-24">
         <Reveal>
-          <h1 className="text-[clamp(2.6rem,6vw,5rem)] leading-[0.94] font-extrabold tracking-[-0.04em] text-navy-900 uppercase">
+          <h1 className="text-[clamp(2.5rem,5.6vw,4.7rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-navy-900 uppercase">
             {content.hero.titleLead}{' '}
             <span className="block text-brand">{content.hero.titleAccent}</span>
           </h1>
           <span className="rule-red mt-7" aria-hidden="true" />
-          <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.65] text-steel-600 sm:text-lg">
+          <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.65] text-steel-600 sm:text-lg">
             {content.hero.subtitle}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -32,8 +32,8 @@ export function Hero() {
               variant="primary"
               fallbackHref="#kontak"
             />
-            <a href="#armada" className="btn-secondary">
-              {content.hero.ctaFleet}
+            <a href="#tentang" className="btn-secondary">
+              {content.hero.ctaAbout}
               <span className="arrow-dot h-6 w-6" aria-hidden="true">
                 <ChevronRight size={14} strokeWidth={2.5} />
               </span>

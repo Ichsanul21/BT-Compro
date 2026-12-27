@@ -93,10 +93,13 @@ async function assertNoOverflow(page, label) {
     const stats = Object.fromEntries(
       [...document.querySelectorAll('[data-stat]')].map((el) => [el.getAttribute('data-stat'), el.textContent.trim()]),
     )
-    const vessels = document.querySelectorAll('[data-vessel]').length
-    const pressed = [...document.querySelectorAll('[data-filter][aria-pressed="true"]')].map((b) =>
-      b.getAttribute('data-filter'),
+    const fleetGroups = Object.fromEntries(
+      [...document.querySelectorAll('[data-fleet-group]')].map((el) => [
+        el.getAttribute('data-fleet-group'),
+        el.textContent.replace(/\s+/g, ' ').trim(),
+      ]),
     )
+    const vesselRows = document.querySelectorAll('[data-vessel], [data-filter], .fleet-scroll').length
     return {
       brokenAnchors,
       deadLinks,
@@ -111,8 +114,8 @@ async function assertNoOverflow(page, label) {
       inputElements,
       waLinks,
       stats,
-      vessels,
-      pressed,
+      fleetGroups,
+      vesselRows,
       text: document.body.innerText,
       cookie: document.cookie,
       localStorage: localStorage.length,
@@ -143,7 +146,7 @@ async function assertNoOverflow(page, label) {
     }
   }
 
-  const requiredSections = ['beranda', 'layanan', 'armada', 'rute', 'tentang', 'kontak']
+  const requiredSections = ['beranda', 'tentang', 'armada', 'layanan', 'lapangan', 'kontak']
   for (const id of requiredSections) {
     if (!s.sections.includes(id)) issue(`Section #${id} tidak ditemukan.`)
   }
@@ -174,6 +177,9 @@ async function assertNoOverflow(page, label) {
     if (lowerText.includes(word)) issue(`Teks terlarang muncul di halaman: ${word}`)
   }
   if (/\b(ISM|ISO)\b/.test(s.text)) issue('Teks terlarang muncul di halaman: ISM atau ISO')
+  for (const vesselName of ['tb syukur', 'bg syukur', 'km prince soya', 'km tata armada', 'spob bunga teratai']) {
+    if (lowerText.includes(vesselName)) issue(`Nama kapal per unit muncul di halaman: ${vesselName}`)
+  }
 
   // Tap targets on desktop
   const smallDesktopTargets = await page.evaluate(() =>
@@ -220,78 +226,47 @@ async function assertNoOverflow(page, label) {
     issue('CTA header tidak memakai template default.')
   }
 
-  // Fleet filters
-  if (s.vessels !== 39) issue(`Awalnya harus 39 kapal, dapat ${s.vessels}`)
-  if (s.pressed.join(',') !== 'all') issue(`Filter aktif awal salah: ${s.pressed.join(',')}`)
-
-  // Daftar armada: 5 baris terlihat, sisanya digulir di dalam panel
-  const scrollInfo = await page.evaluate(() => {
-    const scroller = document.querySelector('.fleet-scroll')
-    const rows = [...document.querySelectorAll('[data-vessel]')]
-    const rect = scroller.getBoundingClientRect()
-    const visibleRows = rows.filter((el) => {
-      const r = el.getBoundingClientRect()
-      return r.top >= rect.top - 1 && r.bottom <= rect.bottom + 1
-    }).length
-    const before = scroller.scrollTop
-    scroller.scrollTop = scroller.scrollHeight
-    const after = scroller.scrollTop
-    scroller.scrollTop = 0
-    return {
-      clientHeight: scroller.clientHeight,
-      scrollHeight: scroller.scrollHeight,
-      visibleRows,
-      tabIndex: scroller.getAttribute('tabindex'),
-      overflowY: getComputedStyle(scroller).overflowY,
-      scrolled: after > before,
-    }
-  })
-  if (Math.abs(scrollInfo.clientHeight - 365) > 1) issue(`Tinggi wadah armada harus 365px (5 baris), dapat ${scrollInfo.clientHeight}`)
-  if (scrollInfo.visibleRows !== 5) issue(`Harus 5 baris kapal terlihat, dapat ${scrollInfo.visibleRows}`)
-  if (scrollInfo.scrollHeight <= scrollInfo.clientHeight) issue('Daftar armada harus bisa digulir di dalam panel')
-  if (scrollInfo.overflowY !== 'auto' && scrollInfo.overflowY !== 'scroll') issue(`Overflow daftar armada salah: ${scrollInfo.overflowY}`)
-  if (scrollInfo.tabIndex !== '0') issue('Wadah daftar armada tidak bisa difokus dengan keyboard')
-  if (!scrollInfo.scrolled) issue('Daftar armada tidak merespons gulir')
-  INFO.push(
-    `Fleet scroll: clientH=${scrollInfo.clientHeight}, scrollH=${scrollInfo.scrollHeight}, visibleRows=${scrollInfo.visibleRows}`,
-  )
-
-  const filterChecks = [
-    ['tugboat', 18],
-    ['barge', 18],
-    ['passenger', 2],
-    ['spob', 1],
-    ['all', 39],
-  ]
-  for (const [key, expected] of filterChecks) {
-    await page.locator(`[data-filter="${key}"]`).click()
-    await page.waitForTimeout(100)
-    const count = await page.locator('[data-vessel]').count()
-    const active = await page.locator('[data-filter][aria-pressed="true"]').evaluateAll((els) =>
-      els.map((el) => el.getAttribute('data-filter')),
-    )
-    if (count !== expected) issue(`Filter ${key}: harus ${expected} kapal, dapat ${count}`)
-    if (active.length !== 1 || active[0] !== key) issue(`Filter ${key}: aria-pressed salah (${active.join(',')})`)
-    const label = await page.locator('[data-fleet-count]').innerText()
-    if (!label.includes(String(expected))) issue(`Label jumlah filter ${key} salah: ${label}`)
+  // Ringkasan armada: empat kelompok jenis kapal, tanpa daftar per kapal
+  const expectedGroups = {
+    tugboat: ['18', 'Tugboat'],
+    barge: ['18', 'Tongkang'],
+    passenger: ['2', 'Kapal penumpang'],
+    spob: ['1', 'SPOB'],
   }
+  if (Object.keys(s.fleetGroups).length !== 4) {
+    issue(`Kelompok armada harus 4, dapat ${Object.keys(s.fleetGroups).join(',')}`)
+  }
+  for (const [key, words] of Object.entries(expectedGroups)) {
+    const text = s.fleetGroups[key] ?? ''
+    for (const word of words) {
+      if (!text.includes(word)) issue(`Kelompok armada ${key} tidak memuat "${word}"`)
+    }
+  }
+  if (s.vesselRows) issue(`Daftar/filter kapal per unit masih ada di DOM: ${s.vesselRows}`)
+  INFO.push(`Fleet groups: ${Object.keys(s.fleetGroups).join(', ')}`)
 
-  // Keyboard filter
-  await page.locator('[data-filter="spob"]').focus()
-  await page.keyboard.press('Enter')
-  if ((await page.locator('[data-vessel]').count()) !== 1) issue('Filter SPOB tidak jalan dengan Enter.')
-  await page.locator('[data-filter="all"]').focus()
-  await page.keyboard.press('Space')
-  if ((await page.locator('[data-vessel]').count()) !== 39) issue('Filter Semua tidak jalan dengan Space.')
+  // Navbar shrink jadi pill saat scroll
+  const navTop = await page.evaluate(() => {
+    const el = document.querySelector('[data-navbar]')
+    const r = el.getBoundingClientRect()
+    return { h: Math.round(r.height), w: Math.round(r.width), pill: el.className.includes('rounded-full') }
+  })
+  await page.evaluate(() => window.scrollTo(0, 700))
+  await page.waitForTimeout(450)
+  const navScrolled = await page.evaluate(() => {
+    const el = document.querySelector('[data-navbar]')
+    const r = el.getBoundingClientRect()
+    return { h: Math.round(r.height), w: Math.round(r.width), pill: el.className.includes('rounded-full') }
+  })
+  if (navScrolled.h >= navTop.h) issue(`Navbar tidak mengecil saat scroll: ${navTop.h} -> ${navScrolled.h}`)
+  if (navScrolled.w >= navTop.w) issue(`Navbar tidak menyempit saat scroll: ${navTop.w} -> ${navScrolled.w}`)
+  if (!navScrolled.pill) issue('Navbar saat scroll bukan pill (rounded-full)')
+  if (navScrolled.h > 60) issue(`Tinggi navbar scrolled terlalu besar: ${navScrolled.h}`)
+  INFO.push(`Navbar: top ${navTop.h}px/${navTop.w}px -> scrolled ${navScrolled.h}px/${navScrolled.w}px pill=${navScrolled.pill}`)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForTimeout(400)
 
-  // Details vessel
-  const firstRow = page.locator('[data-vessel]').first()
-  await firstRow.locator('summary').click()
-  const openState = await firstRow.evaluate((el) => ({ open: el.open, text: el.textContent }))
-  if (!openState.open || !/Mesin/.test(openState.text)) issue('Detail kapal tidak terbuka atau spesifikasi hilang.')
-  await firstRow.locator('summary').click()
-
-  // Anchor scroll under sticky header
+  // Anchor scroll under fixed navbar
   await page.locator('header nav[aria-label="Navigasi utama"] a[href="#layanan"]').click()
   await page.waitForFunction(
     () => {
@@ -329,7 +304,7 @@ async function assertNoOverflow(page, label) {
   if (afterSkip.activeId !== 'main-content') issue(`Fokus tidak pindah ke main: ${JSON.stringify(afterSkip)}`)
   INFO.push(`Skip link: ${JSON.stringify(skip)} -> ${JSON.stringify(afterSkip)}`)
 
-  INFO.push(`Desktop: h1="${s.h1[0]}", ${s.waLinks.length} tautan WA, ${s.vessels} kapal awal, ${s.external.length} tautan eksternal`)
+  INFO.push(`Desktop: h1="${s.h1[0]}", ${s.waLinks.length} tautan WA, ${s.external.length} tautan eksternal`)
   await assertNoOverflow(page, '1440px')
   await context.close()
 }
@@ -414,15 +389,13 @@ async function assertNoOverflow(page, label) {
   const motion = await page.evaluate(() => ({
     revealOpacity: getComputedStyle(document.querySelector('.reveal')).opacity,
     revealVisibleClass: document.querySelector('.reveal').classList.contains('is-visible'),
-    marqueeAnimation: getComputedStyle(document.querySelector('.marquee-track')).animationName,
     heroAnimation: getComputedStyle(document.querySelector('.hero-media img')).animationName,
     scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
   }))
   if (motion.revealOpacity !== '1') issue(`Reduced motion: reveal opacity ${motion.revealOpacity}`)
-  if (motion.marqueeAnimation !== 'none') issue(`Reduced motion: marquee animation ${motion.marqueeAnimation}`)
   if (motion.heroAnimation !== 'none') issue(`Reduced motion: hero animation ${motion.heroAnimation}`)
   if (motion.scrollBehavior !== 'auto') issue(`Reduced motion: scroll-behavior ${motion.scrollBehavior}`)
-  INFO.push(`Reduced motion: reveal=${motion.revealOpacity}, marquee=${motion.marqueeAnimation}, hero=${motion.heroAnimation}`)
+  INFO.push(`Reduced motion: reveal=${motion.revealOpacity}, hero=${motion.heroAnimation}`)
   await context.close()
 }
 
