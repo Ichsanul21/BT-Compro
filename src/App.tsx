@@ -2,9 +2,12 @@ import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { Hero } from './sections/Hero'
 import { StatsStrip } from './sections/StatsStrip'
+import { Services } from './sections/Services'
+import { CharterSteps } from './sections/CharterSteps'
+import { Clients } from './sections/Clients'
 import { navItems } from './data/content'
 
-const pendingSections = navItems.filter((item) => item.id !== 'beranda')
+const pendingSections = navItems.filter((item) => !['beranda', 'layanan'].includes(item.id))
 
 export default function App() {
   return (
@@ -21,6 +24,9 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <StatsStrip />
+        <Services />
+        <CharterSteps />
+        <Clients />
         {pendingSections.map((item) => (
           <section key={item.id} id={item.id} className="py-24">
             <div className="shell">
