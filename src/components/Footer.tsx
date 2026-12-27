@@ -22,7 +22,10 @@ export function Footer() {
           <ul className="mt-4 flex flex-col gap-2.5">
             {navItems.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="text-sm text-paper transition-colors hover:text-red-on-dark">
+                <a
+                  href={`#${item.id}`}
+                  className="inline-flex min-h-11 items-center text-sm text-paper transition-colors hover:text-red-on-dark"
+                >
                   {item.label}
                 </a>
               </li>
@@ -47,7 +50,7 @@ export function Footer() {
                 href={waDefault}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-red-on-dark underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-red-on-dark underline-offset-4 hover:underline"
               >
                 WhatsApp {content.contact.whatsappDisplay}
               </a>

@@ -22,6 +22,8 @@ export function Fleet() {
   const visible = filterFleet(fleet, category)
   const typeLabels = content.fleet.typeLabels
   const fields = content.fleet.fields
+  const emptyLabel = (vessel: (typeof fleet)[number]) =>
+    vessel.type === 'barge' ? content.fleet.noEngine : content.fleet.emptyEngine
 
   return (
     <section id="armada" className="py-20 md:py-28">
@@ -63,7 +65,7 @@ export function Fleet() {
                     </span>
                     <span className="label-mono hidden text-steel-600 md:block">{vessel.year}</span>
                     <span className="label-mono hidden truncate text-steel-600 md:block">
-                      {vessel.power ?? content.fleet.emptyEngine}
+                      {vessel.power ?? emptyLabel(vessel)}
                     </span>
                     <ChevronDown
                       aria-hidden="true"
@@ -86,13 +88,13 @@ export function Fleet() {
                     <div>
                       <dt className="label-mono text-steel-600">{fields.engine}</dt>
                       <dd className="mt-1 text-[15px] font-medium text-navy-900">
-                        {vessel.engine ?? content.fleet.emptyEngine}
+                        {vessel.engine ?? emptyLabel(vessel)}
                       </dd>
                     </div>
                     <div>
                       <dt className="label-mono text-steel-600">{fields.power}</dt>
                       <dd className="mt-1 text-[15px] font-medium text-navy-900">
-                        {vessel.power ?? content.fleet.emptyEngine}
+                        {vessel.power ?? emptyLabel(vessel)}
                       </dd>
                     </div>
                   </dl>

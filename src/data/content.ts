@@ -173,6 +173,7 @@ export const content = {
     intro: 'Data dari daftar armada perusahaan. Pilih jenis kapal untuk menyaring.',
     filterLabel: 'Saring jenis kapal',
     emptyEngine: 'Belum tersedia',
+    noEngine: 'Tidak bermesin',
     typeLabels: {
       tugboat: 'Tugboat',
       barge: 'Tongkang',

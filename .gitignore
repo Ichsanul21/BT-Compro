@@ -1,6 +1,7 @@
 node_modules
 dist
 .asset-cache
+.vite-dev.log
 .astro
 test-results
 playwright-report

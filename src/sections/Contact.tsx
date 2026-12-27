@@ -65,7 +65,7 @@ export function Contact() {
                   href={waDefault}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-block text-xl font-semibold tracking-[-0.02em] text-paper transition-colors hover:text-red-on-dark"
+                  className="mt-2 inline-flex min-h-11 items-center text-xl font-semibold tracking-[-0.02em] text-paper transition-colors hover:text-red-on-dark"
                 >
                   {content.contact.whatsappDisplay}
                 </a>

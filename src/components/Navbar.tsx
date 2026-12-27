@@ -24,7 +24,11 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper">
       <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <a href="#beranda" className="flex flex-col leading-none" aria-label="PT Bunga Teratai, kembali ke beranda">
+        <a
+          href="#beranda"
+          className="flex min-h-11 flex-col justify-center leading-none"
+          aria-label="PT Bunga Teratai, kembali ke beranda"
+        >
           <span className="text-[17px] font-bold tracking-[-0.02em] text-navy-900">{content.brand.name}</span>
           <span className="label-mono mt-1 text-[11px] text-steel-600">{content.brand.place}</span>
         </a>
