@@ -1,4 +1,4 @@
-# PT Bunga Teratai Company Profile
+﻿# PT Bunga Teratai Company Profile
 
 Situs company profile statis satu halaman untuk **PT Bunga Teratai**, pelayaran dan charter tongkang serta tugboat di Samarinda, Kalimantan Timur.
 
@@ -57,7 +57,7 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 - Data 39 kapal ada di `src/data/fleet.ts`. Statistik dan rentang tahun per jenis dihitung dari data itu lewat `getFleetStats()` dan `fleetGroups`; tidak ditulis manual di komponen.
 - Section armada hanya menampilkan ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1). Nama dan spesifikasi per kapal tidak ditampilkan di halaman.
 - Urutan section mengikuti cerita: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Sungai Mahakam, klien, kontak. Navbar pill krem fixed yang mengecil saat halaman digulir.
-- Arah visual Opsi 2 ("Arus Mahakam"): palet cherry `#9A0002`, cherry-dark `#7A0002`, punchy `#DD3A44`, lemonade `#FFB3B1`, cream `#EFE6DE`. Latar hanya cream dan cherry; teks cherry di cream, cream di cherry; aksen punchy dan lemonade. Font Plus Jakarta Sans semua (heading semibold, mixed-case) dan JetBrains Mono untuk label.
+- Arah visual Opsi 2 ("Arus Mahakam"): palet cherry `#9A0002`, cherry-dark `#7A0002`, punchy `#DD3A44`, lemonade `#FFB3B1`, cream `#F2F3F0`. Latar hanya cream dan cherry; teks cherry di cream, cream di cherry; aksen punchy dan lemonade. Font Plus Jakarta Sans semua (heading semibold, mixed-case) dan JetBrains Mono untuk label.
 - Transisi dinamis: `src/components/Transition.tsx` dengan 4 varian (ribbons, sweep, dip, scallop) dan 2-4 layer wave dari palet yang bergerak pelan (`wave-drift` horizontal), dipasang bergantian di bawah tiap section. Wave diperpanjang melewati tepi bawah section agar tidak ada garis sambungan.
 - Foto hero `tug.webp` dengan overlay krem lembut, gambar digeser ke kanan agar kapal terlihat, tanpa caption pill. Foto tentang `tug-docking.webp`, layanan `hero.webp` + lingkaran `boarding.webp`, kolom foto layanan sticky mengikuti scroll.
 - Kontak: topik WhatsApp dalam satu tombol accordion yang bisa dibuka/tutup (`aria-expanded`, `aria-controls`).

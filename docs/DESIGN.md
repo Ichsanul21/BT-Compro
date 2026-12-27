@@ -1,4 +1,4 @@
-# Desain Opsi 2: PT Bunga Teratai — "Arus Mahakam" (v5)
+﻿# Desain Opsi 2: PT Bunga Teratai â€” "Arus Mahakam" (v5)
 
 Status: Opsi 2 di branch `opsi-2`, worktree `D:\ICHSAN\Prototype\Compro-BT-opsi2`. Alternatif dari Opsi 1 (`feat/compro-bt`). Palet merah-cherry dan cream, transisi wave berlapis beranimasi, copy storytelling.
 
@@ -12,7 +12,7 @@ Palet resmi diambil dari referensi warna pemilik proyek. Tidak ada warna lain di
 | `--color-cherry-dark` | `#7A0002` | Hover tombol, layer wave, dekorasi |
 | `--color-punchy` | `#DD3A44` | Aksen judul besar di latar terang, angka total, layer wave, titik |
 | `--color-lemonade` | `#FFB3B1` | Aksen di latar cherry, pill klien, hover nav, layer wave |
-| `--color-cream` | `#EFE6DE` | Latar section terang, navbar, pill, teks di latar cherry, dasar wave |
+| `--color-cream` | `#F2F3F0` | Latar section terang, navbar, pill, teks di latar cherry, dasar wave |
 | `--color-line` | `rgba(154,0,2,.18)` | Garis tipis di latar cream |
 | `--color-line-red` | `rgba(239,230,222,.28)` | Garis tipis di latar cherry |
 
@@ -71,7 +71,7 @@ Pill cream mengambang (`rounded-full`, bg cream, `shadow-soft`, `data-navbar`). 
 
 ### Konteks `#lapangan` (cream)
 
-- Kiri judul "Sungai menentukan jadwal, kami menyesuaikan diri." dan dua paragraf. Kanan angka `±200` cherry besar, label, sumber mono, ring punchy.
+- Kiri judul "Sungai menentukan jadwal, kami menyesuaikan diri." dan dua paragraf. Kanan angka `Â±200` cherry besar, label, sumber mono, ring punchy.
 
 ### Klien (cream)
 
