@@ -1,6 +1,10 @@
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { Hero } from './sections/Hero'
+import { StatsStrip } from './sections/StatsStrip'
 import { navItems } from './data/content'
+
+const pendingSections = navItems.filter((item) => item.id !== 'beranda')
 
 export default function App() {
   return (
@@ -15,7 +19,9 @@ export default function App() {
       <Navbar />
 
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
-        {navItems.map((item) => (
+        <Hero />
+        <StatsStrip />
+        {pendingSections.map((item) => (
           <section key={item.id} id={item.id} className="py-24">
             <div className="shell">
               <h2 className="text-3xl font-semibold tracking-[-0.03em]">{item.label}</h2>

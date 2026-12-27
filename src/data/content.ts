@@ -141,8 +141,9 @@ export const content = {
       'Charter tongkang, tugboat, dan angkutan curah dari Sungai Mahakam. Armada 39 kapal milik sendiri, dikelola sejak 1994.',
     ctaQuote: 'Minta penawaran',
     ctaFleet: 'Lihat armada',
-    mediaAlt: 'KM Prince Soya bersandar di Pelabuhan Samarinda dengan penumpang di sekitarnya',
-    mediaCaption: 'KM Prince Soya di Pelabuhan Samarinda. Foto: Dimas / Radar Media Network.',
+    mediaSrc: '/images/hero.webp',
+    mediaAlt: 'KM Prince Soya berlayar di perairan Parepare didampingi tugboat',
+    mediaCaption: 'KM Prince Soya bertolak dari Parepare. Foto: Tribun Parepare.',
   },
   stats: {
     kicker: 'Armada hari ini',
