@@ -30,32 +30,40 @@ export function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? '' : 'border-b border-line bg-white'
+      }`}
+    >
       <div
         data-navbar
         className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-out ${
           scrolled
-            ? 'mt-3 h-14 w-[calc(100%-2rem)] max-w-[1040px] rounded-full border border-line bg-white px-4 shadow-[0_18px_44px_-24px_rgba(7,16,31,0.45)] sm:px-5'
-            : 'h-20 w-full max-w-[1280px] border-b border-line bg-paper px-5 sm:px-8 lg:px-12'
+            ? 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1040px] rounded-full border border-line bg-white px-3 shadow-[0_18px_44px_-24px_rgba(7,16,31,0.45)] sm:px-4'
+            : 'h-16 w-full max-w-[1280px] px-5 sm:h-20 sm:px-8 lg:px-12'
         }`}
       >
         <a
           href="#beranda"
-          className="flex min-h-11 items-center gap-2.5"
+          className="flex min-h-11 shrink-0 items-center gap-2.5"
           aria-label="PT Bunga Teratai, kembali ke beranda"
         >
-          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-brand" />
+          <img
+            src="/icon-512.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-9 w-9 shrink-0 rounded-[12px] sm:h-10 sm:w-10"
+          />
           <span className="flex flex-col leading-none">
-            <span className="text-[17px] font-extrabold tracking-[-0.03em] text-navy-900">
+            <span className="text-[16px] font-extrabold tracking-[-0.03em] text-navy-900 sm:text-[17px]">
               {content.brand.name}
             </span>
-            <span className={`label-mono mt-1 text-[10px] text-steel-600 ${scrolled ? 'hidden' : ''}`}>
-              {content.brand.place}
-            </span>
+            <span className="label-mono mt-1 text-[10px] text-steel-600">{content.brand.place}</span>
           </span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 lg:flex">
           {navItems.map((item) => (
             <a key={item.id} href={`#${item.id}`} className="nav-link">
               {item.label}
@@ -63,7 +71,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <WhatsAppButton
             label={content.nav.cta}
             variant="primary"
@@ -90,7 +98,7 @@ export function Navbar() {
         className={
           scrolled
             ? 'absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1040px] rounded-3xl border border-line bg-white p-3 shadow-[0_24px_50px_-28px_rgba(7,16,31,0.5)] lg:hidden'
-            : 'border-t border-line bg-paper lg:hidden'
+            : 'border-t border-line bg-white lg:hidden'
         }
       >
         <nav aria-label="Navigasi seluler" className={scrolled ? '' : 'shell py-3'}>

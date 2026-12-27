@@ -261,7 +261,7 @@ async function assertNoOverflow(page, label) {
   if (navScrolled.h >= navTop.h) issue(`Navbar tidak mengecil saat scroll: ${navTop.h} -> ${navScrolled.h}`)
   if (navScrolled.w >= navTop.w) issue(`Navbar tidak menyempit saat scroll: ${navTop.w} -> ${navScrolled.w}`)
   if (!navScrolled.pill) issue('Navbar saat scroll bukan pill (rounded-full)')
-  if (navScrolled.h > 60) issue(`Tinggi navbar scrolled terlalu besar: ${navScrolled.h}`)
+  if (navScrolled.h > 68) issue(`Tinggi navbar scrolled terlalu besar: ${navScrolled.h}`)
   INFO.push(`Navbar: top ${navTop.h}px/${navTop.w}px -> scrolled ${navScrolled.h}px/${navScrolled.w}px pill=${navScrolled.pill}`)
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.waitForTimeout(400)

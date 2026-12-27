@@ -76,10 +76,10 @@ Plus Jakarta Sans (display dan body) dan JetBrains Mono (label data), self-host 
 
 ### Navbar
 
-- Fixed di atas. Di posisi paling atas: tinggi 80px, latar paper, border bawah, lebar maksimal 1280px. Setelah scroll lebih dari 24px: menyusut jadi pill mengambang (`rounded-full`, tinggi 56px, lebar maksimal 1040px, latar putih, border, shadow) dengan transisi 300ms.
-- Wordmark teks "Bunga Teratai" dengan titik merah; subjudul "Samarinda" disembunyikan saat pill.
-- Link nav: Beranda, Tentang, Armada, Layanan, Kontak. CTA pill merah "Hubungi kami" ke WhatsApp template default.
-- Menu mobile memakai `button[aria-controls="mobile-menu"]`, Escape menutup dan mengembalikan fokus, klik tautan menutup. Panel mobile mengikuti posisi pill saat scrolled.
+- Fixed di atas. Di posisi paling atas: full-width putih dengan border bawah, tinggi 64px mobile dan 80px desktop, konten dalam lebar maksimal 1280px. Setelah scroll lebih dari 24px: menyusut jadi pill mengambang (`rounded-full`, tinggi 64px, lebar maksimal 1040px, latar putih, border, shadow) dengan transisi 300ms.
+- Kiri: ikon `/icon-512.png` 40px dengan sudut 12px, wordmark teks "Bunga Teratai", subjudul mono "Samarinda". Kanan: CTA pill merah "Hubungi kami" (44px) dan tombol menu mobile 44px.
+- Link nav: Beranda, Tentang, Armada, Layanan, Kontak. Saat pill, jarak dan padding dijaga rapi: ikon dan teks tidak terpotong, CTA tidak menempel tepi pill.
+- Menu mobile memakai `button[aria-controls="mobile-menu"]`, Escape menutup dan mengembalikan fokus, klik tautan menutup. Panel mobile putih: di atas menempel penuh di bawah bar, saat scrolled menjadi dropdown `rounded-3xl` di bawah pill.
 
 ## Alur cerita dan struktur halaman
 

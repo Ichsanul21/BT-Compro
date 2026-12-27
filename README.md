@@ -82,17 +82,17 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 
 | Metrik | Hasil |
 |---|---|
-| Performance | 100 |
+| Performance | 99 |
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 100 |
 | LCP | 0,8 detik |
 | CLS | 0 |
-| TBT | 13 ms |
+| TBT | 105 ms |
 | FCP | 0,8 detik |
-| Transfer halaman | 341 KiB |
+| Transfer halaman | 351 KiB |
 
-Ukuran build (gzip untuk teks): JS 76,6 KB, CSS 11,8 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
+Ukuran build (gzip untuk teks): JS 76,7 KB, CSS 11,8 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
 
 ## Deploy
 
