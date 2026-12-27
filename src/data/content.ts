@@ -233,6 +233,7 @@ export const content = {
       'Pilih kebutuhan, WhatsApp terbuka dengan pesan yang sudah terisi. Tidak ada data yang dikirim atau disimpan di situs ini.',
     addressLabel: 'Alamat',
     whatsappLabel: 'WhatsApp',
+    needsLabel: 'Pilih kebutuhan',
     whatsappDisplay: '+62 812-5807-0694',
     emptyNote: 'Nomor WhatsApp sedang dikonfirmasi. Silakan gunakan alamat di samping.',
   },

@@ -5,10 +5,10 @@ import { StatsStrip } from './sections/StatsStrip'
 import { Services } from './sections/Services'
 import { CharterSteps } from './sections/CharterSteps'
 import { Fleet } from './sections/Fleet'
+import { RouteMap } from './sections/RouteMap'
 import { Clients } from './sections/Clients'
-import { navItems } from './data/content'
-
-const pendingSections = navItems.filter((item) => !['beranda', 'layanan', 'armada'].includes(item.id))
+import { About } from './sections/About'
+import { Contact } from './sections/Contact'
 
 export default function App() {
   return (
@@ -28,14 +28,10 @@ export default function App() {
         <Services />
         <CharterSteps />
         <Fleet />
+        <RouteMap />
         <Clients />
-        {pendingSections.map((item) => (
-          <section key={item.id} id={item.id} className="py-24">
-            <div className="shell">
-              <h2 className="text-3xl font-semibold tracking-[-0.03em]">{item.label}</h2>
-            </div>
-          </section>
-        ))}
+        <About />
+        <Contact />
       </main>
 
       <Footer />
