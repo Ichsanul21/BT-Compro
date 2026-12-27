@@ -1,6 +1,6 @@
 ﻿# Desain Opsi 2: PT Bunga Teratai â€” "Arus Mahakam" (v5)
 
-Status: Opsi 2 di branch `opsi-2`, worktree `D:\ICHSAN\Prototype\Compro-BT-opsi2`. Alternatif dari Opsi 1 (`feat/compro-bt`). Palet merah-cherry dan cream, transisi wave berlapis beranimasi, copy storytelling.
+Status: Opsi 2 di branch `opsi-2`, worktree `D:\ICHSAN\Prototype\Compro-BT-opsi2`. Alternatif dari Opsi 1 (`feat/compro-bt`). Latar cream hampir putih, merah cherry hanya untuk highlight dan transisi wave berlapis, copy storytelling.
 
 ## Palet
 
@@ -8,15 +8,15 @@ Palet resmi diambil dari referensi warna pemilik proyek. Tidak ada warna lain di
 
 | Token | Nilai | Pakai |
 |---|---|---|
-| `--color-cherry` | `#9A0002` | Teks utama, heading, tombol, latar section armada dan kontak, layer wave |
+| `--color-cherry` | `#9A0002` | Teks utama, heading, tombol, highlight, layer wave |
 | `--color-cherry-dark` | `#7A0002` | Hover tombol, layer wave, dekorasi |
-| `--color-punchy` | `#DD3A44` | Aksen judul besar di latar terang, angka total, layer wave, titik |
-| `--color-lemonade` | `#FFB3B1` | Aksen di latar cherry, pill klien, hover nav, layer wave |
-| `--color-cream` | `#F2F3F0` | Latar section terang, navbar, pill, teks di latar cherry, dasar wave |
+| `--color-punchy` | `#DD3A44` | Aksen judul besar, angka highlight, layer wave, titik |
+| `--color-lemonade` | `#FFB3B1` | Pill klien, hover nav, dekorasi, aksen di tombol cherry, layer wave |
+| `--color-cream` | `#F8F8FF` | Latar semua section, navbar, pill, teks di tombol cherry, dasar wave |
 | `--color-line` | `rgba(154,0,2,.18)` | Garis tipis di latar cream |
 | `--color-line-red` | `rgba(239,230,222,.28)` | Garis tipis di latar cherry |
 
-Kontras: cream di cherry 7,2:1; lemonade di cherry 5,2:1; cherry di cream lebih dari 7:1; punchy di cream 3,6:1 hanya untuk teks besar minimal 24px, garis, dan bentuk. Teks kecil di latar terang memakai cherry atau cherry/75.
+Kontras: cream di cherry lebih dari 8:1; lemonade di cherry lebih dari 5:1; cherry di cream lebih dari 8:1; punchy di cream sekitar 4,1:1 hanya untuk teks besar minimal 24px, garis, dan bentuk. Teks kecil di latar terang memakai cherry atau cherry/75. Merah tidak dipakai sebagai latar section penuh, hanya untuk highlight dan transisi.
 
 ## Tipografi
 
@@ -57,9 +57,9 @@ Pill cream mengambang (`rounded-full`, bg cream, `shadow-soft`, `data-navbar`). 
 
 - Judul "Berawal dari Samarinda, tumbuh bersama sungai." Dua paragraf, pill fakta, tautan galangan. Foto `tug-docking.webp` bermasker lengkung asimetris, lingkaran punchy, caption mono.
 
-### Armada `#armada` (cherry)
+### Armada `#armada` (cream)
 
-- Latar cherry, teks cream. Empat kelompok angka besar bertingkat, deskripsi peran. Hanya jenis dan jumlah; tanpa nama per kapal atau spesifikasi. Aksen lemonade.
+- Latar cream, teks cherry. Empat kelompok angka punchy besar bertingkat, label cherry, deskripsi peran cherry/75. Hanya jenis dan jumlah; tanpa nama per kapal atau spesifikasi.
 
 ### Layanan `#layanan` (cream)
 
@@ -77,10 +77,10 @@ Pill cream mengambang (`rounded-full`, bg cream, `shadow-soft`, `data-navbar`). 
 
 - Judul "Klien kami, pengirim batu bara dan logistik." dan lima nama dalam pill lemonade.
 
-### Kontak `#kontak` (cherry)
+### Kontak `#kontak` (cream)
 
-- Satu tombol accordion cream `Pilih topik pembicaraan` dengan ikon pesan dan chevron (`aria-expanded`, `aria-controls="topic-panel"`, `data-topics-toggle`). Saat dibuka, panel menampilkan lima pill cream topik WhatsApp dengan animasi `accordion-in`; link ada di DOM dengan atribut `hidden` saat tertutup.
-- Kanan: alamat dan nomor WhatsApp besar cream. Dekorasi lingkaran cherry-dark dan ring cream.
+- Satu tombol accordion cherry `Pilih topik pembicaraan` dengan ikon dan chevron lemonade (`aria-expanded`, `aria-controls="topic-panel"`, `data-topics-toggle`). Saat dibuka, panel menampilkan lima pill cream berborder topik WhatsApp dengan animasi `accordion-in`; link ada di DOM dengan atribut `hidden` saat tertutup.
+- Kanan: alamat cherry dan nomor WhatsApp besar punchy. Dekorasi lingkaran lemonade dan ring cherry.
 
 ### Footer (cream)
 

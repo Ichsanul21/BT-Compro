@@ -69,7 +69,7 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 
 ### Desain
 
-- Opsi 2 "Arus Mahakam": terang, hangat, dinamis. Palet hanya cherry `#9A0002`, cherry-dark `#7A0002`, punchy `#DD3A44`, lemonade `#FFB3B1`, cream `#F2F3F0`. Latar hanya cream dan cherry; teks cherry di cream, cream di cherry; aksen punchy dan lemonade. Tanpa warna di luar palet.
+- Opsi 2 "Arus Mahakam": terang, bersih, dinamis. Palet hanya cherry `#9A0002`, cherry-dark `#7A0002`, punchy `#DD3A44`, lemonade `#FFB3B1`, cream `#F8F8FF`. Latar section cream hampir putih; teks cherry; merah hanya untuk highlight (angka, aksen judul, tombol, titik, garis) dan wave transisi, bukan latar section penuh. Tanpa warna di luar palet.
 - Font hanya Plus Jakarta Sans (heading semibold, tracking rapat, mixed-case, bukan uppercase/bold/condensed) dan JetBrains Mono untuk label kecil. Tanpa Barlow Condensed.
 - Transisi antar-section wajib memakai `src/components/Transition.tsx`: varian `ribbons`, `sweep`, `dip`, `scallop`, dipilih bergantian; layer wave berwarna merah dan beranimasi horizontal pelan (`wave-drift`), berhenti di reduced motion. Tanpa garis tipis di sambungan.
 - Bentuk dinamis: wave berlapis merah di bawah tiap section, foto bermasker lengkung asimetris, foto lingkaran bertumpuk, angka besar melayang bertingkat, tombol pill. Kolom foto layanan sticky mengikuti scroll. Tanpa kartu kotak.
