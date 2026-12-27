@@ -39,7 +39,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="shell relative z-10 flex min-h-[680px] flex-col justify-center pt-32 pb-[356px] sm:pt-36 sm:pb-[404px] lg:min-h-[720px] lg:items-start lg:pb-48">
+      <div className="shell relative z-10 flex min-h-[660px] flex-col justify-center pt-32 pb-[356px] sm:pt-36 sm:pb-[404px] lg:min-h-[660px] lg:items-start lg:pb-36">
         <div className="w-full lg:w-[48%]">
           <Reveal>
             <h1 className="text-[clamp(2.4rem,4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-ink">

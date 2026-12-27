@@ -112,6 +112,8 @@
   z-index: 0;
   height: 340px;
   clip-path: url(#hero-photo-edge-mobile);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 128px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 128px), transparent 100%);
 }
 
 .hero-media img {
@@ -122,10 +124,13 @@
 @media (min-width: 1024px) {
   .hero-media {
     top: 0;
+    bottom: auto;
     left: auto;
     width: 54%;
-    height: 100%;
+    height: calc(100% - 44px);
     clip-path: url(#hero-photo-edge);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent 100%);
   }
 
   .hero-media img {
