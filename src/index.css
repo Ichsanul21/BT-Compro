@@ -103,47 +103,34 @@
   }
 }
 
-/* Lapisan krem lembut di atas foto hero supaya teks terbaca tanpa menggelapkan suasana. */
-.hero-overlay {
-  background: linear-gradient(
-    100deg,
-    #F8F8FF 0%,
-    #F8F8FF 46%,
-    rgba(248, 248, 255, 0.96) 56%,
-    rgba(248, 248, 255, 0.82) 68%,
-    rgba(248, 248, 255, 0.28) 84%,
-    rgba(248, 248, 255, 0) 100%
-  );
-}
-
-@media (max-width: 767px) {
-  .hero-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(248, 248, 255, 0.98) 0%,
-      rgba(248, 248, 255, 0.95) 46%,
-      rgba(248, 248, 255, 0.8) 74%,
-      rgba(248, 248, 255, 0.96) 100%
-    );
-  }
-}
-
+/* Foto hero: kartu terpisah, tepi kiri organik seperti sobekan kertas. */
 .hero-media {
-  transform: translateX(7%) scale(1.04);
-}
-
-@media (max-width: 1023px) {
-  .hero-media {
-    transform: none;
-  }
-
-  .hero-media img {
-    object-position: 64% 50%;
-  }
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: 340px;
+  clip-path: url(#hero-photo-edge-mobile);
 }
 
 .hero-media img {
+  object-position: 58% 50%;
   animation: hero-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 1024px) {
+  .hero-media {
+    top: 0;
+    left: auto;
+    width: 54%;
+    height: 100%;
+    clip-path: url(#hero-photo-edge);
+  }
+
+  .hero-media img {
+    object-position: 60% 50%;
+  }
 }
 
 @keyframes hero-in {

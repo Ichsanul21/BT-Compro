@@ -46,8 +46,8 @@ Pill cream mengambang (`rounded-full`, bg cream, `shadow-soft`, `data-navbar`). 
 
 ### Hero `#beranda`
 
-- Foto `tug.webp` full-bleed, wrapper digeser ke kanan 7% dan skala 1.04 di desktop agar kapal terlihat; mobile `object-position` 64%. Overlay gradien cream lembut dari kiri. Tanpa caption pill.
-- H1 semibold mixed-case "Dari Sungai Mahakam, ke pelabuhan tujuan." dengan baris aksen punchy. Subjudul cerita. CTA pill cherry "Hubungi via WhatsApp" dan text link "Baca cerita kami".
+- Hero berupa kartu besar bersudut bulat (`rounded-[1.75rem]`/`2.25rem`) dengan border dan shadow lembut, sejajar dengan navbar. Kiri teks, kanan foto `tug.webp` dengan tepi kiri organik (clip-path) seperti sobekan kertas. Di mobile foto berada di bawah teks dengan tepi atas organik. Tanpa caption pill.
+- H1 semibold mixed-case dua baris "Dari Sungai Mahakam, ke pelabuhan tujuan." dengan baris aksen punchy. Subjudul cerita. CTA pill cherry "Hubungi via WhatsApp" dan text link "Baca cerita kami". Di bawahnya tiga kartu pintasan kecil: Armada, Layanan, Kontak.
 
 ### StatsStrip (cream)
 
