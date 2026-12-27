@@ -69,15 +69,14 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 
 ### Desain
 
-- Opsi 2 "Arus Mahakam": situs web maritime yang terang dan dinamis. Latar putih dan ice `#F3F5F8`, navy `#0B2A40`, aksen merah `#F40001` seperti syukurbersaudara.id (`brand-strong` `#c50000` untuk tombol dan teks kecil merah di latar terang). Tanpa biru channel, tanpa amber.
-- Tipografi: Barlow Condensed 700/800 untuk heading dan angka, Plus Jakarta Sans untuk body, JetBrains Mono untuk label.
-- Bentuk dinamis wajib: wave divider antar-section, foto dengan masker lengkung asimetris, foto lingkaran bertumpuk, angka besar melayang di pita navy, garis rute putus-putus melengkung, tombol pill. Tanpa kartu kotak dan tanpa grid kotak.
-- Navbar: di posisi atas transparan di atas foto hero dengan teks putih; setelah scroll lebih dari 32px menjadi pill putih mengambang (`rounded-full`, tinggi 64px, lebar maksimal 1180px) dengan teks navy. Elemen bar wajib punya atribut `data-navbar`.
-- Section armada hanya ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1) beserta peran singkat. Tidak ada nama per kapal, HP, GT, dimensi, atau rentang tahun di halaman.
-- Urutan section: hero foto tugboat, pita angka, tentang (foto docking + cerita 1994), armada (empat angka melayang), layanan (foto kapal penumpang + lingkaran foto boarding), cara kerja, konteks Mahakam, klien, kontak merah, footer.
-- Foto: tug.webp (tugboat grup), tug-docking.webp (perawatan di galangan grup), hero.webp dan boarding.webp (kapal penumpang). Semua tercatat di CREDITS.md.
-- Copywriting storytelling, korporat dan manusiawi. Tanpa hard-selling, tanpa slogan, tanpa nama kapal per unit.
-- Kontras AA, fokus keyboard, reduced motion, dan input lockdown tetap berlaku. Tanpa font di luar Barlow Condensed, Plus Jakarta Sans, JetBrains Mono.
+- Opsi 2 "Arus Mahakam": terang, hangat, dinamis. Latar putih, krem `#FDF8F4`, blush `#FFF1EC`, peach `#FFE3DA`, rose `#FFCFC4`; teks ink `#3B2D2D` dan ink-soft `#6F6060`; aksen merah `#F40001` dan `#C50000`. Tanpa navy/hitam; section armada dan kontak berlatar merah `#C50000`.
+- Font hanya Plus Jakarta Sans (heading semibold, tracking rapat, mixed-case, bukan uppercase/bold/condensed) dan JetBrains Mono untuk label kecil. Tanpa Barlow Condensed.
+- Transisi antar-section wajib memakai `src/components/Transition.tsx`: varian `ribbons`, `sweep`, `dip`, `scallop`, dipilih bergantian; layer wave beranimasi pelan (`wave-drift`) dan berhenti di reduced motion. Tidak boleh wave datar yang sama terus-menerus.
+- Bentuk dinamis: wave berlapis di bawah tiap section, foto bermasker lengkung asimetris, foto lingkaran bertumpuk, angka besar melayang bertingkat, garis rute putus-putus melengkung, tombol pill. Tanpa kartu kotak dan tanpa grid kotak.
+- Navbar: pill putih mengambang di atas semua section (`rounded-full`, bg putih, shadow lembut, `data-navbar`), mengecil dari 72px/1280px ke 64px/1180px saat scroll. Teks ink, CTA pill merah.
+- Section armada hanya jenis dan jumlah kapal (18 tugboat, 18 tongkang, 2 kapal penumpang, 1 SPOB) plus peran singkat. Tidak ada nama per kapal, HP, GT, dimensi, atau tahun.
+- Foto hero `tug.webp` dengan overlay krem lembut, bukan overlay gelap. Urutan section: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Mahakam, klien, kontak, footer.
+- Copywriting storytelling, korporat dan manusiawi. Kontras AA, fokus keyboard, reduced motion, input lockdown tetap berlaku.
 
 ### Penutupan input
 

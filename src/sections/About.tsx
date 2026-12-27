@@ -2,24 +2,23 @@ import { ArrowUpRight } from 'lucide-react'
 import { company, content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
 import { Media } from '../components/Media'
-import { Wave } from '../components/Wave'
+import { Transition } from '../components/Transition'
 
 export function About() {
   const about = content.about
 
   return (
-    <section id="tentang" className="relative overflow-hidden bg-ice py-20 text-navy md:py-28">
-      <Wave fill="text-white" />
+    <section id="tentang" className="relative overflow-hidden bg-cream text-ink">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-32 -right-24 h-72 w-72 rounded-full bg-brand-soft sm:h-96 sm:w-96"
+        className="pointer-events-none absolute top-24 -right-24 h-72 w-72 rounded-full bg-peach sm:h-96 sm:w-96"
       />
 
-      <div className="shell relative z-10 grid gap-12 pt-4 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
+      <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
         <div>
           <SectionHeading title={about.title} titleAccent={about.titleAccent} />
 
-          <div className="mt-6 space-y-5 text-[17px] leading-[1.75] text-steel-600">
+          <div className="mt-6 space-y-5 text-[17px] leading-[1.75] text-ink-soft">
             <p>{about.body1}</p>
             <p>{about.body2}</p>
           </div>
@@ -28,7 +27,7 @@ export function About() {
             {about.pills.map((pill) => (
               <li
                 key={pill}
-                className="rounded-full border border-line bg-white px-4 py-2 font-mono text-[11px] tracking-[0.04em] text-navy"
+                className="rounded-full border border-line bg-white px-4 py-2 font-mono text-[11px] tracking-[0.03em] text-ink"
               >
                 {pill}
               </li>
@@ -64,6 +63,11 @@ export function About() {
           />
         </div>
       </div>
+
+      <Transition
+        variant="ribbons"
+        layers={['text-peach', 'text-rose', 'text-brand', 'text-brand-strong']}
+      />
     </section>
   )
 }

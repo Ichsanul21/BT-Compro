@@ -28,16 +28,15 @@ export function Navbar() {
   }, [open])
 
   const close = () => setOpen(false)
-  const linkColor = scrolled ? 'text-navy hover:text-brand-strong' : 'text-white hover:text-red-on-dark'
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         data-navbar
-        className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-out ${
+        className={`mx-auto flex items-center justify-between gap-4 rounded-full bg-white transition-all duration-300 ease-out ${
           scrolled
-            ? 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1180px] rounded-full bg-white px-4 shadow-[var(--shadow-float)] sm:px-6'
-            : 'h-16 w-full max-w-[1320px] px-5 sm:h-20 sm:px-8 lg:px-12'
+            ? 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1180px] px-4 shadow-[var(--shadow-strong)] sm:px-6'
+            : 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1280px] px-4 shadow-[var(--shadow-soft)] sm:mt-4 sm:h-[72px] sm:px-6'
         }`}
       >
         <a href="#beranda" className="flex min-h-11 shrink-0 items-center gap-2.5" aria-label="Bunga Teratai, kembali ke beranda">
@@ -51,26 +50,18 @@ export function Navbar() {
             />
           </svg>
           <span className="flex flex-col leading-none">
-            <span
-              className={`font-display text-[23px] leading-none font-extrabold tracking-[0.03em] uppercase ${
-                scrolled ? 'text-navy' : 'text-white'
-              }`}
-            >
+            <span className="text-[18px] leading-none font-bold tracking-[-0.03em] text-ink">
               {content.brand.name}
             </span>
-            <span
-              className={`mt-0.5 hidden font-mono text-[9px] tracking-[0.16em] uppercase sm:block ${
-                scrolled ? 'text-steel-600' : 'text-white/75'
-              }`}
-            >
+            <span className="label-mono mt-1 hidden text-[9px] tracking-[0.14em] text-ink-soft uppercase sm:block">
               Samarinda · Pelayaran
             </span>
           </span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 lg:flex">
           {navItems.map((item) => (
-            <a key={item.id} href={`#${item.id}`} className={`nav-link ${linkColor}`}>
+            <a key={item.id} href={`#${item.id}`} className="nav-link">
               {item.label}
             </a>
           ))}
@@ -90,9 +81,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setOpen((value) => !value)}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
-              scrolled ? 'border-navy/25 text-navy' : 'border-white/45 text-white'
-            }`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink lg:hidden"
           >
             {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
@@ -102,7 +91,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1180px] rounded-[1.75rem] bg-white p-3 shadow-[var(--shadow-float)] lg:hidden"
+        className="absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1180px] rounded-[1.75rem] bg-white p-3 shadow-[var(--shadow-strong)] lg:hidden"
       >
         <nav aria-label="Navigasi seluler" className="px-1 py-1">
           <ul className="flex flex-col gap-1">
@@ -111,7 +100,7 @@ export function Navbar() {
                 <a
                   href={`#${item.id}`}
                   onClick={close}
-                  className="flex min-h-12 items-center rounded-full px-4 font-display text-xl font-semibold tracking-[0.04em] text-navy uppercase transition-colors hover:bg-brand-soft hover:text-brand-strong"
+                  className="flex min-h-12 items-center rounded-2xl px-4 text-base font-medium text-ink transition-colors hover:bg-brand-soft hover:text-brand-strong"
                 >
                   {item.label}
                 </a>

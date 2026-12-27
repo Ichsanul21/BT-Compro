@@ -1,32 +1,30 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource/barlow-condensed/latin-700.css";
-@import "@fontsource/barlow-condensed/latin-800.css";
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Plus Jakarta Sans Variable", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-navy: #0b2a40;
-  --color-navy-deep: #071d2e;
-  --color-ice: #f3f5f8;
+  --color-ink: #3b2d2d;
+  --color-ink-soft: #6f6060;
   --color-white: #ffffff;
-  --color-steel-600: #475569;
-  --color-steel-300: #cbd5e1;
-  --color-steel-200: #e2e8f0;
+  --color-cream: #fdf8f4;
+  --color-blush: #fff1ec;
+  --color-peach: #ffe3da;
+  --color-rose: #ffcfc4;
 
   --color-brand: #f40001;
   --color-brand-strong: #c50000;
   --color-brand-dark: #9c0000;
   --color-brand-soft: #fff1f1;
-  --color-red-on-dark: #ff9b9b;
+  --color-on-red-soft: #ffe0dc;
 
-  --color-line: rgba(11, 42, 64, 0.14);
-  --color-line-dark: rgba(255, 255, 255, 0.18);
+  --color-line: rgba(59, 45, 45, 0.14);
+  --color-line-red: rgba(255, 255, 255, 0.25);
 
-  --shadow-float: 0 24px 60px -28px rgba(11, 42, 64, 0.4);
+  --shadow-soft: 0 18px 44px -22px rgba(59, 45, 45, 0.28);
+  --shadow-strong: 0 22px 50px -24px rgba(59, 45, 45, 0.38);
 }
 
 @layer base {
@@ -38,7 +36,7 @@
   body {
     margin: 0;
     background-color: var(--color-white);
-    color: var(--color-navy);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
@@ -55,10 +53,6 @@
     outline-offset: 3px;
   }
 
-  .on-dark :focus-visible {
-    outline-color: var(--color-red-on-dark);
-  }
-
   .on-red :focus-visible {
     outline-color: #fff;
   }
@@ -72,11 +66,11 @@
 
   section[id],
   main[id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 96px;
   }
 
   [id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 96px;
   }
 }
 
@@ -90,15 +84,11 @@
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-navy/25 bg-white px-6 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-offset-4;
-  }
-
-  .btn-inverse {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-navy focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-brand-strong/35 bg-white px-6 py-3 text-sm font-semibold text-brand-strong transition-colors duration-200 hover:bg-brand-strong hover:text-white focus-visible:outline-offset-4;
   }
 
   .btn-light {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong focus-visible:outline-offset-4;
   }
 
   .label-mono {
@@ -106,36 +96,44 @@
   }
 
   .nav-link {
-    @apply inline-flex min-h-11 items-center font-display text-[16px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200;
-  }
-
-  .display-title {
-    @apply font-display font-bold uppercase;
-    letter-spacing: 0.005em;
+    @apply inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong;
   }
 
   .text-link-light {
-    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-red-on-dark;
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand-strong;
   }
 
   .text-link-dark {
-    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-brand-strong;
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-strong transition-colors hover:text-brand-dark;
   }
 }
 
-/* Lapisan gelap di atas foto hero supaya teks terbaca. */
+/* Lapisan krem lembut di atas foto hero supaya teks terbaca tanpa menggelapkan suasana. */
 .hero-overlay {
-  background: linear-gradient(100deg, #071d2e 4%, rgba(7, 29, 46, 0.9) 34%, rgba(7, 29, 46, 0.42) 66%, rgba(7, 29, 46, 0.08) 100%);
+  background: linear-gradient(
+    100deg,
+    #fdf8f4 0%,
+    rgba(253, 248, 244, 0.98) 44%,
+    rgba(253, 248, 244, 0.93) 60%,
+    rgba(253, 248, 244, 0.38) 82%,
+    rgba(253, 248, 244, 0) 100%
+  );
 }
 
 @media (max-width: 767px) {
   .hero-overlay {
-    background: linear-gradient(180deg, rgba(7, 29, 46, 0.72) 0%, rgba(7, 29, 46, 0.58) 42%, rgba(7, 29, 46, 0.9) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(253, 248, 244, 0.96) 0%,
+      rgba(253, 248, 244, 0.92) 46%,
+      rgba(253, 248, 244, 0.8) 76%,
+      rgba(253, 248, 244, 0.92) 100%
+    );
   }
 }
 
 .hero-media img {
-  animation: hero-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes hero-in {
@@ -144,6 +142,49 @@
   }
   to {
     transform: scale(1);
+  }
+}
+
+/* Wave transisi: tiap layer bergerak pelan supaya terasa mengalir. */
+.hero-media,
+.reveal {
+  will-change: auto;
+}
+
+.wave-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2%;
+  width: 104%;
+  height: 100%;
+  animation: wave-drift 13s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.wave-1 {
+  animation-duration: 15s;
+  animation-delay: -4s;
+  animation-direction: alternate-reverse;
+}
+
+.wave-2 {
+  animation-duration: 19s;
+  animation-delay: -8s;
+}
+
+.wave-3 {
+  animation-duration: 23s;
+  animation-delay: -12s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translate3d(-1.3%, -3px, 0);
+  }
+  to {
+    transform: translate3d(1.3%, 3px, 0);
   }
 }
 
@@ -167,7 +208,8 @@
     transition: none !important;
   }
 
-  .hero-media img {
+  .hero-media img,
+  .wave-layer {
     animation: none !important;
   }
 }
@@ -183,8 +225,9 @@
     transition: none;
   }
 
-  .hero-media img {
-    animation: none;
+  .hero-media img,
+  .wave-layer {
+    animation: none !important;
   }
 
   *,

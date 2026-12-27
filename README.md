@@ -42,7 +42,7 @@ src/
     content.ts            profil, alamat, layanan, klien, riwayat, copy
     fleet.ts              39 kapal + filterFleet + getFleetStats
     whatsapp.ts           nomor, template, waLink, whatsappHref
-  components/             Navbar, Footer, Reveal, Media, SectionHeading, Wave, WhatsAppButton
+  components/             Navbar, Footer, Reveal, Media, SectionHeading, Transition, WhatsAppButton
   sections/               Hero, StatsStrip, About, Fleet, Services, CharterSteps, Context, Clients, Contact
   index.css               token Tailwind @theme, font, base, animasi, reduced-motion
   App.tsx  main.tsx
@@ -57,7 +57,9 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 - Data 39 kapal ada di `src/data/fleet.ts`. Statistik dan rentang tahun per jenis dihitung dari data itu lewat `getFleetStats()` dan `fleetGroups`; tidak ditulis manual di komponen.
 - Section armada hanya menampilkan ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1). Nama dan spesifikasi per kapal tidak ditampilkan di halaman.
 - Urutan section mengikuti cerita: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Sungai Mahakam, klien, kontak. Navbar gelap fixed yang mengecil dan menampilkan garis progres merah saat halaman digulir.
-- Arah visual Opsi 2 ("Arus Mahakam"): latar putih dan ice `#F3F5F8`, navy `#0B2A40`, aksen merah `#F40001` seperti syukurbersaudara.id, heading condensed Barlow Condensed, bentuk dinamis (wave divider, foto bermasker lengkung, foto lingkaran bertumpuk, angka besar melayang), cerita bergaya storytelling. Foto hero dan tentang memakai tugboat milik grup dari dokumentasi PT Syukur Bersaudara.
+- Arah visual Opsi 2 ("Arus Mahakam"): terang dan hangat. Latar putih, krem `#FDF8F4`, blush `#FFF1EC`, peach `#FFE3DA`, rose `#FFCFC4`; teks ink `#3B2D2D` dan ink-soft `#6F6060`; aksen merah `#F40001` dan `#C50000` seperti syukurbersaudara.id, tanpa warna gelap/navy. Section armada dan kontak memakai latar merah `#C50000`. Font Plus Jakarta Sans semua (heading semibold, bukan bold/condensed) dan JetBrains Mono untuk label.
+- Transisi dinamis: `src/components/Transition.tsx` dengan 4 varian (ribbons, sweep, dip, scallop) dan layer wave beranimasi pelan (`wave-drift`), dipasang bergantian di bawah tiap section. Bukan bidang datar atau wave tunggal yang sama.
+- Foto hero `tug.webp` (tugboat grup) dengan overlay krem lembut, bukan overlay gelap. Foto tentang `tug-docking.webp`, layanan `hero.webp` + lingkaran `boarding.webp`.
 - Nomor WhatsApp dan template ada di `src/data/whatsapp.ts`. Salinan resmi template dan status data ada di `docs/CONTENT.md`.
 - Setelah mengubah data: `npm run check:data`, `npm run build`, lalu `npm run qa` dengan dev server berjalan.
 - Jangan menambah data yang berstatus belum terverifikasi di `docs/CONTENT.md`. Tanpa testimoni, tanpa angka keuangan, tanpa klaim sertifikasi.
@@ -87,12 +89,12 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 100 |
-| LCP | 2,1 detik |
-| CLS | 0,016 |
-| TBT | 3 ms |
-| Transfer halaman | 373 KiB |
+| LCP | 2,0 detik |
+| CLS | 0,009 |
+| TBT | 9 ms |
+| Transfer halaman | 329 KiB |
 
-Ukuran build (gzip untuk teks): JS 77,0 KB, CSS 12,2 KB, font 182,1 KB, hero tug.webp 141 KB (versi 900px 74 KB). Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
+Ukuran build (gzip untuk teks): JS 77,4 KB, CSS 12,1 KB, font 138,3 KB, hero tug.webp 141 KB (versi 900px 74 KB). Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
 
 ## Deploy
 
