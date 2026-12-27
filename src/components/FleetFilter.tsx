@@ -21,10 +21,10 @@ export function FleetFilter({ value, onChange, counts, label }: FleetFilterProps
             aria-pressed={active}
             onClick={() => onChange(key)}
             data-filter={key}
-            className={`inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-semibold transition-colors ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${
               active
                 ? 'border-navy-900 bg-navy-900 text-paper'
-                : 'border-line bg-paper-raised text-navy-900 hover:border-navy-900'
+                : 'border-line bg-paper text-navy-900 hover:border-navy-900'
             }`}
           >
             {category.label}

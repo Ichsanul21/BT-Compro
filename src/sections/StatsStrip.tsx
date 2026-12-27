@@ -1,32 +1,42 @@
 import { fleet, getFleetStats } from '../data/fleet'
 import { company, content } from '../data/content'
-import { Reveal } from '../components/Reveal'
+import { SectionHeading } from '../components/SectionHeading'
 
 const stats = getFleetStats(fleet)
 
 const items = [
-  { key: 'total', value: stats.total, label: content.stats.labels.total, accent: true },
-  { key: 'tugboats', value: stats.tugboats, label: content.stats.labels.tugboats, accent: false },
-  { key: 'barges', value: stats.barges, label: content.stats.labels.barges, accent: false },
-  { key: 'passenger', value: stats.passenger, label: content.stats.labels.passenger, accent: false },
-  { key: 'spob', value: stats.spob, label: content.stats.labels.spob, accent: false },
-  { key: 'since', value: company.foundedYear, label: content.stats.labels.since, accent: false },
+  { key: 'total', value: stats.total, label: content.stats.labels.total },
+  { key: 'tugboats', value: stats.tugboats, label: content.stats.labels.tugboats },
+  { key: 'barges', value: stats.barges, label: content.stats.labels.barges },
+  { key: 'passenger', value: stats.passenger, label: content.stats.labels.passenger },
+  { key: 'spob', value: stats.spob, label: content.stats.labels.spob },
+  { key: 'since', value: company.foundedYear, label: content.stats.labels.since },
 ]
 
 export function StatsStrip() {
   return (
-    <section aria-label="Ringkasan armada" className="on-dark border-y border-line-dark bg-navy-950 text-paper">
-      <div className="shell py-12 md:py-16">
-        <Reveal>
-          <p className="label-mono text-red-on-dark">{content.stats.kicker}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-            {items.map((item) => (
-              <div key={item.key} className="flex flex-col-reverse">
-                <dt className="label-mono mt-3 text-steel-300">{item.label}</dt>
+    <section aria-label="Ringkasan armada" className="relative py-5 md:py-6">
+      <div className="shell">
+        <div
+          className="relative overflow-hidden rounded-[2.5rem] bg-white px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+          style={{ boxShadow: 'var(--shadow-card)' }}
+        >
+          <SectionHeading
+            align="center"
+            kicker={content.stats.kicker}
+            title={content.stats.title}
+            titleAccent={content.stats.titleAccent}
+            ghost={content.stats.ghost}
+          />
+
+          <dl className="relative z-10 mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+            {items.map((item, index) => (
+              <div key={item.key} className="flex flex-col-reverse items-center text-center">
+                <dt className="label-mono mt-4 text-steel-600">{item.label}</dt>
                 <dd
                   data-stat={item.key}
-                  className={`text-[clamp(2.4rem,5vw,4rem)] leading-none font-bold tracking-[-0.04em] ${
-                    item.accent ? 'text-brand' : 'text-paper'
+                  className={`flex aspect-square w-full max-w-[176px] items-center justify-center rounded-full text-[clamp(2rem,4vw,3.2rem)] leading-none font-extrabold tracking-[-0.04em] ${
+                    index % 2 === 0 ? 'bg-navy-950 text-paper' : 'bg-brand-strong text-white'
                   }`}
                 >
                   {item.value}
@@ -34,7 +44,7 @@ export function StatsStrip() {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

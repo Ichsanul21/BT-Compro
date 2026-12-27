@@ -22,18 +22,23 @@ export function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper">
-      <div className="shell flex h-16 items-center justify-between gap-6 lg:h-[72px]">
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
+      <div className="shell flex h-16 items-center justify-between gap-4 lg:h-[76px]">
         <a
           href="#beranda"
-          className="flex min-h-11 flex-col justify-center leading-none"
+          className="flex min-h-11 items-center gap-2.5"
           aria-label="PT Bunga Teratai, kembali ke beranda"
         >
-          <span className="text-[17px] font-bold tracking-[-0.02em] text-navy-900">{content.brand.name}</span>
-          <span className="label-mono mt-1 text-[11px] text-steel-600">{content.brand.place}</span>
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-brand" />
+          <span className="flex flex-col leading-none">
+            <span className="text-[17px] font-extrabold tracking-[-0.03em] text-navy-900">
+              {content.brand.name}
+            </span>
+            <span className="label-mono mt-1 text-[10px] text-steel-600">{content.brand.place}</span>
+          </span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <a key={item.id} href={`#${item.id}`} className="nav-link">
               {item.label}
@@ -41,7 +46,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <WhatsAppButton
             label={content.hero.ctaQuote}
             variant="primary"
@@ -55,29 +60,29 @@ export function Navbar() {
             aria-expanded={open}
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-navy-900 text-navy-900 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900 text-navy-900 lg:hidden"
           >
             {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-paper lg:hidden">
-        <nav aria-label="Navigasi seluler" className="shell py-4">
-          <ul className="flex flex-col">
+      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-white lg:hidden">
+        <nav aria-label="Navigasi seluler" className="shell py-3">
+          <ul className="flex flex-col gap-1">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   onClick={close}
-                  className="flex min-h-12 items-center border-b border-line text-base font-medium text-navy-900"
+                  className="flex min-h-12 items-center rounded-2xl px-4 text-base font-semibold text-navy-900 transition-colors hover:bg-brand-soft hover:text-brand-strong"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="pt-5">
+          <div className="pt-4">
             <WhatsAppButton
               label={content.hero.ctaQuote}
               variant="primary"

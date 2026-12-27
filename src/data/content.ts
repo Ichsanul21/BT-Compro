@@ -150,6 +150,9 @@ export const content = {
   },
   stats: {
     kicker: 'Armada hari ini',
+    title: 'Armada dalam',
+    titleAccent: 'angka.',
+    ghost: 'ANGKA',
     labels: {
       total: 'Total kapal',
       tugboats: 'Tugboat',
@@ -161,18 +164,24 @@ export const content = {
   },
   services: {
     kicker: 'Layanan',
-    title: 'Empat lini yang berjalan di air.',
+    title: 'Empat lini',
+    titleAccent: 'yang berjalan di air.',
+    ghost: 'LAYANAN',
     intro: 'Dari charter armada sampai perawatan di galangan grup.',
   },
   steps: {
     kicker: 'Alur charter',
-    title: 'Dari kebutuhan ke kapal berangkat.',
+    title: 'Dari kebutuhan',
+    titleAccent: 'ke kapal berangkat.',
+    ghost: 'ALUR',
     intro: 'Empat langkah, dikerjakan tim yang sama.',
     cta: 'Kirim kebutuhan charter',
   },
   fleet: {
     kicker: 'Armada',
-    title: `${stats.total} kapal, satu daftar yang bisa diperiksa.`,
+    title: `${stats.total} kapal`,
+    titleAccent: 'satu daftar yang bisa diperiksa.',
+    ghost: 'ARMADA',
     intro: 'Data dari daftar armada perusahaan. Pilih jenis kapal untuk menyaring.',
     filterLabel: 'Saring jenis kapal',
     emptyEngine: 'Belum tersedia',
@@ -203,7 +212,9 @@ export const content = {
   },
   route: {
     kicker: 'Wilayah operasi',
-    title: 'Dari Mahakam ke pelabuhan tujuan.',
+    title: 'Dari Mahakam',
+    titleAccent: 'ke pelabuhan tujuan.',
+    ghost: 'RUTE',
     intro:
       'Peta ilustrasi wilayah operasi berdasarkan pelabuhan yang tercatat disinggahi armada. Rute aktual mengikuti kesepakatan charter.',
     note: 'Peta ilustrasi, bukan skala geografis.',
@@ -211,12 +222,16 @@ export const content = {
   },
   clients: {
     kicker: 'Klien',
-    title: 'Dipercaya pengirim batu bara dan logistik.',
+    title: 'Dipercaya pengirim',
+    titleAccent: 'batu bara dan logistik.',
+    ghost: 'KLIEN',
     intro: 'Nama klien yang tercatat dalam kontrak dan pengiriman armada.',
   },
   about: {
     kicker: 'Tentang',
-    title: 'Perusahaan keluarga di Sungai Mahakam.',
+    title: 'Pelayaran Sungai Mahakam',
+    titleAccent: 'sejak 1994.',
+    ghost: 'TENTANG',
     body1:
       'PT Bunga Teratai didirikan di Samarinda pada 1994 untuk jasa transportasi laut penumpang dan barang. Armada terus bertambah dan kini mencakup tugboat, tongkang, kapal penumpang, dan SPOB.',
     body2:
@@ -232,7 +247,9 @@ export const content = {
   },
   contact: {
     kicker: 'Kontak',
-    title: 'Kirim kebutuhan charter.',
+    title: 'Kirim kebutuhan',
+    titleAccent: 'charter.',
+    ghost: 'KONTAK',
     intro:
       'Pilih kebutuhan, WhatsApp terbuka dengan pesan yang sudah terisi. Tidak ada data yang dikirim atau disimpan di situs ini.',
     addressLabel: 'Alamat',

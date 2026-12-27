@@ -50,7 +50,7 @@ export function Media({
         fetchPriority={priority ? 'high' : undefined}
         decoding={priority ? 'sync' : 'async'}
         onError={() => setFailed(true)}
-        className={`block h-auto w-full ${imgClassName}`.trim()}
+        className={`block w-full ${imgClassName}`.trim()}
       />
       {caption ? <figcaption className="mt-2 text-xs leading-[1.5] text-steel-600">{caption}</figcaption> : null}
     </figure>

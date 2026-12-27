@@ -76,7 +76,7 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 
 ## Hasil pengukuran
 
-Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthouse, form factor mobile, Chrome headless:
+Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthouse, form factor mobile, Chrome headless. Run terakhir diambil setelah redesign mengikuti referensi deck:
 
 | Metrik | Hasil |
 |---|---|
@@ -85,12 +85,12 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 | Best Practices | 100 |
 | SEO | 100 |
 | LCP | 1,5 detik |
-| CLS | 0,021 |
-| TBT | 90 ms |
+| CLS | 0,002 |
+| TBT | 46 ms |
 | FCP | 0,8 detik |
-| Transfer halaman | 204 KiB |
+| Transfer halaman | 207 KiB |
 
-Ukuran build (gzip untuk teks): JS 76,6 KB, CSS 10,3 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
+Ukuran build (gzip untuk teks): JS 77,9 KB, CSS 12,0 KB, font 138,3 KB, hero WebP 47 KB. Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.
 
 ## Deploy
 
