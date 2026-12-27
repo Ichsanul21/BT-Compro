@@ -29,7 +29,7 @@ export function Clients() {
       <Transition
         variant="ribbons"
         flip
-        layers={['text-lemonade', 'text-punchy', 'text-cherry-dark', 'text-cherry']}
+        layers={['text-lemonade', 'text-punchy', 'text-cherry', 'text-cream']}
       />
     </section>
   )

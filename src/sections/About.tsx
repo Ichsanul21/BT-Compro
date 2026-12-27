@@ -66,7 +66,7 @@ export function About() {
 
       <Transition
         variant="ribbons"
-        layers={['text-lemonade', 'text-punchy', 'text-cherry-dark', 'text-cherry']}
+        layers={['text-lemonade', 'text-punchy', 'text-cherry', 'text-cream']}
       />
     </section>
   )
