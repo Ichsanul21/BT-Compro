@@ -16,7 +16,7 @@ export function Wave({ fill = 'text-white', flip = false, className = '' }: Wave
     >
       <path
         fill="currentColor"
-        d="M0,70 C180,120 330,18 560,44 C800,72 920,118 1140,72 C1270,46 1360,42 1440,58 L1440,120 L0,120 Z"
+        d="M0,0 H1440 V58 C1360,42 1270,46 1140,72 C920,118 800,72 560,44 C330,18 180,120 0,70 Z"
       />
     </svg>
   )
