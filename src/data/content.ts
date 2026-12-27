@@ -219,6 +219,11 @@ export const content = {
     timelineLabel: 'Tonggak',
     groupLabel: 'Grup usaha',
     groupLink: 'Lihat galangan',
+    mediaSrc: '/images/boarding.webp',
+    mediaAlt: 'Penumpang naik ke KM Prince Soya melalui tangga di Pelabuhan Samarinda',
+    mediaCaption: 'Penumpang memasuki KM Prince Soya di Pelabuhan Samarinda. Foto: Dimas / MKN / Radar Media Network.',
+    mediaWidth: 1400,
+    mediaHeight: 1050,
   },
   contact: {
     kicker: 'Kontak',
