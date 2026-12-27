@@ -1,1 +1,184 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #07101f;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-paper: #f3f0ea;
+  --color-paper-raised: #faf8f4;
+  --color-steel-600: #475569;
+  --color-steel-300: #cbd5e1;
+  --color-steel-200: #e2e8f0;
+
+  --color-brand: #f40001;
+  --color-brand-strong: #c50000;
+  --color-brand-dark: #9c0000;
+  --color-brand-soft: #fff1f1;
+  --color-red-on-dark: #ff9b9b;
+
+  --color-line: rgba(7, 16, 31, 0.14);
+  --color-line-dark: rgba(243, 240, 234, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+    outline-offset: 2px;
+  }
+
+  a[href],
+  button,
+  summary,
+  label {
+    cursor: pointer;
+  }
+
+  section[id],
+  main[id] {
+    scroll-margin-top: 88px;
+  }
+
+  [id] {
+    scroll-margin-top: 88px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply relative mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-brand-strong px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-brand-dark focus-visible:outline-offset-4;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none border border-navy-900 px-6 py-3 text-[15px] font-semibold text-navy-900 transition-colors duration-200 hover:bg-navy-900 hover:text-paper focus-visible:outline-offset-4;
+  }
+
+  .btn-inverse {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none border border-paper/40 px-6 py-3 text-[15px] font-semibold text-paper transition-colors duration-200 hover:bg-paper hover:text-navy-950 focus-visible:outline-offset-4;
+  }
+
+  .label-mono {
+    @apply font-mono text-xs font-medium;
+  }
+
+  .rule-red {
+    @apply block h-0.5 w-16 bg-brand;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-navy-900 transition-colors duration-200 hover:text-brand-strong;
+  }
+
+  .fleet-row summary {
+    list-style: none;
+  }
+
+  .fleet-row summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-media img {
+  animation: hero-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-in {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track,
+  .hero-media img {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
