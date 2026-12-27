@@ -5,7 +5,7 @@ import { Transition } from '../components/Transition'
 
 export function CharterSteps() {
   return (
-    <section className="relative overflow-hidden bg-cream text-ink">
+    <section className="relative overflow-x-clip bg-cream text-cherry">
       <div className="shell relative z-10 pt-20 pb-40 md:pt-24 md:pb-48">
         <SectionHeading
           title={content.steps.title}
@@ -16,11 +16,11 @@ export function CharterSteps() {
         <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {charterSteps.map((step) => (
             <li key={step.number} className="border-t border-line pt-6">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-strong text-base font-semibold text-white">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-cherry text-base font-semibold text-cream">
                 {step.number}
               </span>
               <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em]">{step.title}</h3>
-              <p className="mt-2 max-w-[34ch] text-[15px] leading-[1.7] text-ink-soft">{step.body}</p>
+              <p className="mt-2 max-w-[34ch] text-[15px] leading-[1.7] text-cherry/75">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -35,7 +35,7 @@ export function CharterSteps() {
         </div>
       </div>
 
-      <Transition variant="sweep" flip layers={['text-brand-strong', 'text-white']} />
+      <Transition variant="sweep" flip layers={['text-cherry-dark', 'text-cream']} />
     </section>
   )
 }

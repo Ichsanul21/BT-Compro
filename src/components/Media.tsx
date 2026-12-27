@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 
 type MediaProps = {
   src: string
@@ -33,12 +33,12 @@ export function Media({
         <div
           role="img"
           aria-label={alt}
-          className="flex w-full items-center justify-center border border-line bg-paper-raised px-6 py-10 text-center font-mono text-xs leading-relaxed text-steel-600"
+          className="flex w-full items-center justify-center border border-line bg-lemonade px-6 py-10 text-center font-mono text-xs leading-relaxed text-cherry"
           style={{ aspectRatio: `${width} / ${height}` }}
         >
           [FOTO: {alt}]
         </div>
-        {caption ? <figcaption className="mt-2 text-xs leading-[1.5] text-steel-600">{caption}</figcaption> : null}
+        {caption ? <figcaption className="mt-2 text-xs leading-[1.5] text-cherry/80">{caption}</figcaption> : null}
       </figure>
     )
   }
@@ -58,7 +58,7 @@ export function Media({
         onError={() => setFailed(true)}
         className={`block w-full ${imgClassName}`.trim()}
       />
-      {caption ? <figcaption className="mt-2 text-xs leading-[1.5] text-steel-600">{caption}</figcaption> : null}
+      {caption ? <figcaption className="mt-2 text-xs leading-[1.5] text-cherry/80">{caption}</figcaption> : null}
     </figure>
   )
 }

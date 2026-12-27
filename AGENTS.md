@@ -69,11 +69,11 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 
 ### Desain
 
-- Opsi 2 "Arus Mahakam": terang, hangat, dinamis. Latar putih dan krem `#FDF8F4`; teks ink `#3B2D2D` dan ink-soft `#6F6060`; merah `#F40001`, `#C50000`, `#9C0000` untuk aksen, wave, tombol, dan latar section armada serta kontak. Tanpa pastel pink/peach/rose, tanpa navy atau warna gelap lain.
+- Opsi 2 "Arus Mahakam": terang, hangat, dinamis. Palet hanya cherry `#9A0002`, cherry-dark `#7A0002`, punchy `#DD3A44`, lemonade `#FFB3B1`, cream `#EFE6DE`. Latar hanya cream dan cherry; teks cherry di cream, cream di cherry; aksen punchy dan lemonade. Tanpa warna di luar palet.
 - Font hanya Plus Jakarta Sans (heading semibold, tracking rapat, mixed-case, bukan uppercase/bold/condensed) dan JetBrains Mono untuk label kecil. Tanpa Barlow Condensed.
 - Transisi antar-section wajib memakai `src/components/Transition.tsx`: varian `ribbons`, `sweep`, `dip`, `scallop`, dipilih bergantian; layer wave berwarna merah dan beranimasi horizontal pelan (`wave-drift`), berhenti di reduced motion. Tanpa garis tipis di sambungan.
 - Bentuk dinamis: wave berlapis merah di bawah tiap section, foto bermasker lengkung asimetris, foto lingkaran bertumpuk, angka besar melayang bertingkat, tombol pill. Kolom foto layanan sticky mengikuti scroll. Tanpa kartu kotak.
-- Navbar: pill putih mengambang (`rounded-full`, bg putih, shadow lembut, `data-navbar`), mengecil dari 72px/1280px ke 64px/1180px saat scroll. Teks ink, CTA pill merah.
+- Navbar: pill cream mengambang (`rounded-full`, bg cream, shadow lembut, `data-navbar`), mengecil dari 72px/1280px ke 64px/1180px saat scroll. Teks cherry, CTA pill cherry.
 - Section armada hanya jenis dan jumlah kapal (18 tugboat, 18 tongkang, 2 kapal penumpang, 1 SPOB) plus peran singkat. Tidak ada nama per kapal, HP, GT, dimensi, atau tahun.
 - Hero: foto `tug.webp` digeser ke kanan agar kapal terlihat jelas, overlay krem lembut, tanpa caption pill. Kontak: satu tombol accordion untuk membuka lima topik WhatsApp (`aria-expanded`, `aria-controls`).
 - Foto hero `tug.webp`, tentang `tug-docking.webp`, layanan `hero.webp` + lingkaran `boarding.webp`. Urutan section: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Mahakam, klien, kontak, footer.

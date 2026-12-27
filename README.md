@@ -56,9 +56,9 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 - Data perusahaan, alamat, layanan, klien, riwayat, dan copy ada di `src/data/content.ts`.
 - Data 39 kapal ada di `src/data/fleet.ts`. Statistik dan rentang tahun per jenis dihitung dari data itu lewat `getFleetStats()` dan `fleetGroups`; tidak ditulis manual di komponen.
 - Section armada hanya menampilkan ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1). Nama dan spesifikasi per kapal tidak ditampilkan di halaman.
-- Urutan section mengikuti cerita: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Sungai Mahakam, klien, kontak. Navbar gelap fixed yang mengecil dan menampilkan garis progres merah saat halaman digulir.
-- Arah visual Opsi 2 ("Arus Mahakam"): terang dan hangat. Latar putih dan krem `#FDF8F4`; teks ink `#3B2D2D` dan ink-soft `#6F6060`; merah `#F40001`, `#C50000`, `#9C0000` sebagai fokus warna, termasuk layer wave dan section armada serta kontak. Tanpa warna pastel pink/peach/rose dan tanpa navy/gelap. Font Plus Jakarta Sans semua (heading semibold, mixed-case) dan JetBrains Mono untuk label.
-- Transisi dinamis: `src/components/Transition.tsx` dengan 4 varian (ribbons, sweep, dip, scallop) dan 2-4 layer wave merah yang bergerak pelan (`wave-drift` horizontal), dipasang bergantian di bawah tiap section. Tanpa garis tipis di sambungan.
+- Urutan section mengikuti cerita: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Sungai Mahakam, klien, kontak. Navbar pill krem fixed yang mengecil saat halaman digulir.
+- Arah visual Opsi 2 ("Arus Mahakam"): palet cherry `#9A0002`, cherry-dark `#7A0002`, punchy `#DD3A44`, lemonade `#FFB3B1`, cream `#EFE6DE`. Latar hanya cream dan cherry; teks cherry di cream, cream di cherry; aksen punchy dan lemonade. Font Plus Jakarta Sans semua (heading semibold, mixed-case) dan JetBrains Mono untuk label.
+- Transisi dinamis: `src/components/Transition.tsx` dengan 4 varian (ribbons, sweep, dip, scallop) dan 2-4 layer wave dari palet yang bergerak pelan (`wave-drift` horizontal), dipasang bergantian di bawah tiap section. Wave diperpanjang melewati tepi bawah section agar tidak ada garis sambungan.
 - Foto hero `tug.webp` dengan overlay krem lembut, gambar digeser ke kanan agar kapal terlihat, tanpa caption pill. Foto tentang `tug-docking.webp`, layanan `hero.webp` + lingkaran `boarding.webp`, kolom foto layanan sticky mengikuti scroll.
 - Kontak: topik WhatsApp dalam satu tombol accordion yang bisa dibuka/tutup (`aria-expanded`, `aria-controls`).
 - Nomor WhatsApp dan template ada di `src/data/whatsapp.ts`. Salinan resmi template dan status data ada di `docs/CONTENT.md`.
@@ -92,7 +92,7 @@ Diukur 2026-12-27 pada build produksi lokal (`npm run preview`) dengan Lighthous
 | SEO | 100 |
 | LCP | 2,0 detik |
 | CLS | 0,009 |
-| TBT | 12 ms |
+| TBT | 109 ms |
 | Transfer halaman | 329 KiB |
 
 Ukuran build (gzip untuk teks): JS 77,4 KB, CSS 12,1 KB, font 138,3 KB, hero tug.webp 141 KB (versi 900px 74 KB). Semua di bawah anggaran `docs/DESIGN.md`. Ini pengukuran lab lokal, bukan data lapangan.

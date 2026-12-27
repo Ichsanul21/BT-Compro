@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { content, navItems } from '../data/content'
 import { WhatsAppButton } from './WhatsAppButton'
@@ -33,7 +33,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         data-navbar
-        className={`mx-auto flex items-center justify-between gap-4 rounded-full bg-white transition-all duration-300 ease-out ${
+        className={`mx-auto flex items-center justify-between gap-4 rounded-full bg-cream transition-all duration-300 ease-out ${
           scrolled
             ? 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1180px] px-4 shadow-[var(--shadow-strong)] sm:px-6'
             : 'mt-3 h-16 w-[calc(100%-2rem)] max-w-[1280px] px-4 shadow-[var(--shadow-soft)] sm:mt-4 sm:h-[72px] sm:px-6'
@@ -44,17 +44,17 @@ export function Navbar() {
             <path
               d="M2 13 C6 3 10 3 14 10 C17 15 21 16 25 9 C28 4 31 5 32 8"
               fill="none"
-              stroke="#f40001"
+              stroke="#9a0002"
               strokeWidth="3"
               strokeLinecap="round"
             />
           </svg>
           <span className="flex flex-col leading-none">
-            <span className="text-[18px] leading-none font-bold tracking-[-0.03em] text-ink">
+            <span className="text-[18px] leading-none font-bold tracking-[-0.03em] text-cherry">
               {content.brand.name}
             </span>
-            <span className="label-mono mt-1 hidden text-[9px] tracking-[0.14em] text-ink-soft uppercase sm:block">
-              Samarinda · Pelayaran
+            <span className="label-mono mt-1 hidden text-[9px] tracking-[0.14em] text-cherry/80 uppercase sm:block">
+              Samarinda Â· Pelayaran
             </span>
           </span>
         </a>
@@ -81,7 +81,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-cherry lg:hidden"
           >
             {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
@@ -91,7 +91,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1180px] rounded-[1.75rem] bg-white p-3 shadow-[var(--shadow-strong)] lg:hidden"
+        className="absolute top-full right-4 left-4 mx-auto mt-2 max-w-[1180px] rounded-[1.75rem] bg-cream p-3 shadow-[var(--shadow-strong)] lg:hidden"
       >
         <nav aria-label="Navigasi seluler" className="px-1 py-1">
           <ul className="flex flex-col gap-1">
@@ -100,7 +100,7 @@ export function Navbar() {
                 <a
                   href={`#${item.id}`}
                   onClick={close}
-                  className="flex min-h-12 items-center rounded-2xl px-4 text-base font-medium text-ink transition-colors hover:bg-brand-soft hover:text-brand-strong"
+                  className="flex min-h-12 items-center rounded-2xl px-4 text-base font-medium text-cherry transition-colors hover:bg-lemonade hover:text-cherry"
                 >
                   {item.label}
                 </a>

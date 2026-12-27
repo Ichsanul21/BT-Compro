@@ -8,12 +8,12 @@ export function Services() {
   const media = content.services
 
   return (
-    <section id="layanan" className="relative overflow-hidden bg-white text-ink">
+    <section id="layanan" className="relative overflow-x-clip bg-cream text-cherry">
       <div className="shell relative z-10 grid gap-14 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.94fr_1.06fr] lg:items-start lg:gap-16">
         <div className="relative lg:sticky lg:top-28 lg:self-start">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-8 -left-5 h-32 w-32 rounded-full bg-brand-soft sm:h-44 sm:w-44"
+            className="pointer-events-none absolute -top-8 -left-5 h-32 w-32 rounded-full bg-lemonade sm:h-44 sm:w-44"
           />
           <Media
             src={media.mediaSrc}
@@ -24,7 +24,7 @@ export function Services() {
             className="relative"
             imgClassName="h-[320px] w-full rounded-[6rem_2.5rem_6rem_2.5rem] object-cover sm:h-[420px]"
           />
-          <div className="absolute -right-2 bottom-16 h-32 w-32 overflow-hidden rounded-full border-4 border-white shadow-[var(--shadow-soft)] sm:h-40 sm:w-40 lg:bottom-20 lg:h-44 lg:w-44">
+          <div className="absolute -right-2 bottom-16 h-32 w-32 overflow-hidden rounded-full border-4 border-cream shadow-[var(--shadow-soft)] sm:h-40 sm:w-40 lg:bottom-20 lg:h-44 lg:w-44">
             <img
               src={media.insetSrc}
               alt={media.insetAlt}
@@ -46,12 +46,12 @@ export function Services() {
           <div className="mt-8">
             {services.map((service) => (
               <article key={service.id} className="flex gap-4 border-b border-line py-6 first:border-t">
-                <span aria-hidden="true" className="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
+                <span aria-hidden="true" className="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-punchy" />
                 <div>
-                  <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] text-ink">
+                  <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] text-cherry">
                     {service.title}
                   </h3>
-                  <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.7] text-ink-soft">{service.body}</p>
+                  <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.7] text-cherry/75">{service.body}</p>
                   {service.link ? (
                     <a
                       href={service.link.href}
@@ -70,7 +70,7 @@ export function Services() {
         </div>
       </div>
 
-      <Transition variant="sweep" layers={['text-brand', 'text-cream']} />
+      <Transition variant="sweep" layers={['text-cherry', 'text-cream']} />
     </section>
   )
 }

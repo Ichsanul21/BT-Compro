@@ -1,4 +1,4 @@
-import { company, content, navItems } from '../data/content'
+﻿import { company, content, navItems } from '../data/content'
 import { whatsappHref } from '../data/whatsapp'
 
 export function Footer() {
@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden bg-cream text-ink">
+    <footer className="relative overflow-hidden bg-cream text-cherry">
       <div className="shell grid gap-10 pt-12 pb-10 md:grid-cols-[1.5fr_1fr_1.2fr]">
         <div>
           <p className="flex items-center gap-2.5">
@@ -14,26 +14,26 @@ export function Footer() {
               <path
                 d="M2 13 C6 3 10 3 14 10 C17 15 21 16 25 9 C28 4 31 5 32 8"
                 fill="none"
-                stroke="#f40001"
+                stroke="#9a0002"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
             </svg>
-            <span className="text-lg leading-none font-bold tracking-[-0.02em] text-ink">
+            <span className="text-lg leading-none font-bold tracking-[-0.02em] text-cherry">
               {content.brand.name}
             </span>
           </p>
-          <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-ink-soft">{content.footer.tagline}</p>
+          <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-cherry/75">{content.footer.tagline}</p>
         </div>
 
         <nav aria-label="Navigasi footer">
-          <p className="label-mono tracking-[0.1em] text-brand-strong uppercase">{content.footer.navLabel}</p>
+          <p className="label-mono tracking-[0.1em] text-cherry uppercase">{content.footer.navLabel}</p>
           <ul className="mt-3 flex flex-col">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="inline-flex min-h-11 items-center text-sm text-ink-soft transition-colors hover:text-brand-strong"
+                  className="inline-flex min-h-11 items-center text-sm text-cherry/75 transition-colors hover:text-cherry"
                 >
                   {item.label}
                 </a>
@@ -43,8 +43,8 @@ export function Footer() {
         </nav>
 
         <div>
-          <p className="label-mono tracking-[0.1em] text-brand-strong uppercase">{content.footer.contactLabel}</p>
-          <address className="mt-3 text-sm leading-[1.75] text-ink-soft not-italic">
+          <p className="label-mono tracking-[0.1em] text-cherry uppercase">{content.footer.contactLabel}</p>
+          <address className="mt-3 text-sm leading-[1.75] text-cherry/75 not-italic">
             {company.legalName}
             <br />
             {company.address.street}
@@ -59,7 +59,7 @@ export function Footer() {
                 href={waDefault}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-brand-strong"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-cherry transition-colors hover:text-cherry-dark"
               >
                 WhatsApp {content.contact.whatsappDisplay}
               </a>
@@ -69,9 +69,9 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="shell flex flex-col gap-2 py-5 font-mono text-[10px] tracking-[0.06em] text-ink-soft uppercase sm:flex-row sm:justify-between">
+        <div className="shell flex flex-col gap-2 py-5 font-mono text-[10px] tracking-[0.06em] text-cherry/80 uppercase sm:flex-row sm:justify-between">
           <p>
-            © {year} {company.legalName}
+            Â© {year} {company.legalName}
           </p>
           <p>{content.footer.credit}</p>
         </div>

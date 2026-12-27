@@ -6,22 +6,18 @@
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ink: #3b2d2d;
-  --color-ink-soft: #6f6060;
-  --color-white: #ffffff;
-  --color-cream: #fdf8f4;
+  --color-cherry: #9a0002;
+  --color-cherry-dark: #7a0002;
+  --color-punchy: #dd3a44;
+  --color-lemonade: #ffb3b1;
+  --color-cream: #efe6de;
 
-  --color-brand: #f40001;
-  --color-brand-strong: #c50000;
-  --color-brand-dark: #9c0000;
-  --color-brand-soft: #fff1f1;
-  --color-on-red-soft: #ffe0dc;
+  --color-line: rgba(154, 0, 2, 0.18);
+  --color-line-red: rgba(239, 230, 222, 0.28);
+  --color-line-dark: rgba(239, 230, 222, 0.28);
 
-  --color-line: rgba(59, 45, 45, 0.14);
-  --color-line-red: rgba(255, 255, 255, 0.25);
-
-  --shadow-soft: 0 18px 44px -22px rgba(59, 45, 45, 0.28);
-  --shadow-strong: 0 22px 50px -24px rgba(59, 45, 45, 0.38);
+  --shadow-soft: 0 18px 44px -22px rgba(122, 0, 2, 0.3);
+  --shadow-strong: 0 22px 50px -24px rgba(122, 0, 2, 0.42);
 }
 
 @layer base {
@@ -32,8 +28,8 @@
 
   body {
     margin: 0;
-    background-color: var(--color-white);
-    color: var(--color-ink);
+    background-color: var(--color-cream);
+    color: var(--color-cherry);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
@@ -41,17 +37,17 @@
   }
 
   ::selection {
-    background: var(--color-brand-strong);
-    color: #fff;
+    background: var(--color-cherry);
+    color: var(--color-cream);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-strong);
+    outline: 2px solid var(--color-cherry);
     outline-offset: 3px;
   }
 
   .on-red :focus-visible {
-    outline-color: #fff;
+    outline-color: var(--color-lemonade);
   }
 
   a[href],
@@ -77,15 +73,15 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-strong px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-dark focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cherry px-6 py-3 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-cherry-dark focus-visible:outline-offset-4;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-brand-strong/35 bg-white px-6 py-3 text-sm font-semibold text-brand-strong transition-colors duration-200 hover:bg-brand-strong hover:text-white focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-cherry bg-cream px-6 py-3 text-sm font-semibold text-cherry transition-colors duration-200 hover:bg-cherry hover:text-cream focus-visible:outline-offset-4;
   }
 
   .btn-light {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-cherry transition-colors duration-200 hover:bg-lemonade focus-visible:outline-offset-4;
   }
 
   .label-mono {
@@ -93,15 +89,15 @@
   }
 
   .nav-link {
-    @apply inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-brand-soft hover:text-brand-strong;
+    @apply inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium text-cherry transition-colors duration-200 hover:bg-lemonade;
   }
 
   .text-link-light {
-    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand-strong;
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cherry transition-colors hover:text-punchy;
   }
 
   .text-link-dark {
-    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-strong transition-colors hover:text-brand-dark;
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cherry underline-offset-4 transition-colors hover:underline;
   }
 }
 
@@ -109,12 +105,12 @@
 .hero-overlay {
   background: linear-gradient(
     100deg,
-    #fdf8f4 0%,
-    rgba(253, 248, 244, 0.97) 36%,
-    rgba(253, 248, 244, 0.86) 48%,
-    rgba(253, 248, 244, 0.3) 66%,
-    rgba(253, 248, 244, 0.02) 82%,
-    rgba(253, 248, 244, 0) 100%
+    #efe6de 0%,
+    rgba(239, 230, 222, 0.97) 36%,
+    rgba(239, 230, 222, 0.87) 48%,
+    rgba(239, 230, 222, 0.32) 66%,
+    rgba(239, 230, 222, 0.02) 82%,
+    rgba(239, 230, 222, 0) 100%
   );
 }
 
@@ -122,10 +118,10 @@
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(253, 248, 244, 0.95) 0%,
-      rgba(253, 248, 244, 0.9) 46%,
-      rgba(253, 248, 244, 0.72) 74%,
-      rgba(253, 248, 244, 0.9) 100%
+      rgba(239, 230, 222, 0.95) 0%,
+      rgba(239, 230, 222, 0.9) 46%,
+      rgba(239, 230, 222, 0.74) 74%,
+      rgba(239, 230, 222, 0.9) 100%
     );
   }
 }
@@ -157,12 +153,7 @@
   }
 }
 
-/* Wave transisi: tiap layer bergerak pelan supaya terasa mengalir. */
-.hero-media,
-.reveal {
-  will-change: auto;
-}
-
+/* Wave transisi: tiap layer bergeser horizontal pelan supaya terasa mengalir. */
 .wave-layer {
   position: absolute;
   top: 0;
