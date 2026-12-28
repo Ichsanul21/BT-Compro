@@ -235,9 +235,9 @@ export const content = {
   },
   visionMission: {
     visionLabel: 'Visi',
-    vision: 'Menjadi perusahaan pelayaran yang sehat dan andal di tingkat nasional.',
+    vision: 'Menjadi perusahaan pelayaran yang sehat dan andal secara nasional.',
     missionLabel: 'Misi',
-    mission: 'Mendukung kebijakan pemerintah di bidang angkutan laut.',
+    mission: 'Melaksanakan dan menunjang kebijakan pemerintah di bidang angkutan laut.',
   },
   fleet: {
     title: `${stats.total} kapal,`,

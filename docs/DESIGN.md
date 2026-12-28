@@ -47,7 +47,7 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Visi dan Misi (cream)
 
-- Section terpisah setelah Tentang. Dua kartu putih berborder: Visi dan Misi, masing-masing dengan label mono cherry dan teks semibold.
+- Section terpisah setelah Tentang. Satu panel putih bersudut 2rem terbagi dua kolom: Visi (nomor 01, lingkaran cherry, blob lemonade) dan Misi (nomor 02, lingkaran outline, ring lemonade), masing-masing dengan pernyataan semibold besar.
 
 ### Armada `#armada` (cream)
 
