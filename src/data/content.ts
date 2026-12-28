@@ -234,6 +234,8 @@ export const content = {
     mediaHeight: 900,
   },
   visionMission: {
+    titleLead: 'Visi dan',
+    titleAccent: 'Misi.',
     visionLabel: 'Visi',
     vision: 'Menjadi perusahaan pelayaran yang sehat dan andal secara nasional.',
     missionLabel: 'Misi',
