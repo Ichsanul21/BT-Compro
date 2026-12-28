@@ -4,10 +4,12 @@ import { whatsappHref } from '../data/whatsapp'
 export function Footer() {
   const waDefault = whatsappHref('default')
   const year = new Date().getFullYear()
+  const address = company.address
+  const branch = company.branch
 
   return (
     <footer className="relative overflow-hidden bg-cream text-ink">
-      <div className="shell grid gap-10 pt-12 pb-10 md:grid-cols-[1.5fr_1fr_1.2fr]">
+      <div className="shell grid gap-10 pt-12 pb-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2.5">
             <img
@@ -23,6 +25,24 @@ export function Footer() {
             </span>
           </p>
           <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-ink-soft">{content.footer.tagline}</p>
+          <div className="mt-3 flex flex-col items-start">
+            <a
+              href={`mailto:${company.emails[0]}`}
+              className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-punchy"
+            >
+              {company.emails[0]}
+            </a>
+            {waDefault ? (
+              <a
+                href={waDefault}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:underline"
+              >
+                WhatsApp {content.contact.whatsappDisplay}
+              </a>
+            ) : null}
+          </div>
         </div>
 
         <nav aria-label="Navigasi footer">
@@ -42,40 +62,47 @@ export function Footer() {
         </nav>
 
         <div>
-          <p className="label-mono tracking-[0.1em] text-ink uppercase">{content.footer.contactLabel}</p>
+          <p className="label-mono tracking-[0.1em] text-ink uppercase">{content.contact.addressLabel}</p>
           <address className="mt-3 text-sm leading-[1.75] text-ink-soft not-italic">
-            {company.legalName}
-            <br />
-            {company.address.street}
-            <br />
-            {company.address.district}
-            <br />
-            {company.address.region} {company.address.postalCode}
+            <p className="font-semibold text-ink">{company.legalName}</p>
+            <p className="mt-1">
+              {address.street}
+              <br />
+              {address.district}
+              <br />
+              {address.region} {address.postalCode}
+              <br />
+              {address.country}
+            </p>
           </address>
-          <div className="mt-2 flex flex-col items-start">
-            <a
-              href={company.phoneHref}
-              className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-punchy"
-            >
-              Telepon {company.phone}
-            </a>
-            <a
-              href={`mailto:${company.emails[0]}`}
-              className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-punchy"
-            >
-              {company.emails[0]}
-            </a>
-            {waDefault ? (
-              <a
-                href={waDefault}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:underline"
-              >
-                WhatsApp {content.contact.whatsappDisplay}
-              </a>
-            ) : null}
-          </div>
+          <a
+            href={company.phoneHref}
+            className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-punchy"
+          >
+            Telepon {company.phone}
+          </a>
+        </div>
+
+        <div>
+          <p className="label-mono tracking-[0.1em] text-ink uppercase">{content.contact.branchLabel}</p>
+          <address className="mt-3 text-sm leading-[1.75] text-ink-soft not-italic">
+            <p className="font-semibold text-ink">{company.legalName}</p>
+            <p className="mt-1">
+              {branch.street}
+              <br />
+              {branch.district}
+              <br />
+              {branch.region}
+              <br />
+              {branch.country}
+            </p>
+          </address>
+          <a
+            href={company.branchPhoneHref}
+            className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-punchy"
+          >
+            Telepon {company.branchPhone}
+          </a>
         </div>
       </div>
 

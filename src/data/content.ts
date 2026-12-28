@@ -220,14 +220,14 @@ export const content = {
   about: {
     title: 'Pelayaran Samarinda sejak 1994,',
     titleAccent: 'melayani angkutan laut nasional.',
-    body1: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada tahun ${company.foundedYear}. Selama lebih dari 30 tahun, perusahaan melayani transportasi laut penumpang dan barang, serta mengembangkan layanan ke charter tongkang, tugboat, angkutan batu bara dan kargo curah, kapal penumpang, kapal kargo, dan kapal tanki.`,
-    body2:
-      'Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di Samarinda dan bagian dari grup yang sama. Afiliasi perusahaan meliputi PT Dwi Karya Kaltim di bidang transportir BBM melalui kapal, PT Tata Armada Bersama di bidang angkutan barang, dan PT Saha Agropalm Mandiri di bidang perkebunan kelapa sawit.',
-    body3:
-      'PT Bunga Teratai berstatus Penanaman Modal Dalam Negeri (PMDN) dan terdaftar sebagai anggota Persatuan Perusahaan Pelayaran Niaga Nasional Indonesia (INSA). Penerapan manajemen keselamatan mengacu pada regulasi nasional dan internasional. Perusahaan memiliki Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia.',
-    vision: 'Menjadi perusahaan pelayaran yang sehat dan andal di tingkat nasional.',
-    mission: 'Mendukung kebijakan pemerintah di bidang angkutan laut.',
-    pills: ['Berdiri 1994', 'Samarinda, Kaltim', 'PMDN', 'Anggota INSA', 'Grup PT Syukur Bersaudara'],
+    body: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada tahun ${company.foundedYear}. Selama lebih dari 30 tahun, perusahaan melayani transportasi laut penumpang dan barang, serta mengembangkan layanan charter tongkang, tugboat, angkutan batu bara dan kargo curah, kapal penumpang, kapal kargo, dan kapal tanki. Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di Samarinda dan bagian dari grup yang sama.`,
+    points: [
+      'PT Bunga Teratai berstatus Penanaman Modal Dalam Negeri (PMDN) dan terdaftar sebagai anggota INSA.',
+      'Penerapan manajemen keselamatan mengacu pada regulasi nasional dan internasional, meliputi Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia.',
+      'Visi: menjadi perusahaan pelayaran yang sehat dan andal di tingkat nasional.',
+      'Misi: mendukung kebijakan pemerintah di bidang angkutan laut.',
+      'Afiliasi: PT Dwi Karya Kaltim (transportir BBM melalui kapal), PT Tata Armada Bersama (angkutan barang), dan PT Saha Agropalm Mandiri (perkebunan kelapa sawit).',
+    ],
     groupLink: 'Kunjungi PT Syukur Bersaudara',
     mediaSrc: '/images/tug-docking.webp',
     mediaAlt: 'Tugboat PT Bunga Teratai menjalani perawatan di galangan kapal PT Syukur Bersaudara, Samarinda',

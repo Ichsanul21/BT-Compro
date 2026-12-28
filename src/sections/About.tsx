@@ -18,30 +18,16 @@ export function About() {
         <div>
           <SectionHeading title={about.title} titleAccent={about.titleAccent} />
 
-          <div className="mt-6 space-y-5 text-[17px] leading-[1.75] text-ink-soft">
-            <p>{about.body1}</p>
-            <p>{about.body2}</p>
-            <p>{about.body3}</p>
-          </div>
+          <p className="mt-6 text-[17px] leading-[1.75] text-ink-soft">{about.body}</p>
 
-          <dl className="mt-7 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
-            <div>
-              <dt className="label-mono tracking-[0.1em] text-ink-soft uppercase">Visi</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-ink">{about.vision}</dd>
-            </div>
-            <div>
-              <dt className="label-mono tracking-[0.1em] text-ink-soft uppercase">Misi</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-ink">{about.mission}</dd>
-            </div>
-          </dl>
-
-          <ul className="mt-7 flex flex-wrap gap-2.5">
-            {about.pills.map((pill) => (
-              <li
-                key={pill}
-                className="rounded-full border border-line bg-cream px-4 py-2 font-mono text-[11px] tracking-[0.03em] text-ink"
-              >
-                {pill}
+          <ul className="mt-6 space-y-3 border-t border-line pt-5 text-[15px] leading-[1.7] text-ink-soft">
+            {about.points.map((point) => (
+              <li key={point} className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-punchy"
+                />
+                <span>{point}</span>
               </li>
             ))}
           </ul>

@@ -1,5 +1,6 @@
 ﻿import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { FloatingCta } from './components/FloatingCta'
 import { Hero } from './sections/Hero'
 import { StatsStrip } from './sections/StatsStrip'
 import { About } from './sections/About'
@@ -35,6 +36,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <FloatingCta />
     </div>
   )
 }

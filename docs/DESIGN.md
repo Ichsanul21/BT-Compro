@@ -43,7 +43,7 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Tentang `#tentang` (cream)
 
-- Judul "Berawal dari Samarinda, tumbuh bersama sungai." Dua paragraf, pill fakta, tautan galangan. Foto `tug-docking.webp` bermasker lengkung asimetris, lingkaran punchy, caption mono.
+- Judul "Pelayaran Samarinda sejak 1994, melayani angkutan laut nasional." Satu paragraf profil, daftar pointer untuk legalitas, visi misi, dan afiliasi, serta tautan galangan. Foto `tug-docking.webp` bermasker lengkung asimetris, lingkaran punchy, caption mono.
 
 ### Armada `#armada` (cream)
 
@@ -55,7 +55,7 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Cara kerja (cream)
 
-- Grid 4 kolom rapi. Tiap kolom garis atas tipis, lingkaran cherry bernomor, judul, deskripsi. CTA outline cherry.
+- Grid 4 kolom rapi. Tiap kolom garis atas tipis, lingkaran cherry bernomor, judul, deskripsi. CTA "Sampaikan kebutuhan charter" menjadi tombol floating kanan bawah yang muncul setelah melewati section hero.
 
 ### Konteks `#lapangan` (cream)
 
@@ -67,12 +67,12 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Kontak `#kontak` (cream)
 
-- Satu tombol accordion cherry `Pilih topik pembicaraan` dengan ikon dan chevron lemonade (`aria-expanded`, `aria-controls="topic-panel"`, `data-topics-toggle`). Saat dibuka, panel menampilkan lima pill cream berborder topik WhatsApp dengan animasi `accordion-in`; link ada di DOM dengan atribut `hidden` saat tertutup.
-- Kanan: alamat cherry dan nomor WhatsApp besar punchy. Dekorasi lingkaran lemonade dan ring cherry.
+- Kolom kiri: judul, WhatsApp besar punchy, dua nomor telepon kantor pusat dan cabang, serta dua email. Kolom kanan: paragraf pengantar dan tombol accordion cherry `Pilih topik pembicaraan` dengan ikon dan chevron lemonade (`aria-expanded`, `aria-controls="topic-panel"`, `data-topics-toggle`). Saat dibuka, panel menampilkan lima pill cream berborder topik WhatsApp dengan animasi `accordion-in`; link ada di DOM dengan atribut `hidden` saat tertutup.
+- Alamat kantor pusat dan kantor cabang dipindahkan ke footer.
 
 ### Footer (cream)
 
-- Tiga kolom, teks cherry dan cherry/75, garis tipis, baris hak cipta mono.
+- Empat kolom: identitas dan kontak singkat, navigasi, Kantor Pusat, serta Kantor Cabang. Teks cherry dan cherry/75, garis tipis, baris hak cipta mono.
 
 ## Verifikasi
 

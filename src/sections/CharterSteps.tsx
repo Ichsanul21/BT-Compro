@@ -1,6 +1,5 @@
 ﻿import { charterSteps, content } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
-import { WhatsAppButton } from '../components/WhatsAppButton'
 import { Transition } from '../components/Transition'
 
 export function CharterSteps() {
@@ -24,15 +23,6 @@ export function CharterSteps() {
             </li>
           ))}
         </ol>
-
-        <div className="mt-12">
-          <WhatsAppButton
-            need="default"
-            label={content.steps.cta}
-            variant="secondary"
-            fallbackHref="#kontak"
-          />
-        </div>
       </div>
 
       <Transition seed={83} />

@@ -8,27 +8,79 @@ export function Contact() {
   const [topicsOpen, setTopicsOpen] = useState(false)
   const waDefault = whatsappHref('default')
   const hasWhatsapp = Boolean(waDefault)
-  const address = company.address
-  const branch = company.branch
 
   return (
     <section id="kontak" className="relative overflow-hidden bg-cream text-ink">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-6rem] bottom-36 hidden h-80 w-80 rounded-full bg-lemonade/50 xl:block xl:h-96 xl:w-96"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-20 -left-20 h-56 w-56 rounded-full border-[24px] border-cherry/10"
-      />
-
-      <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
+      <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-16">
         <div>
           <h2 className="text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-ink">
             {content.contact.title}
             <span className="block text-punchy">{content.contact.titleAccent}</span>
           </h2>
-          <p className="mt-6 max-w-[56ch] text-[17px] leading-[1.7] text-ink-soft">
+
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
+              {content.contact.whatsappLabel}
+            </p>
+            {waDefault ? (
+              <a
+                href={waDefault}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-11 items-center text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight font-semibold tracking-[-0.03em] text-punchy transition-colors hover:text-ink"
+              >
+                {content.contact.whatsappDisplay}
+              </a>
+            ) : (
+              <p className="mt-2 text-sm text-ink-soft">{content.contact.emptyNote}</p>
+            )}
+          </div>
+
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div>
+              <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
+                {content.contact.phoneLabel}
+              </p>
+              <a
+                href={company.phoneHref}
+                className="mt-1 inline-flex min-h-11 items-center text-[15px] font-medium text-ink transition-colors hover:text-punchy"
+              >
+                {company.phone}
+              </a>
+            </div>
+            <div>
+              <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
+                {content.contact.phoneLabel}
+              </p>
+              <a
+                href={company.branchPhoneHref}
+                className="mt-1 inline-flex min-h-11 items-center text-[15px] font-medium text-ink transition-colors hover:text-punchy"
+              >
+                {company.branchPhone}
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
+              {content.contact.emailLabel}
+            </p>
+            <div className="mt-1 flex flex-col">
+              {company.emails.map((email) => (
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  className="inline-flex min-h-11 items-center break-all text-[15px] font-medium text-punchy transition-colors hover:text-ink"
+                >
+                  {email}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 lg:pt-2">
+          <p className="max-w-[58ch] text-[17px] leading-[1.75] text-ink-soft">
             {content.contact.intro}
           </p>
 
@@ -83,102 +135,6 @@ export function Contact() {
               {content.contact.emptyNote}
             </p>
           )}
-        </div>
-
-        <div className="relative z-10 lg:pt-3">
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div>
-              <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
-                {content.contact.addressLabel}
-              </p>
-              <address className="mt-4 text-[15px] leading-[1.75] text-ink not-italic">
-                <p className="font-semibold">{company.legalName}</p>
-                <p className="mt-1 text-ink-soft">
-                  {address.street}
-                  <br />
-                  {address.district}
-                  <br />
-                  {address.region} {address.postalCode}
-                  <br />
-                  {address.country}
-                </p>
-              </address>
-              <div className="mt-4">
-                <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
-                  {content.contact.phoneLabel}
-                </p>
-                <a
-                  href={company.phoneHref}
-                  className="mt-1 inline-flex min-h-11 items-center text-[15px] font-medium text-ink transition-colors hover:text-punchy"
-                >
-                  {company.phone}
-                </a>
-              </div>
-              <div className="mt-2">
-                <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
-                  {content.contact.emailLabel}
-                </p>
-                <div className="mt-1 flex flex-col">
-                  {company.emails.map((email) => (
-                    <a
-                      key={email}
-                      href={`mailto:${email}`}
-                      className="inline-flex min-h-11 items-center break-all text-[13px] font-medium text-ink transition-colors hover:text-punchy"
-                    >
-                      {email}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
-                {content.contact.branchLabel}
-              </p>
-              <address className="mt-4 text-[15px] leading-[1.75] text-ink not-italic">
-                <p className="font-semibold">{company.legalName}</p>
-                <p className="mt-1 text-ink-soft">
-                  {branch.street}
-                  <br />
-                  {branch.district}
-                  <br />
-                  {branch.region}
-                  <br />
-                  {branch.country}
-                </p>
-              </address>
-              <div className="mt-4">
-                <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
-                  {content.contact.phoneLabel}
-                </p>
-                <a
-                  href={company.branchPhoneHref}
-                  className="mt-1 inline-flex min-h-11 items-center text-[15px] font-medium text-ink transition-colors hover:text-punchy"
-                >
-                  {company.branchPhone}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 border-t border-line pt-6">
-            <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
-              {content.contact.whatsappLabel}
-            </p>
-            {waDefault ? (
-              <a
-                href={waDefault}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-11 items-center text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight font-semibold tracking-[-0.03em] text-punchy transition-colors hover:text-ink"
-              >
-                {content.contact.whatsappDisplay}
-              </a>
-            ) : (
-              <p className="mt-2 text-sm text-ink-soft">{content.contact.emptyNote}</p>
-            )}
-          </div>
         </div>
       </div>
 
