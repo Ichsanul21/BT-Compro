@@ -63,7 +63,7 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Klien (cream)
 
-- Judul "Klien kami, pengirim batu bara dan logistik." dan lima nama dalam pill lemonade.
+- Judul "Dipercaya oleh pengirim batu bara dan perusahaan logistik." dan marquee horizontal infinite kiri ke kanan berisi lima kartu klien. Tiga klien memakai logo resmi berwarna asli di atas nama, dua klien memakai kartu teks. Daftar diduplikasi untuk loop mulus, edge fade cream, berhenti saat hover, dan menjadi grid statis saat reduced motion atau print.
 
 ### Kontak `#kontak` (cream)
 

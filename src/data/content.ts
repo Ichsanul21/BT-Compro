@@ -181,6 +181,12 @@ export const clients: readonly string[] = [
   'PT Krakatau Samudera Solusi',
 ]
 
+export const clientLogos: Readonly<Record<string, { src: string; width: number; height: number }>> = {
+  'PT Ancara Logistics Indonesia': { src: '/images/clients/ancara.png', width: 400, height: 196 },
+  'PT Bumi Laut Shipping Service': { src: '/images/clients/bumi-laut.png', width: 360, height: 216 },
+  'PT Krakatau Samudera Solusi': { src: '/images/clients/kss.png', width: 160, height: 160 },
+}
+
 export const content = {
   brand: {
     name: 'Bunga Teratai',

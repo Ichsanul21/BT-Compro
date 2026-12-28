@@ -7,6 +7,16 @@
 - Ikon antarmuka: [Lucide](https://lucide.dev) lewat `lucide-react` (lisensi ISC), hanya untuk menu dan WhatsApp.
 - Font: Plus Jakarta Sans (SIL Open Font License 1.1) dan JetBrains Mono (SIL Open Font License 1.1), lewat `@fontsource-variable`.
 
+## Logo klien
+
+| File lokal | Klien | Sumber | Status |
+|---|---|---|---|
+| `clients/ancara.png` | PT Ancara Logistics Indonesia | https://ancaralogistics.co.id/wp-content/uploads/2023/09/logo-ANCARA-transparan2.png | pending |
+| `clients/bumi-laut.png` | PT Bumi Laut Shipping Service | https://web.archive.org/web/2023id_/https://bumilautagencies.com/_themes/bla-2.0-v2/assets/img/blss-stroke.png | pending |
+| `clients/kss.png` | PT Krakatau Samudera Solusi | https://www.instagram.com/krakatau.samuderasolusi/ (profil resmi, via Linktree resmi) | pending |
+
+Logo hanya untuk menandai hubungan kerja sama yang tercatat. Dua klien lain ditampilkan sebagai kartu teks karena logo resmi tidak ditemukan.
+
 ## Foto
 
 Semua foto di `public/images/` menampilkan KM Prince Soya milik PT Bunga Teratai. Sumber adalah pemberitaan media. Status lisensi `pending`: perlu izin penerbit atau fotografer sebelum produksi. Konversi ke WebP oleh `scripts/fetch-assets.mjs`.

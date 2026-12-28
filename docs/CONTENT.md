@@ -180,7 +180,7 @@ Boleh tampil (instruksi pemilik proyek 2026-12-27). Nama dari presentasi interna
 
 Jangan masuk daftar klien: PT Badranaya Trans Apsara dan PT Kaltaqa Carbon Asia. Keduanya hanya disebut sebagai potensi produk bank, bukan pelanggan Bunga Teratai.
 
-Tampilkan sebagai nama teks. Tanpa logo sampai ada file resmi. Tanpa testimoni dan tanpa kutipan.
+Tampilkan sebagai kartu logo resmi untuk PT Ancara Logistics Indonesia, PT Bumi Laut Shipping Service, dan PT Krakatau Samudera Solusi. PT Dekonaba Laju Bersama dan PT Maritim Sanjaya Berkah tampil sebagai kartu teks karena logo resmi tidak ditemukan. Nama tetap tampil di bawah logo. Tanpa testimoni dan tanpa kutipan. Status lisensi logo di `CREDITS.md` masih `pending` sampai ada izin pemakaian.
 
 ## Riwayat perusahaan
 
