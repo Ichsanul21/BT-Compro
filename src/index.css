@@ -200,14 +200,18 @@
 .clients-marquee {
   position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.clients-row {
+  overflow: hidden;
 }
 
 .clients-track {
   display: flex;
   width: max-content;
-  animation: clients-marquee 28s linear infinite;
+  animation: clients-marquee 30s linear infinite;
   will-change: transform;
 }
 
@@ -231,6 +235,10 @@
     mask-image: none;
   }
 
+  .clients-row {
+    overflow: visible;
+  }
+
   .clients-track {
     display: block;
     width: 100%;
@@ -248,7 +256,8 @@
     width: auto;
   }
 
-  .clients-copy {
+  .clients-copy,
+  .clients-repeat {
     display: none;
   }
 }
@@ -260,6 +269,10 @@
     mask-image: none;
   }
 
+  .clients-row {
+    overflow: visible;
+  }
+
   .clients-track {
     display: block;
     width: 100%;
@@ -277,7 +290,8 @@
     width: auto;
   }
 
-  .clients-copy {
+  .clients-copy,
+  .clients-repeat {
     display: none;
   }
 }
