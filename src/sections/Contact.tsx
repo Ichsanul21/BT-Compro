@@ -11,14 +11,14 @@ export function Contact() {
 
   return (
     <section id="kontak" className="relative overflow-hidden bg-cream text-ink">
-      <div className="shell relative z-10 grid gap-12 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-16">
-        <div>
-          <h2 className="text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-ink">
-            {content.contact.title}
-            <span className="block text-punchy">{content.contact.titleAccent}</span>
-          </h2>
+      <div className="shell relative z-10 grid gap-x-16 gap-y-10 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.92fr_1.08fr]">
+        <h2 className="text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-ink lg:col-span-2">
+          {content.contact.title}
+          <span className="block text-punchy">{content.contact.titleAccent}</span>
+        </h2>
 
-          <div className="mt-8 border-t border-line pt-6">
+        <div className="lg:col-start-1 lg:row-start-2">
+          <div className="border-t border-line pt-6">
             <p className="label-mono tracking-[0.1em] text-ink-soft uppercase">
               {content.contact.whatsappLabel}
             </p>
@@ -79,7 +79,7 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="relative z-10 lg:pt-2">
+        <div className="relative z-10 lg:col-start-2 lg:row-start-2">
           <p className="max-w-[58ch] text-[17px] leading-[1.75] text-ink-soft">
             {content.contact.intro}
           </p>
