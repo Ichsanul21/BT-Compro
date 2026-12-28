@@ -197,9 +197,9 @@ export const content = {
     cta: 'Hubungi kami',
   },
   hero: {
-    titleLead: 'Charter tongkang dan tugboat,',
-    titleAccent: 'dari Samarinda ke pelabuhan tujuan.',
-    subtitle: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada tahun ${company.foundedYear}. Kami melayani charter tongkang dan tugboat, angkutan batu bara dan kargo curah, kapal penumpang Samarinda ke Parepare, serta keagenan kapal. Armada kami ${stats.total} unit, seluruhnya milik perusahaan dan perawatannya ditangani galangan grup.`,
+    titleLead: 'Charter tongkang dan',
+    titleAccent: 'tugboat di Samarinda.',
+    subtitle: `PT Bunga Teratai melayani charter tongkang dan tugboat, angkutan batu bara dan kargo curah, kapal penumpang, serta keagenan kapal. Beroperasi di Samarinda sejak ${company.foundedYear} dengan ${stats.total} armada.`,
     ctaQuote: 'Hubungi via WhatsApp',
     ctaStory: 'Baca cerita kami',
     mediaSrc: '/images/tug.webp',
