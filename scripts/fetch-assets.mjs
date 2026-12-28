@@ -63,18 +63,6 @@ for (const photo of photos) {
   }
 }
 
-// Favicon dan ikon dari inisial teks. Penanda sementara, bukan logo resmi.
-const letterTile = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#07101f"/>
-  <rect x="64" y="404" width="112" height="10" fill="#f40001"/>
-  <text x="256" y="292" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="228" letter-spacing="-8" fill="#f3f0ea">BT</text>
-</svg>`
-const tile = Buffer.from(letterTile)
-await sharp(tile).png().toFile(join(root, 'public', 'icon-512.png'))
-await sharp(tile).resize(180, 180).png().toFile(join(root, 'public', 'apple-touch-icon.png'))
-await sharp(tile).resize(64, 64).png().toFile(join(root, 'public', 'favicon.png'))
-console.log('Ikon: favicon.png, apple-touch-icon.png, icon-512.png')
-
 try {
   await rm(tmpDir, { recursive: true, force: true })
 } catch {

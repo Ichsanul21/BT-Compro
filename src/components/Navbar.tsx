@@ -40,15 +40,13 @@ export function Navbar() {
         }`}
       >
         <a href="#beranda" className="flex min-h-11 shrink-0 items-center gap-2.5" aria-label="Bunga Teratai, kembali ke beranda">
-          <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true" className="shrink-0">
-            <path
-              d="M2 13 C6 3 10 3 14 10 C17 15 21 16 25 9 C28 4 31 5 32 8"
-              fill="none"
-              stroke="#9a0002"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-          </svg>
+          <img
+            src="/logo-mark.png"
+            alt=""
+            width={44}
+            height={44}
+            className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
+          />
           <span className="flex flex-col leading-none">
             <span className="text-[18px] leading-none font-bold tracking-[-0.03em] text-ink">
               {content.brand.name}

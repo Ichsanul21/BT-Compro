@@ -24,7 +24,7 @@ Plus Jakarta Sans untuk heading dan body, JetBrains Mono hanya label kecil. Head
 
 ## Navbar
 
-Pill cream mengambang (`rounded-full`, bg cream, `shadow-soft`, `data-navbar`). Tinggi 72px dan lebar maksimal 1280px di atas; mengecil ke 64px dan 1180px setelah scroll lebih dari 32px. Kiri logo gelombang cherry SVG + "Bunga Teratai". Tengah Beranda, Tentang, Armada, Layanan, Kontak. Kanan CTA cherry "Hubungi kami". Mobile panel cream `rounded-[1.75rem]`.
+Pill cream mengambang (`rounded-full`, bg cream, `shadow-soft`, `data-navbar`). Tinggi 72px dan lebar maksimal 1280px di atas; mengecil ke 64px dan 1180px setelah scroll lebih dari 32px. Kiri logo bendera BT resmi + teks "Bunga Teratai". Tengah Beranda, Tentang, Armada, Layanan, Kontak. Kanan CTA cherry "Hubungi kami". Mobile panel cream `rounded-[1.75rem]`.
 
 ## Transisi
 

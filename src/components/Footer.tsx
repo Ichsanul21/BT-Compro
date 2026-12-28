@@ -10,15 +10,14 @@ export function Footer() {
       <div className="shell grid gap-10 pt-12 pb-10 md:grid-cols-[1.5fr_1fr_1.2fr]">
         <div>
           <p className="flex items-center gap-2.5">
-            <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true" className="shrink-0">
-              <path
-                d="M2 13 C6 3 10 3 14 10 C17 15 21 16 25 9 C28 4 31 5 32 8"
-                fill="none"
-                stroke="#9a0002"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
+            <img
+              src="/logo-mark.png"
+              alt=""
+              width={40}
+              height={40}
+              loading="lazy"
+              className="h-9 w-9 shrink-0 object-contain"
+            />
             <span className="text-lg leading-none font-bold tracking-[-0.02em] text-ink">
               {content.brand.name}
             </span>

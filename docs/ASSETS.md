@@ -14,9 +14,9 @@ Foto dari media (ANTARA, Tempo, Media Kaltim, Radar, Tribun) dan dari akun Insta
 
 ## Logo dan identitas
 
-- Logo vektor resmi: belum ada. Jangan digenerate.
-- Sementara: wordmark teks "Bunga Teratai" dengan Plus Jakarta Sans, seperti di `docs/DESIGN.md`.
-- Favicon dan ikon app: inisial teks "BT" di atas latar navy atau paper, dibuat script. Ini penanda sementara, bukan logo resmi.
+- Logo resmi diberikan pemilik proyek: `public/logo-bt.png` (lengkap) dan `public/logo-mark.png` (bendera BT).
+- Wordmark teks "Bunga Teratai" dipakai terpisah di samping logo bendera.
+- Favicon, apple-touch-icon, dan icon-512 dibuat dari emblem bendera BT resmi.
 - Font: Plus Jakarta Sans dan JetBrains Mono, SIL Open Font License, lewat `@fontsource-variable`.
 - Ikon antarmuka: Lucide (`lucide-react`), lisensi ISC. Dipakai hanya untuk menu dan WhatsApp.
 
@@ -25,7 +25,7 @@ Foto dari media (ANTARA, Tempo, Media Kaltim, Radar, Tribun) dan dari akun Insta
 1. Daftar sumber foto kandidat ada di `scripts/fetch-assets.mjs` (array `photos`: id, URL gambar, nama file, lebar target, kualitas WebP).
 2. `npm run assets` mengunduh ke folder cache sementara, mengonversi dengan `sharp` ke `public/images/<nama>.webp`, lalu menghapus cache.
 3. Setiap foto yang masuk `public/images/` wajib ditambahkan ke tabel `CREDITS.md` dengan status lisensi.
-4. `npm run assets` juga membuat `favicon.png`, `apple-touch-icon.png`, dan `icon-512.png` dari inisial teks.
+4. `favicon.png`, `apple-touch-icon.png`, dan `icon-512.png` memakai logo resmi, tidak dibuat ulang oleh `npm run assets`.
 5. `npm run og` membuat `public/og-image.jpg` 1200x630. Butuh dev server berjalan.
 
 Hero dan gambar di halaman merujuk file di `/images/<nama>.webp` dengan `width`, `height`, dan `alt`. Bila file belum ada, komponen `Media` merender blok placeholder berlabel `[FOTO: deskripsi]` dengan rasio tetap, bukan gambar stok kapal lain.

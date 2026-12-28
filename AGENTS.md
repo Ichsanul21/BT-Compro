@@ -110,7 +110,7 @@ Situs frontend murni. Tidak ada input pengunjung atau admin.
 - Foto disimpan di `public/images/` dalam WebP, diunduh lewat `scripts/fetch-assets.mjs`.
 - Setiap file gambar di `public/images/` wajib punya baris di `CREDITS.md`: file lokal, sumber, fotografer atau penerbit, status lisensi (`cleared`, `pending`, `placeholder`).
 - Status `pending` hanya untuk prototipe. Sebelum produksi, ganti dengan foto berizin atau foto kiriman klien. QA memeriksa semua gambar terdaftar di `CREDITS.md`.
-- Tanpa logo vektor resmi: pakai wordmark teks "Bunga Teratai". Jangan generate logo. Favicon boleh berupa inisial teks sebagai placeholder.
+- Logo memakai berkas resmi dari pemilik proyek: `logo-mark.png` di navbar dan footer, `logo-bt.png` untuk OG/logo lengkap, serta `favicon.png`, `apple-touch-icon.png`, dan `icon-512.png` untuk ikon tab/aplikasi. Teks "Bunga Teratai" tetap terpisah di samping logo.
 - Jangan pakai foto insiden kebakaran atau berita kecelakaan.
 - Tanpa foto kapal perusahaan lain sebagai gambar utama. Bagian tanpa foto memakai blok placeholder berlabel.
 

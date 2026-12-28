@@ -2,8 +2,8 @@
 
 ## Identitas
 
-- Nama dan wordmark teks: PT Bunga Teratai. Belum ada logo vektor resmi; wordmark teks memakai Plus Jakarta Sans.
-- Favicon dan ikon app: inisial teks "BT" sebagai penanda sementara, dibuat `scripts/fetch-assets.mjs`. Bukan logo resmi.
+- Logo resmi: gambar logo PT Bunga Teratai diberikan pemilik proyek (2026-12-28). Berkas turunan: `public/logo-bt.png` (logo lengkap transparan), `public/logo-mark.png` (bendera BT), `public/favicon.png`, `public/apple-touch-icon.png`, `public/icon-512.png`, dan `public/og-image.jpg`.
+- Nama dan wordmark teks: PT Bunga Teratai, dipakai terpisah di samping logo bendera.
 - Ikon antarmuka: [Lucide](https://lucide.dev) lewat `lucide-react` (lisensi ISC), hanya untuk menu dan WhatsApp.
 - Font: Plus Jakarta Sans (SIL Open Font License 1.1) dan JetBrains Mono (SIL Open Font License 1.1), lewat `@fontsource-variable`.
 

@@ -33,7 +33,7 @@ public/
   og-image.jpg            Open Graph 1200x630
   robots.txt
 scripts/
-  fetch-assets.mjs        unduh foto kandidat + konversi WebP + ikon inisial
+  fetch-assets.mjs        unduh foto kandidat + konversi WebP
   build-og.mjs            generator og-image.jpg
   qa.mjs                  pemeriksaan kualitas Playwright
   check-data.ts           pemeriksaan data dan guardrail konten
@@ -75,10 +75,10 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 
 ## Foto dan kredit
 
-- `npm run assets` mengunduh foto kandidat dari `scripts/fetch-assets.mjs`, mengonversi ke WebP, dan membuat ikon inisial "BT" sementara.
+- `npm run assets` mengunduh foto kandidat dari `scripts/fetch-assets.mjs` dan mengonversi ke WebP. Ikon tab dan aplikasi memakai logo resmi yang tersimpan di `public/`.
 - Semua file di `public/images/` wajib tercatat di `CREDITS.md` beserta sumber, fotografer atau penerbit, dan status lisensi.
 - Foto saat ini berstatus `pending` (dari pemberitaan media). Wajib diganti dengan foto berizin atau kiriman klien sebelum produksi.
-- Logo resmi belum ada. Wordmark memakai teks "Bunga Teratai" dan favicon inisial, bukan logo final.
+- Logo memakai berkas resmi dari pemilik proyek: `logo-mark.png` di navbar/footer, `logo-bt.png` untuk logo lengkap dan OG image, serta ikon tab/aplikasi.
 
 ## Hasil pengukuran
 
@@ -106,7 +106,6 @@ Sebelum deploy produksi, isi domain final di `index.html` (canonical masih dikom
 ## Checklist rilis
 
 - [ ] Ganti kedua foto `pending` dengan foto berizin tertulis atau kiriman klien, perbarui `CREDITS.md`, jalankan `npm run build`.
-- [ ] Konfirmasi logo vektor resmi. Bila ada, ganti wordmark dan ikon inisial.
 - [ ] Verifikasi ulang nomor WhatsApp `6281258070694`, telepon, email, dan template di `src/data/whatsapp.ts`.
 - [ ] Tambahkan canonical dan URL absolut OG image setelah domain final ditentukan.
 - [ ] Bila tayang sementara sebagai prototipe, pertimbangkan `noindex` sampai foto berlisensi siap.
