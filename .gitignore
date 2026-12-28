@@ -9,3 +9,6 @@ playwright-report
 .superpowers
 .env
 *.local
+
+.vite.log
+.vite.err
