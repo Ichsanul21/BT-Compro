@@ -8,7 +8,7 @@ export function Services() {
   const media = content.services
 
   return (
-    <section id="layanan" className="relative overflow-hidden bg-cream text-ink">
+    <section id="layanan" className="relative overflow-x-clip bg-cream text-ink">
       <div className="shell relative z-10 grid gap-14 pt-20 pb-40 md:pt-24 md:pb-48 lg:grid-cols-[0.94fr_1.06fr] lg:items-start lg:gap-16">
         <div className="relative lg:sticky lg:top-28 lg:self-start">
           <span
