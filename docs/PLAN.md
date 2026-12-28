@@ -93,7 +93,7 @@ export function whatsappHref(key: NeedKey): string | null // null bila whatsappN
 
 `src/data/content.ts`:
 - `company` (legalName, shortName, foundedYear 1994, address { street, district, city, region, postalCode }, coordinates).
-- `services`: 4 terverifikasi (charter tongkang dan tugboat, angkutan batu bara dan curah, kapal penumpang Samarinda sampai Parepare, galangan PT Syukur Bersaudara dengan url), tanpa jasa tunda.
+- `services`: 6 terverifikasi (charter tongkang dan tugboat, angkutan batu bara dan kargo curah, kapal penumpang Samarinda sampai Parepare, galangan PT Syukur Bersaudara, keagenan kapal, dukungan operasional pelabuhan), tanpa jasa tunda.
 - `clients`: 5 nama dari `docs/CONTENT.md`, tanpa Badranaya dan Kaltaqa.
 - `history`: hanya entri 1994.
 - `regions`: 9 nama pelabuhan dari `docs/CONTENT.md`.

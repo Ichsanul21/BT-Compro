@@ -13,7 +13,7 @@ Panduan kerja untuk AI coding agent di repo ini. Baca semua dokumen di bawah seb
 
 Company profile satu halaman untuk PT Bunga Teratai, perusahaan pelayaran dan charter tongkang/tugboat di Samarinda, Kalimantan Timur.
 
-Audiens utama: klien charter B2B dan calon klien B2B (tambang, logistik, perdagangan batu bara dan curah). Bukan situs tiket penumpang.
+Audiens utama: klien charter B2B dan calon klien B2B (tambang, logistik, perdagangan batu bara dan kargo curah). Bukan situs tiket penumpang.
 
 Tujuan: calon klien bisa menilai kapasitas armada, layanan, dan langsung menghubungi lewat WhatsApp dalam dua klik.
 

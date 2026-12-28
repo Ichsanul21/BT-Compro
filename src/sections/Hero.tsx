@@ -7,7 +7,7 @@ import { Transition } from '../components/Transition'
 
 const shortcuts = [
   { href: '#armada', label: 'Armada', meta: 'Tugboat, tongkang, penumpang' },
-  { href: '#layanan', label: 'Layanan', meta: 'Charter dan angkutan curah' },
+  { href: '#layanan', label: 'Layanan', meta: 'Charter dan angkutan kargo' },
   { href: '#kontak', label: 'Kontak', meta: 'Kirim kebutuhan charter' },
 ]
 

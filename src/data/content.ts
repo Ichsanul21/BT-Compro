@@ -7,7 +7,6 @@ export const company = {
   shortName: 'Bunga Teratai',
   locationLabel: 'Samarinda',
   foundedYear: 1994,
-  foundedDate: '27 Juni 1994',
   address: {
     street: 'Jl. Mulawarman No. 23',
     district: 'Kel. Pelabuhan, Kec. Samarinda Kota',
@@ -75,8 +74,8 @@ export const services: readonly ServiceItem[] = [
   },
   {
     id: 'bulk',
-    title: 'Angkutan batu bara dan curah',
-    body: 'Angkutan batu bara dan muatan curah dari Sungai Mahakam menuju pelabuhan tujuan. Rute, jadwal, dan volume muatan dibicarakan per pengiriman.',
+    title: 'Angkutan batu bara dan kargo curah',
+    body: 'Angkutan batu bara dan kargo curah dari Sungai Mahakam menuju pelabuhan tujuan. Rute, jadwal, dan volume muatan dibicarakan per pengiriman.',
   },
   {
     id: 'passenger',
@@ -119,7 +118,7 @@ export const fleetGroups: readonly FleetGroup[] = [
     key: 'barge',
     count: stats.barges,
     label: 'Tongkang',
-    body: 'Tongkang mengangkut batu bara dan muatan curah dari pedalaman Kalimantan Timur menuju pelabuhan tujuan.',
+    body: 'Tongkang mengangkut batu bara dan kargo curah dari pedalaman Kalimantan Timur menuju pelabuhan tujuan.',
   },
   {
     key: 'passenger',
@@ -151,7 +150,7 @@ export const history: readonly HistoryItem[] = [
   {
     period: '1994',
     title: 'PT Bunga Teratai didirikan',
-    body: 'Didirikan di Samarinda pada 27 Juni 1994 sebagai perusahaan pelayaran untuk melayani transportasi laut penumpang dan barang.',
+    body: 'Didirikan di Samarinda pada tahun 1994 sebagai perusahaan pelayaran untuk melayani transportasi laut penumpang dan barang.',
   },
 ]
 
@@ -204,7 +203,7 @@ export const content = {
   hero: {
     titleLead: 'Charter tongkang dan tugboat,',
     titleAccent: 'dari Samarinda ke pelabuhan tujuan.',
-    subtitle: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda, didirikan pada ${company.foundedDate}. Kami melayani charter tongkang dan tugboat, angkutan batu bara dan curah, kapal penumpang Samarinda ke Parepare, serta keagenan kapal. Armada kami ${stats.total} unit, seluruhnya milik perusahaan dan perawatannya ditangani galangan grup.`,
+    subtitle: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada tahun ${company.foundedYear}. Kami melayani charter tongkang dan tugboat, angkutan batu bara dan kargo curah, kapal penumpang Samarinda ke Parepare, serta keagenan kapal. Armada kami ${stats.total} unit, seluruhnya milik perusahaan dan perawatannya ditangani galangan grup.`,
     ctaQuote: 'Hubungi via WhatsApp',
     ctaStory: 'Baca cerita kami',
     mediaSrc: '/images/tug.webp',
@@ -225,14 +224,14 @@ export const content = {
   about: {
     title: 'Pelayaran Samarinda sejak 1994,',
     titleAccent: 'melayani angkutan laut nasional.',
-    body1: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada ${company.foundedDate}. Selama lebih dari 30 tahun, perusahaan melayani transportasi laut penumpang dan barang, serta mengembangkan layanan ke charter tongkang, tugboat, angkutan batu bara dan curah, kapal penumpang, kapal kargo, dan kapal tanki.`,
+    body1: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada tahun ${company.foundedYear}. Selama lebih dari 30 tahun, perusahaan melayani transportasi laut penumpang dan barang, serta mengembangkan layanan ke charter tongkang, tugboat, angkutan batu bara dan kargo curah, kapal penumpang, kapal kargo, dan kapal tanki.`,
     body2:
       'Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di Samarinda dan bagian dari grup yang sama. Afiliasi perusahaan meliputi PT Dwi Karya Kaltim di bidang transportir BBM melalui kapal, PT Tata Armada Bersama di bidang angkutan barang, dan PT Saha Agropalm Mandiri di bidang perkebunan kelapa sawit.',
     body3:
       'PT Bunga Teratai berstatus Penanaman Modal Dalam Negeri (PMDN) dan terdaftar sebagai anggota Persatuan Perusahaan Pelayaran Niaga Nasional Indonesia (INSA). Penerapan manajemen keselamatan mengacu pada regulasi nasional dan internasional. Perusahaan memiliki Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia.',
     vision: 'Menjadi perusahaan pelayaran yang sehat dan andal di tingkat nasional.',
     mission: 'Mendukung kebijakan pemerintah di bidang angkutan laut.',
-    pills: ['Berdiri 27 Juni 1994', 'Samarinda, Kaltim', 'PMDN', 'Anggota INSA', 'Grup PT Syukur Bersaudara'],
+    pills: ['Berdiri 1994', 'Samarinda, Kaltim', 'PMDN', 'Anggota INSA', 'Grup PT Syukur Bersaudara'],
     groupLink: 'Kunjungi PT Syukur Bersaudara',
     mediaSrc: '/images/tug-docking.webp',
     mediaAlt: 'Tugboat PT Bunga Teratai menjalani perawatan di galangan kapal PT Syukur Bersaudara, Samarinda',
@@ -247,13 +246,13 @@ export const content = {
       'Armada charter tongkang dan tugboat kami terdiri dari lima jenis kapal. Seluruh unit milik perusahaan dan perawatannya ditangani galangan grup.',
     unitLabel: 'unit',
     closing:
-      'Armada kami melayani pengiriman muatan curah, charter tongkang dan tugboat, angkutan penumpang, serta angkutan barang pada rute Samarinda ke Parepare. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
+      'Armada kami melayani pengiriman kargo curah, charter tongkang dan tugboat, angkutan penumpang, serta angkutan barang pada rute Samarinda ke Parepare. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
   },
   services: {
     title: 'Layanan pelayaran,',
     titleAccent: 'didukung galangan kapal grup.',
     intro:
-      'Kami menyediakan layanan charter tongkang dan tugboat, angkutan batu bara dan curah, kapal penumpang, keagenan kapal, serta dukungan operasional pelabuhan. Perawatan armada ditangani galangan kapal grup.',
+      'Kami menyediakan layanan charter tongkang dan tugboat, angkutan batu bara dan kargo curah, kapal penumpang, keagenan kapal, serta dukungan operasional pelabuhan. Perawatan armada ditangani galangan kapal grup.',
     mediaSrc: '/images/hero.webp',
     mediaAlt: 'Kapal penumpang PT Bunga Teratai berlayar menuju Parepare didampingi tugboat',
     mediaCaption: 'Kapal penumpang PT Bunga Teratai bertolak dari Parepare. Foto: Tribun Parepare.',
@@ -263,7 +262,7 @@ export const content = {
   steps: {
     title: 'Alur permintaan charter,',
     titleAccent: 'dari kebutuhan hingga operasi.',
-    intro: 'Setiap permintaan charter tongkang, tugboat, dan angkutan curah mengikuti empat tahap berikut.',
+    intro: 'Setiap permintaan charter tongkang, tugboat, dan angkutan kargo curah mengikuti empat tahap berikut.',
     cta: 'Sampaikan kebutuhan charter',
   },
   context: {
@@ -297,7 +296,7 @@ export const content = {
     emptyNote: 'Nomor WhatsApp sedang dikonfirmasi. Silakan gunakan alamat di samping.',
   },
   footer: {
-    tagline: 'Perusahaan pelayaran di Samarinda sejak 1994. Charter tongkang dan tugboat, angkutan batu bara dan curah, kapal penumpang, keagenan kapal, dan galangan kapal.',
+    tagline: 'Perusahaan pelayaran di Samarinda sejak 1994. Charter tongkang dan tugboat, angkutan batu bara dan kargo curah, kapal penumpang, keagenan kapal, dan galangan kapal.',
     navLabel: 'Navigasi',
     contactLabel: 'Kontak',
     legalLabel: 'Legalitas',

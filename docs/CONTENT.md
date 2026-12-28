@@ -10,7 +10,7 @@ Status data per 2026-12-28.
 |---|---|---|---|
 | Nama resmi | PT Bunga Teratai | TERVERIFIKASI | Registry Kemenkumham (companieshouse.id), pemberitaan |
 | Lokasi | Samarinda, Kalimantan Timur | TERVERIFIKASI | Registry, pemberitaan |
-| Berdiri | 27 Juni 1994 | TERVERIFIKASI | Company Profile BT, presentasi profil perusahaan, pemberitaan |
+| Berdiri | 1994 | TERVERIFIKASI | Company Profile BT, presentasi profil perusahaan, pemberitaan |
 | Status usaha | Penanaman Modal Dalam Negeri (PMDN) | TERVERIFIKASI | Company Profile BT |
 | Asosiasi | Anggota INSA | TERVERIFIKASI | Company Profile BT |
 | Manajemen keselamatan | Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia | TERVERIFIKASI | Company Profile BT |
@@ -58,7 +58,7 @@ Nomor: `6281258070694`. Semua pesan dibuka lewat `https://wa.me/6281258070694?te
 | `default` | Hubungi via WhatsApp | Halo PT Bunga Teratai, saya ingin berdiskusi mengenai kebutuhan charter kapal. Apakah bisa dibantu? |
 | `charter-barge` | Charter tongkang | Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tongkang untuk pengiriman kami. |
 | `charter-tug` | Charter tugboat | Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tugboat untuk kebutuhan operasional kami. |
-| `bulk` | Angkutan batu bara dan curah | Halo PT Bunga Teratai, saya ingin berdiskusi mengenai pengangkutan batu bara atau muatan curah. |
+| `bulk` | Angkutan batu bara dan kargo curah | Halo PT Bunga Teratai, saya ingin berdiskusi mengenai pengangkutan batu bara atau kargo curah. |
 | `passenger` | Kapal penumpang | Halo PT Bunga Teratai, saya ingin menanyakan informasi kapal penumpang rute Samarinda ke Parepare. |
 | `shipyard` | Galangan kapal | Halo PT Bunga Teratai, saya ingin menanyakan layanan galangan dan perbaikan kapal. |
 
@@ -158,7 +158,7 @@ Info tambahan KM Prince Soya dari pemberitaan: Ro-Ro, panjang sekitar 97 m, leba
 | Layanan | Status | Catatan |
 |---|---|---|
 | Charter tongkang dan tugboat | TERVERIFIKASI | Inti bisnis, didukung 18 set armada |
-| Angkutan batu bara dan curah | TERVERIFIKASI | Umum di Mahakam dan port call AIS mencakup Muara Berau, Bontang, Banjarmasin |
+| Angkutan batu bara dan kargo curah | TERVERIFIKASI | Umum di Mahakam dan port call AIS mencakup Muara Berau, Bontang, Banjarmasin |
 | Jasa tunda | PERLU KONFIRMASI | Tugboat dipakai untuk menarik tongkang sendiri, belum jelas jasa tunda pihak ketiga |
 | Angkutan penumpang Samarinda sampai Parepare | TERVERIFIKASI | KM Prince Soya, pemberitaan 2026 |
 | Angkutan kargo Samarinda sampai Parepare | TERVERIFIKASI | Company Profile BT |

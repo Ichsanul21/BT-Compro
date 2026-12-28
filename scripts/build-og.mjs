@@ -29,7 +29,7 @@ h1 span{display:block;color:#f40001}
   <div class="kicker">Pelayaran Samarinda sejak 1994</div>
   <h1>Bunga<span>Teratai.</span></h1>
   <div class="rule"></div>
-  <p class="tag">Charter tongkang, tugboat, dan angkutan curah dari Samarinda.</p>
+  <p class="tag">Charter tongkang, tugboat, dan angkutan kargo curah dari Samarinda.</p>
   <div class="meta"><span><b>39 kapal</b></span><span>18 tugboat</span><span>18 tongkang</span><span>Samarinda, Kaltim</span></div>
 </div>
 <div class="photo"><img src="${BASE}/images/hero.webp" alt=""></div>

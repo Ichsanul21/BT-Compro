@@ -10,7 +10,7 @@ export const templates: Record<NeedKey, string> = {
     'Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tongkang untuk pengiriman kami.',
   'charter-tug':
     'Halo PT Bunga Teratai, saya ingin menanyakan ketersediaan tugboat untuk kebutuhan operasional kami.',
-  bulk: 'Halo PT Bunga Teratai, saya ingin berdiskusi mengenai pengangkutan batu bara atau muatan curah.',
+  bulk: 'Halo PT Bunga Teratai, saya ingin berdiskusi mengenai pengangkutan batu bara atau kargo curah.',
   passenger:
     'Halo PT Bunga Teratai, saya ingin menanyakan informasi kapal penumpang rute Samarinda ke Parepare.',
   shipyard: 'Halo PT Bunga Teratai, saya ingin menanyakan layanan galangan dan perbaikan kapal.',
@@ -19,7 +19,7 @@ export const templates: Record<NeedKey, string> = {
 export const needOptions: readonly { key: Exclude<NeedKey, 'default'>; label: string }[] = [
   { key: 'charter-barge', label: 'Charter tongkang' },
   { key: 'charter-tug', label: 'Charter tugboat' },
-  { key: 'bulk', label: 'Angkutan batu bara dan curah' },
+  { key: 'bulk', label: 'Angkutan batu bara dan kargo curah' },
   { key: 'passenger', label: 'Kapal penumpang' },
   { key: 'shipyard', label: 'Galangan kapal' },
 ]
