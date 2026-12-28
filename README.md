@@ -5,7 +5,7 @@ Situs company profile statis satu halaman untuk **PT Bunga Teratai**, pelayaran 
 - Stack mengikuti `D:\ICHSAN\Prototype\compro-sb`: Vite 8, React 19, TypeScript 7, Tailwind CSS v4.
 - Font: Plus Jakarta Sans dan JetBrains Mono, self-host lewat `@fontsource-variable`.
 - Tanpa backend. Tanpa database. Tanpa input pengunjung.
-- Kontak hanya lewat tautan WhatsApp dengan template tetap.
+- Kontak utama lewat tautan WhatsApp dengan template tetap, ditambah telepon dan email kantor dari Company Profile BT.
 
 ## Menjalankan
 
@@ -53,9 +53,9 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 
 ## Mengubah konten
 
-- Data perusahaan, alamat, layanan, klien, riwayat, dan copy ada di `src/data/content.ts`.
-- Data 39 kapal ada di `src/data/fleet.ts`. Statistik dan rentang tahun per jenis dihitung dari data itu lewat `getFleetStats()` dan `fleetGroups`; tidak ditulis manual di komponen.
-- Section armada hanya menampilkan ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1). Nama dan spesifikasi per kapal tidak ditampilkan di halaman.
+- Data perusahaan, alamat kantor pusat dan cabang, telepon, email, layanan, klien, visi misi, dan copy ada di `src/data/content.ts`.
+- Data 39 kapal ada di `src/data/fleet.ts` mengikuti kategori Company Profile BT. Statistik dan rentang tahun per jenis dihitung dari data itu lewat `getFleetStats()` dan `fleetGroups`; tidak ditulis manual di komponen.
+- Section armada hanya menampilkan ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 1, kapal kargo 1, kapal tanki 1). Nama dan spesifikasi per kapal tidak ditampilkan di halaman.
 - Urutan section mengikuti cerita: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Sungai Mahakam, klien, kontak. Navbar pill krem fixed yang mengecil saat halaman digulir.
 - Arah visual Opsi 2 ("Arus Mahakam"): palet cherry `#9A0002`, cherry-dark `#7A0002`, punchy `#DD3A44`, lemonade `#FFB3B1`, cream `#F8F8FF`. Latar semua section cream hampir putih; teks hitam ink `#141414` dan ink-soft `#52525B`; merah hanya untuk highlight (angka, aksen judul, tombol, titik) dan wave transisi. Font Plus Jakarta Sans semua (heading semibold, mixed-case) dan JetBrains Mono untuk label.
 - Transisi dinamis: `src/components/Transition.tsx` dengan 4 varian (ribbons, sweep, dip, scallop) dan 2-4 layer wave dari palet yang bergerak pelan (`wave-drift` horizontal), dipasang bergantian di bawah tiap section. Wave diperpanjang melewati tepi bawah section agar tidak ada garis sambungan.
@@ -63,7 +63,7 @@ docs/                     DESIGN.md, CONTENT.md, ASSETS.md, PLAN.md
 - Kontak: topik WhatsApp dalam satu tombol accordion yang bisa dibuka/tutup (`aria-expanded`, `aria-controls`).
 - Nomor WhatsApp dan template ada di `src/data/whatsapp.ts`. Salinan resmi template dan status data ada di `docs/CONTENT.md`.
 - Setelah mengubah data: `npm run check:data`, `npm run build`, lalu `npm run qa` dengan dev server berjalan.
-- Jangan menambah data yang berstatus belum terverifikasi di `docs/CONTENT.md`. Tanpa testimoni, tanpa angka keuangan, tanpa klaim sertifikasi.
+- Jangan menambah data yang berstatus belum terverifikasi di `docs/CONTENT.md`. Tanpa testimoni, tanpa angka keuangan. Data PMDN, INSA, DOC, dan SMC mengikuti Company Profile BT yang tercatat di `docs/CONTENT.md`.
 
 ## Tanpa input pengunjung
 
@@ -107,8 +107,7 @@ Sebelum deploy produksi, isi domain final di `index.html` (canonical masih dikom
 
 - [ ] Ganti kedua foto `pending` dengan foto berizin tertulis atau kiriman klien, perbarui `CREDITS.md`, jalankan `npm run build`.
 - [ ] Konfirmasi logo vektor resmi. Bila ada, ganti wordmark dan ikon inisial.
-- [ ] Konfirmasi telepon resmi dan email. Tambahkan ke `content.ts` hanya setelah berstatus terverifikasi di `docs/CONTENT.md`.
-- [ ] Verifikasi ulang nomor WhatsApp `6281258070694` dan template di `src/data/whatsapp.ts`.
+- [ ] Verifikasi ulang nomor WhatsApp `6281258070694`, telepon, email, dan template di `src/data/whatsapp.ts`.
 - [ ] Tambahkan canonical dan URL absolut OG image setelah domain final ditentukan.
 - [ ] Bila tayang sementara sebagai prototipe, pertimbangkan `noindex` sampai foto berlisensi siap.
 - [ ] Jalankan `npm run check:data`, `npm run build`, `npm run qa`.

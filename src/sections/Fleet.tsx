@@ -19,7 +19,7 @@ export function Fleet() {
           intro={fleet.intro}
         />
 
-        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
           {fleetGroups.map((group, index) => (
             <article
               key={group.key}
@@ -27,7 +27,7 @@ export function Fleet() {
               className={`relative ${index % 2 === 1 ? 'lg:translate-y-10' : ''}`}
             >
               <div className="flex items-end gap-3">
-                <p className="text-[clamp(4rem,7.4vw,6.4rem)] leading-[0.82] font-semibold tracking-[-0.05em] text-punchy">
+                <p className="text-[clamp(3.4rem,6vw,5.4rem)] leading-[0.82] font-semibold tracking-[-0.05em] text-punchy">
                   {group.count}
                 </p>
                 <span className="mb-1.5 flex flex-col gap-1.5" aria-hidden="true">

@@ -177,7 +177,7 @@ async function assertNoOverflow(page, label) {
     if (lowerText.includes(word)) issue(`Teks terlarang muncul di halaman: ${word}`)
   }
   if (/\b(ISM|ISO)\b/.test(s.text)) issue('Teks terlarang muncul di halaman: ISM atau ISO')
-  for (const vesselName of ['tb syukur', 'bg syukur', 'km prince soya', 'km tata armada', 'spob bunga teratai']) {
+  for (const vesselName of ['tb syukur', 'bg syukur', 'km prince soya', 'km tata armada', 'spob bunga teratai', 'kmt bunga teratai']) {
     if (lowerText.includes(vesselName)) issue(`Nama kapal per unit muncul di halaman: ${vesselName}`)
   }
 
@@ -196,7 +196,7 @@ async function assertNoOverflow(page, label) {
   if (smallDesktopTargets.length) issue(`Target sentuh desktop di bawah 40px: ${smallDesktopTargets.join(' | ')}`)
 
   // Stats
-  const expectedStats = { total: '39', tugboats: '18', barges: '18', passenger: '2', spob: '1', since: '1994' }
+  const expectedStats = { total: '39', tugboats: '18', barges: '18', passenger: '1', cargo: '1', tanker: '1', since: '1994' }
   for (const [key, value] of Object.entries(expectedStats)) {
     if (s.stats[key] !== value) issue(`Statistik ${key} harus ${value}, dapat ${s.stats[key]}`)
   }
@@ -230,11 +230,12 @@ async function assertNoOverflow(page, label) {
   const expectedGroups = {
     tugboat: ['18', 'Tugboat'],
     barge: ['18', 'Tongkang'],
-    passenger: ['2', 'Kapal penumpang'],
-    spob: ['1', 'SPOB'],
+    passenger: ['1', 'Kapal penumpang'],
+    cargo: ['1', 'Kapal kargo'],
+    tanker: ['1', 'Kapal tanki'],
   }
-  if (Object.keys(s.fleetGroups).length !== 4) {
-    issue(`Kelompok armada harus 4, dapat ${Object.keys(s.fleetGroups).join(',')}`)
+  if (Object.keys(s.fleetGroups).length !== 5) {
+    issue(`Kelompok armada harus 5, dapat ${Object.keys(s.fleetGroups).join(',')}`)
   }
   for (const [key, words] of Object.entries(expectedGroups)) {
     const text = s.fleetGroups[key] ?? ''

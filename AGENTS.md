@@ -47,15 +47,15 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 ### Data dan konten
 
 - Hanya tayangkan fakta dari `docs/CONTENT.md` yang berstatus TERVERIFIKASI.
-- Nama kapal per unit (TB Syukur, BG Syukur, KM Prince Soya, KM Tata Armada, SPOB Bunga Teratai) dilarang muncul di halaman, termasuk di alt dan caption foto. `src/data/fleet.ts` tetap menyimpan 39 kapal untuk menghitung statistik dan rentang tahun.
+- Nama kapal per unit (TB Syukur, BG Syukur, KM Prince Soya, KM Tata Armada, KMT Bunga Teratai) dilarang muncul di halaman, termasuk di alt dan caption foto. `src/data/fleet.ts` tetap menyimpan 39 kapal untuk menghitung statistik dan rentang tahun.
 - Semua data ada di file lokal: `src/data/content.ts`, `src/data/fleet.ts`, `src/data/whatsapp.ts`. Tidak ada data dari server.
 - Semua angka armada berasal dari `src/data/fleet.ts` (sumber: `list kapal.pdf`). Jangan hardcode angka di komponen.
 - Jangan mengarang statistik, sertifikasi, testimoni, nama klien, nomor telepon, atau nomor WhatsApp. Nomor WhatsApp resmi dari pemilik proyek: +62 812-5807-0694 (`6281258070694`).
 - Tanpa section testimoni.
 - Daftar klien hanya lima nama terverifikasi di `docs/CONTENT.md`. Badranaya dan Kaltaqa dilarang.
 - Jangan pakai data keuangan dari presentasi internal bank di SlideShare.
-- Data belum terverifikasi (254 karyawan, sertifikasi, telepon, WhatsApp, email, dimensi tongkang, mesin KM Tata Armada 01, tahun galangan) tidak boleh tayang. Telepon dan WhatsApp tampil hanya jika ditandai verified di data.
-- Alamat resmi: Jl. Mulawarman No. 023, Kel. Pelabuhan, Kec. Samarinda Kota, Samarinda, Kalimantan Timur 75242. Jangan pakai Jl. Nahkoda No. 35 sebagai alamat utama.
+- Data belum terverifikasi (254 karyawan, dimensi tongkang, mesin KM Tata Armada 01, tahun galangan) tidak boleh tayang. Telepon, email, dan WhatsApp tampil sesuai `docs/CONTENT.md` berstatus verified.
+- Alamat resmi mengikuti Company Profile BT: Jl. Mulawarman No. 23, Kel. Pelabuhan, Kec. Samarinda Kota, Samarinda, Kalimantan Timur 75112. Kantor cabang: Jl. Dg. Parani No. 27, Kota Parepare, Sulawesi Selatan. Jangan pakai Jl. Nahkoda No. 35 sebagai alamat utama.
 
 ### Copy
 
@@ -65,7 +65,7 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 - CTA spesifik: "Minta penawaran", "Lihat armada", "Kirim kebutuhan charter". Bukan "Learn more", "Get started", "Explore".
 - Tanpa buzzword: seamless, revolutionary, cutting-edge, next-generation, powerful, effortless.
 - Tanpa klaim keselamatan berlebihan. Tidak ada kata "aman tanpa risiko".
-- Nama kapal ditulis sesuai data: `TB Syukur 01`, `BG Syukur 03`, `KM Prince Soya`, `SPOB Bunga Teratai`.
+- Nama kapal ditulis sesuai data: `TB Syukur 01`, `BG Syukur 03`, `KM Prince Soya`, `KMT Bunga Teratai`.
 
 ### Desain
 
@@ -74,7 +74,7 @@ npm run check:data   # cek data armada dan fungsi WhatsApp dengan Node 22
 - Transisi antar-section wajib memakai `src/components/Transition.tsx`: varian `ribbons`, `sweep`, `dip`, `scallop`, dipilih bergantian; layer wave berwarna merah dan beranimasi horizontal pelan (`wave-drift`), berhenti di reduced motion. Tanpa garis tipis di sambungan.
 - Bentuk dinamis: wave berlapis merah di bawah tiap section, foto bermasker lengkung asimetris, foto lingkaran bertumpuk, angka besar melayang bertingkat, tombol pill. Kolom foto layanan sticky mengikuti scroll. Tanpa kartu kotak.
 - Navbar: pill cream mengambang (`rounded-full`, bg cream, shadow lembut, `data-navbar`), mengecil dari 72px/1280px ke 64px/1180px saat scroll. Teks cherry, CTA pill cherry.
-- Section armada hanya jenis dan jumlah kapal (18 tugboat, 18 tongkang, 2 kapal penumpang, 1 SPOB) plus peran singkat. Tidak ada nama per kapal, HP, GT, dimensi, atau tahun.
+- Section armada hanya jenis dan jumlah kapal (18 tugboat, 18 tongkang, 1 kapal penumpang, 1 kapal kargo, 1 kapal tanki) plus peran singkat. Tidak ada nama per kapal, HP, GT, dimensi, atau tahun.
 - Hero: foto `tug.webp` digeser ke kanan agar kapal terlihat jelas, overlay krem lembut, tanpa caption pill. Kontak: satu tombol accordion untuk membuka lima topik WhatsApp (`aria-expanded`, `aria-controls`).
 - Foto hero `tug.webp`, tentang `tug-docking.webp`, layanan `hero.webp` + lingkaran `boarding.webp`. Urutan section: hero, pita angka, tentang, armada, layanan, cara kerja, konteks Mahakam, klien, kontak, footer.
 - Copywriting storytelling, korporat dan manusiawi. Kontras AA, fokus keyboard, reduced motion, input lockdown tetap berlaku.

@@ -47,11 +47,11 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Armada `#armada` (cream)
 
-- Latar cream, teks cherry. Empat kelompok angka punchy besar bertingkat, label cherry, deskripsi peran cherry/75. Hanya jenis dan jumlah; tanpa nama per kapal atau spesifikasi.
+- Latar cream, teks cherry. Lima kelompok angka punchy besar bertingkat, label cherry, deskripsi peran cherry/75. Hanya jenis dan jumlah; tanpa nama per kapal atau spesifikasi.
 
 ### Layanan `#layanan` (cream)
 
-- Dua kolom. Kiri sticky (`lg:sticky lg:top-28`) berisi foto kapal penumpang bermasker lengkung + lingkaran boarding bertumpuk. Kanan judul "Yang kami kerjakan, di air dan di galangan.", intro, empat layanan dengan titik punchy dan garis tipis, tautan galangan.
+- Dua kolom. Kiri sticky (`lg:sticky lg:top-28`) berisi foto kapal penumpang bermasker lengkung + lingkaran boarding bertumpuk. Kanan judul "Yang kami kerjakan, di air dan di galangan.", intro, enam layanan dengan titik punchy dan garis tipis, tautan galangan.
 
 ### Cara kerja (cream)
 
@@ -76,5 +76,5 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ## Verifikasi
 
-- QA: input lockdown, template WhatsApp, 4 kelompok armada tanpa nama kapal, accordion kontak buka/tutup, navbar pill mengecil, anchor, keyboard, overflow 320/390/1440, reduced motion termasuk wave, aset, anggaran.
-- check-data: 39 kapal, statistik, 4 kelompok, template sama dengan `docs/CONTENT.md`, larangan kata dan nama kapal.
+- QA: input lockdown, template WhatsApp, 5 kelompok armada tanpa nama kapal, accordion kontak buka/tutup, navbar pill mengecil, anchor, keyboard, overflow 320/390/1440, reduced motion termasuk wave, aset, anggaran.
+- check-data: 39 kapal, statistik, 5 kelompok, template sama dengan `docs/CONTENT.md`, larangan kata dan nama kapal.

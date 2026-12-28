@@ -2,7 +2,7 @@
 
 Sumber kebenaran untuk copy dan data situs. Hanya butir berstatus `TERVERIFIKASI` yang boleh tayang. Butir `PERLU KONFIRMASI` hanya boleh tayang setelah dicatat terverifikasi di file ini.
 
-Status data per 2026-12-27.
+Status data per 2026-12-28.
 
 ## Identitas perusahaan
 
@@ -10,10 +10,12 @@ Status data per 2026-12-27.
 |---|---|---|---|
 | Nama resmi | PT Bunga Teratai | TERVERIFIKASI | Registry Kemenkumham (companieshouse.id), pemberitaan |
 | Lokasi | Samarinda, Kalimantan Timur | TERVERIFIKASI | Registry, pemberitaan |
-| Berdiri | 1994 | TERVERIFIKASI | Presentasi profil perusahaan, pemberitaan |
-| Direktur Utama | Syahril Sarapping | TERVERIFIKASI | Media Kaltim, Radar Media, Tribun (2026) |
+| Berdiri | 27 Juni 1994 | TERVERIFIKASI | Company Profile BT, presentasi profil perusahaan, pemberitaan |
+| Status usaha | Penanaman Modal Dalam Negeri (PMDN) | TERVERIFIKASI | Company Profile BT |
+| Asosiasi | Anggota INSA | TERVERIFIKASI | Company Profile BT |
+| Manajemen keselamatan | Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia | TERVERIFIKASI | Company Profile BT |
+| Direktur Utama | Tidak ditampilkan di web | TERVERIFIKASI | Media Kaltim, Radar Media, Tribun (2026); instruksi pemilik proyek 2026-12-28 |
 | Jumlah karyawan | 254 | PERLU KONFIRMASI | Presentasi internal bank 2025 |
-| Sertifikasi | ISM Code diklaim MagicPort | PERLU KONFIRMASI | MagicPort, belum ada dokumen |
 | Domain lama | bungaterataigroup.com | TERVERIFIKASI | Dibuat 2016, DNS tidak resolve pada 2026-12-27 |
 
 Catatan nama: banyak entitas lain bernama Bunga Teratai (operator feri Maluku di Easybook, CV konveksi Jakarta, PT Bunga Teratai Cemerlang di Bogor, kapal kontainer MISC). Situs selalu menulis "PT Bunga Teratai, Samarinda".
@@ -24,18 +26,21 @@ Alamat resmi (tayang):
 
 ```
 PT Bunga Teratai
-Jl. Mulawarman No. 023, Kel. Pelabuhan, Kec. Samarinda Kota
-Samarinda, Kalimantan Timur 75242
+Jl. Mulawarman No. 23, Kel. Pelabuhan, Kec. Samarinda Kota
+Samarinda, Kalimantan Timur 75112
 Indonesia
 ```
 
-Status: TERVERIFIKASI untuk nama jalan dan nomor (registry Kemenkumham mencatat `JL. MULAWARMAN NO. 023`). Kelurahan, kode pos, dan koordinat diambil dari situs grup `syukurbersaudara.id` (-0.5028313, 117.1524454). Cocokkan sekali lagi sebelum produksi.
+Status: TERVERIFIKASI dari Company Profile BT (2026-12-28, instruksi pemilik proyek menyesuaikan dengan company profile). Koordinat dari situs grup `syukurbersaudara.id` (-0.5028313, 117.1524454).
+
+Kantor cabang: Jl. Dg. Parani No. 27, Kota Parepare, Sulawesi Selatan.
 
 | Kanal | Nilai | Status | Sumber |
 |---|---|---|---|
-| Telepon | +62 541 731034 | PERLU KONFIRMASI | Google Maps listing PT. Bunga Teratai |
+| Telepon kantor pusat | (0541) 731034 | TERVERIFIKASI | Company Profile BT |
+| Telepon kantor cabang | (0421) 23238 | TERVERIFIKASI | Company Profile BT |
 | WhatsApp | +62 812-5807-0694 (`6281258070694`) | TERVERIFIKASI | Pemilik proyek, 2026-12-27. Kanal kontak utama. |
-| Email | belum ada | KOSONG | `adm.teratai@gmail.com` muncul di data MagicPort, belum dikonfirmasi dan bukan email domain resmi |
+| Email | adm.teratai@gmail.com dan adm2.teratai@gmail.com | TERVERIFIKASI | Company Profile BT |
 | Instagram | belum ada akun resmi terverifikasi | KOSONG | Hanya halaman lokasi |
 | Situs lama | bungaterataigroup.com | MATI | DNS tidak resolve |
 
@@ -60,16 +65,17 @@ Ubah template di `src/data/whatsapp.ts`, lalu jalankan `npm run build`. Tanpa em
 
 Sumber: `list kapal.pdf` (39 kapal). Angka turunan dihitung dari `src/data/fleet.ts`, jangan ditulis manual di komponen.
 
-Ringkasan terverifikasi:
+Ringkasan terverifikasi (mengikuti Company Profile BT, 2026-12-28):
 
-- 39 kapal: 18 tugboat, 18 tongkang, 2 kapal penumpang, 1 SPOB.
+- 39 kapal: 18 tugboat, 18 tongkang, 1 kapal penumpang, 1 kapal kargo, 1 kapal tanki.
 - Tugboat: GT 187 sampai 285, dibuat 1997 sampai 2025 di Samarinda, daya 2 x 829 HP sampai 2 x 1100 HP.
 - Tongkang: GT 3.099 sampai 3.379, dibuat 2007 sampai 2025 di Batam.
-- Kapal penumpang: KM Prince Soya (3.655 GT, 1994, Jepang, 2 x 3000 PS) dan KM Tata Armada 01 (1.462 GT, 1995, Jepang).
-- SPOB: SPOB Bunga Teratai (66 GT, 2001, Samarinda, 1 x 170 PS).
+- Kapal penumpang: KM Prince Soya (3.655 GT, 1994, Jepang, 2 x 3000 PS).
+- Kapal kargo: KM Tata Armada 01 (1.462 GT, 1995, Batam).
+- Kapal tanki: KMT Bunga Teratai (66 GT, 2001, Samarinda, 1 x 170 PS).
 - Rentang tahun seluruh armada: 1994 sampai 2025.
 
-Tampilan situs: hanya ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 2, SPOB 1). Nama dan spesifikasi per kapal tidak ditampilkan di situs, cukup di data internal `src/data/fleet.ts`. Foto kapal boleh tampil dengan caption yang menyebut kapal secara umum ("kapal penumpang PT Bunga Teratai"), tanpa nama unit.
+Tampilan situs: hanya ringkasan jenis dan jumlah kapal (tugboat 18, tongkang 18, kapal penumpang 1, kapal kargo 1, kapal tanki 1). Nama dan spesifikasi per kapal tidak ditampilkan di situs, cukup di data internal `src/data/fleet.ts`. Foto kapal boleh tampil dengan caption yang menyebut kapal secara umum ("kapal penumpang PT Bunga Teratai"), tanpa nama unit.
 
 Rentang tahun per jenis yang boleh disebut di narasi ringkasan: tugboat dibangun di Samarinda 1997 dan 2025; tongkang dibuat di Batam 2007 dan 2025.
 
@@ -84,7 +90,7 @@ Fakta publik untuk section narasi operasi:
 
 Sitasi sumber ditampilkan kecil di bawah angka pada section tersebut.
 
-Catatan klasifikasi: di PDF, SPOB Bunga Teratai masuk kelompok PASSANGER. SPOB adalah self-propelled oil barge, bukan kapal penumpang. Di situs dipisah ke kategori SPOB.
+Catatan klasifikasi: kategori armada mengikuti Company Profile BT (2026-12-28): KM Tata Armada 01 sebagai kapal kargo dan KMT Bunga Teratai sebagai kapal tanki minyak.
 
 Data belum ada: dimensi dan kapasitas muatan tongkang (MT), mesin dan daya KM Tata Armada 01, mesin TB Syukur 82, kelas dan bendera. Catatan galangan KTU menyebut beberapa tongkang berukuran 300 x 80 x 18 ft, tetapi belum mencakup semua unit dan belum diverifikasi klien. Jangan tayang.
 
@@ -134,13 +140,13 @@ Data belum ada: dimensi dan kapasitas muatan tongkang (MT), mesin dan daya KM Ta
 | 17 | BG Syukur 80 | 3178 | 2023 | Batam |
 | 18 | BG Syukur 81 | 3204 | 2024 | Batam |
 
-### Tabel kapal penumpang dan SPOB
+### Tabel kapal penumpang, kargo, dan tanki
 
 | No | Nama | Jenis | GT | Tahun | Dibuat | Mesin | Daya |
 |---|---|---|---|---|---|---|---|
 | 1 | KM Prince Soya | Kapal penumpang | 3655 | 1994 | Jepang | Daihatsu 8 DLM-32 | 2 x 3000 PS |
-| 2 | KM Tata Armada 01 | Kapal penumpang | 1462 | 1995 | Jepang | belum ada | belum ada |
-| 3 | SPOB Bunga Teratai | SPOB | 66 | 2001 | Samarinda | Mitsubishi | 1 x 170 PS |
+| 2 | KM Tata Armada 01 | Kapal kargo | 1462 | 1995 | Batam | belum ada | belum ada |
+| 3 | KMT Bunga Teratai | Kapal tanki | 66 | 2001 | Samarinda | Mitsubishi | 1 x 170 PS |
 
 Info tambahan KM Prince Soya dari pemberitaan: Ro-Ro, panjang sekitar 97 m, lebar 14 m, kapasitas tercatat lebih dari 1.000 penumpang dan pernah mengangkut 1.692 sampai 1.750 orang saat arus mudik. Rute Samarinda sampai Parepare. Boleh dipakai sebagai deskripsi halaman armada. Sumber: Media Kaltim, Radar Media, Tribun Parepare.
 
@@ -152,6 +158,9 @@ Info tambahan KM Prince Soya dari pemberitaan: Ro-Ro, panjang sekitar 97 m, leba
 | Angkutan batu bara dan curah | TERVERIFIKASI | Umum di Mahakam dan port call AIS mencakup Muara Berau, Bontang, Banjarmasin |
 | Jasa tunda | PERLU KONFIRMASI | Tugboat dipakai untuk menarik tongkang sendiri, belum jelas jasa tunda pihak ketiga |
 | Angkutan penumpang Samarinda sampai Parepare | TERVERIFIKASI | KM Prince Soya, pemberitaan 2026 |
+| Angkutan kargo Samarinda sampai Parepare | TERVERIFIKASI | Company Profile BT |
+| Keagenan kapal di Samarinda | TERVERIFIKASI | Company Profile BT |
+| Dukungan operasional pelabuhan | TERVERIFIKASI | Company Profile BT |
 | Galangan kapal dan reparasi | TERVERIFIKASI | PT Syukur Bersaudara, grup usaha |
 
 Wilayah operasi dari data AIS MagicPort (pelabuhan yang pernah disinggahi): Samarinda, Muara Berau, Banjarmasin, Bontang, Kendari, Majene, Parepare, Senipah, Semarang. Dipakai untuk peta rute secara umum, bukan janji rute layanan.

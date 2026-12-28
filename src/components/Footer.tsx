@@ -53,8 +53,20 @@ export function Footer() {
             <br />
             {company.address.region} {company.address.postalCode}
           </address>
-          {waDefault ? (
-            <p className="mt-2">
+          <div className="mt-2 flex flex-col items-start">
+            <a
+              href={company.phoneHref}
+              className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-punchy"
+            >
+              Telepon {company.phone}
+            </a>
+            <a
+              href={`mailto:${company.emails[0]}`}
+              className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-punchy"
+            >
+              {company.emails[0]}
+            </a>
+            {waDefault ? (
               <a
                 href={waDefault}
                 target="_blank"
@@ -63,15 +75,15 @@ export function Footer() {
               >
                 WhatsApp {content.contact.whatsappDisplay}
               </a>
-            </p>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       </div>
 
       <div className="border-t border-line">
         <div className="shell flex flex-col gap-2 py-5 font-mono text-[10px] tracking-[0.06em] text-ink-soft uppercase sm:flex-row sm:justify-between">
           <p>
-            Â© {year} {company.legalName}
+            © {year} {company.legalName}
           </p>
           <p>{content.footer.credit}</p>
         </div>

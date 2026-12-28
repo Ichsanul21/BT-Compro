@@ -1,4 +1,4 @@
-export type VesselType = 'tugboat' | 'barge' | 'passenger' | 'spob'
+export type VesselType = 'tugboat' | 'barge' | 'passenger' | 'cargo' | 'tanker'
 export type FleetCategory = VesselType | 'all'
 
 export interface Vessel {
@@ -51,8 +51,8 @@ export const fleet: readonly Vessel[] = [
   { name: 'BG Syukur 81', type: 'barge', gt: 3204, year: 2024, builtIn: 'Batam', engine: null, power: null },
 
   { name: 'KM Prince Soya', type: 'passenger', gt: 3655, year: 1994, builtIn: 'Jepang', engine: 'Daihatsu 8 DLM-32', power: '2 x 3000 PS' },
-  { name: 'KM Tata Armada 01', type: 'passenger', gt: 1462, year: 1995, builtIn: 'Jepang', engine: null, power: null },
-  { name: 'SPOB Bunga Teratai', type: 'spob', gt: 66, year: 2001, builtIn: 'Samarinda', engine: 'Mitsubishi', power: '1 x 170 PS' },
+  { name: 'KM Tata Armada 01', type: 'cargo', gt: 1462, year: 1995, builtIn: 'Batam', engine: null, power: null },
+  { name: 'KMT Bunga Teratai', type: 'tanker', gt: 66, year: 2001, builtIn: 'Samarinda', engine: 'Mitsubishi', power: '1 x 170 PS' },
 ]
 
 export interface FleetStats {
@@ -60,7 +60,8 @@ export interface FleetStats {
   tugboats: number
   barges: number
   passenger: number
-  spob: number
+  cargo: number
+  tanker: number
   tugEngineHpMin: number
   tugEngineHpMax: number
   bargeGtMin: number
@@ -78,7 +79,8 @@ export function getFleetStats(vessels: readonly Vessel[] = fleet): FleetStats {
   let tugboats = 0
   let barges = 0
   let passenger = 0
-  let spob = 0
+  let cargo = 0
+  let tanker = 0
   let tugEngineHpMin = Number.POSITIVE_INFINITY
   let tugEngineHpMax = 0
   let bargeGtMin = Number.POSITIVE_INFINITY
@@ -101,8 +103,10 @@ export function getFleetStats(vessels: readonly Vessel[] = fleet): FleetStats {
       bargeGtMax = Math.max(bargeGtMax, vessel.gt)
     } else if (vessel.type === 'passenger') {
       passenger += 1
+    } else if (vessel.type === 'cargo') {
+      cargo += 1
     } else {
-      spob += 1
+      tanker += 1
     }
     builtFrom = Math.min(builtFrom, vessel.year)
     builtTo = Math.max(builtTo, vessel.year)
@@ -113,7 +117,8 @@ export function getFleetStats(vessels: readonly Vessel[] = fleet): FleetStats {
     tugboats,
     barges,
     passenger,
-    spob,
+    cargo,
+    tanker,
     tugEngineHpMin,
     tugEngineHpMax,
     bargeGtMin,

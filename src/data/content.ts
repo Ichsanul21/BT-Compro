@@ -7,13 +7,27 @@ export const company = {
   shortName: 'Bunga Teratai',
   locationLabel: 'Samarinda',
   foundedYear: 1994,
+  foundedDate: '27 Juni 1994',
   address: {
-    street: 'Jl. Mulawarman No. 023',
+    street: 'Jl. Mulawarman No. 23',
     district: 'Kel. Pelabuhan, Kec. Samarinda Kota',
     region: 'Samarinda, Kalimantan Timur',
-    postalCode: '75242',
+    postalCode: '75112',
     country: 'Indonesia',
   },
+  phone: '(0541) 731034',
+  phoneHref: 'tel:+62541731034',
+  branch: {
+    label: 'Kantor Cabang',
+    city: 'Parepare',
+    street: 'Jl. Dg. Parani No. 27',
+    district: 'Kota Parepare',
+    region: 'Sulawesi Selatan',
+    country: 'Indonesia',
+  },
+  branchPhone: '(0421) 23238',
+  branchPhoneHref: 'tel:+6242123238',
+  emails: ['adm.teratai@gmail.com', 'adm2.teratai@gmail.com'],
   coordinates: { lat: -0.5028313, lng: 117.1524454 },
   shipyard: {
     name: 'PT Syukur Bersaudara',
@@ -65,6 +79,16 @@ export const services: readonly ServiceItem[] = [
     body: 'Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di Samarinda dan bagian dari grup yang sama.',
     link: { label: 'Lihat PT Syukur Bersaudara', href: company.shipyard.url },
   },
+  {
+    id: 'agency',
+    title: 'Keagenan kapal di Samarinda',
+    body: 'Jasa keagenan untuk kapal masuk dan keluar Samarinda. Kami mengurus izin pelabuhan, koordinasi dengan pengirim, pemilik kapal, dan otoritas pelabuhan, serta perpanjangan dokumen kapal.',
+  },
+  {
+    id: 'port',
+    title: 'Dukungan operasional pelabuhan',
+    body: 'Operasi kargo di terminal dan pelabuhan, pengisian bahan bakar, pembongkaran, pergantian awak, transportasi awak, dan pengaturan dermaga.',
+  },
 ]
 
 export interface FleetGroup {
@@ -91,13 +115,19 @@ export const fleetGroups: readonly FleetGroup[] = [
     key: 'passenger',
     count: stats.passenger,
     label: 'Kapal penumpang',
-    body: 'Kapal penumpang menghubungkan Samarinda dan Parepare, membawa penumpang pulang dan memulai perjalanan.',
+    body: 'Kapal penumpang melayani rute Samarinda ke Parepare, membawa penumpang pulang dan memulai perjalanan.',
   },
   {
-    key: 'spob',
-    count: stats.spob,
-    label: 'SPOB',
-    body: 'SPOB melengkapi operasi armada sebagai self-propelled oil barge.',
+    key: 'cargo',
+    count: stats.cargo,
+    label: 'Kapal kargo',
+    body: 'Kapal kargo melayani angkutan barang di rute Samarinda ke Parepare.',
+  },
+  {
+    key: 'tanker',
+    count: stats.tanker,
+    label: 'Kapal tanki',
+    body: 'Kapal tanki minyak melengkapi operasi armada perusahaan.',
   },
 ]
 
@@ -177,17 +207,22 @@ export const content = {
       tugboats: 'Tugboat',
       barges: 'Tongkang',
       passenger: 'Kapal penumpang',
-      spob: 'SPOB',
+      cargo: 'Kapal kargo',
+      tanker: 'Kapal tanki',
       since: 'Berdiri',
     },
   },
   about: {
     title: 'Berawal dari Samarinda,',
     titleAccent: 'tumbuh bersama sungai.',
-    body1: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada ${company.foundedYear} untuk melayani transportasi laut penumpang dan barang. Armada kami bertambah dan layanan meluas ke charter tongkang, tugboat, angkutan batu bara dan curah, kapal penumpang, serta perawatan kapal.`,
+    body1: `PT Bunga Teratai adalah perusahaan pelayaran di Samarinda yang didirikan pada ${company.foundedDate} untuk melayani transportasi laut penumpang dan barang. Armada kami bertambah dan layanan meluas ke charter tongkang, tugboat, angkutan batu bara dan curah, kapal penumpang, kapal kargo, kapal tanki, serta perawatan kapal.`,
     body2:
-      'Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di Samarinda dan bagian dari grup yang sama. Galangan tersebut melayani perawatan seluruh armada kami.',
-    pills: ['Berdiri 1994', 'Samarinda, Kaltim', 'Grup PT Syukur Bersaudara'],
+      'Perawatan dan perbaikan kapal ditangani PT Syukur Bersaudara, galangan kapal di Samarinda dan bagian dari grup yang sama. Grup usaha juga menaungi PT Dwi Karya Kaltim di bidang transportir BBM lewat kapal dan PT Tata Armada Bersama di bidang angkutan barang.',
+    body3:
+      'PT Bunga Teratai berstatus Penanaman Modal Dalam Negeri dan menjadi anggota Persatuan Perusahaan Pelayaran Niaga Nasional Indonesia (INSA). Penerapan manajemen keselamatan mengacu pada regulasi nasional dan internasional. Perusahaan memiliki Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia.',
+    vision: 'Menjadi perusahaan pelayaran yang sehat dan andal di tingkat nasional.',
+    mission: 'Mendukung kebijakan pemerintah di bidang angkutan laut.',
+    pills: ['Berdiri 27 Juni 1994', 'Samarinda, Kaltim', 'PMDN', 'Anggota INSA', 'Grup PT Syukur Bersaudara'],
     groupLink: 'Kunjungi PT Syukur Bersaudara',
     mediaSrc: '/images/tug-docking.webp',
     mediaAlt: 'Tugboat PT Bunga Teratai menjalani perawatan di galangan kapal PT Syukur Bersaudara, Samarinda',
@@ -199,10 +234,10 @@ export const content = {
     title: `${stats.total} kapal,`,
     titleAccent: 'satu tim di air.',
     intro:
-      'Armada charter tongkang dan tugboat kami terdiri dari empat jenis kapal. Seluruhnya milik perusahaan dan dirawat di galangan grup.',
+      'Armada charter tongkang dan tugboat kami terdiri dari lima jenis kapal. Seluruhnya milik perusahaan dan dirawat di galangan grup.',
     unitLabel: 'unit',
     closing:
-      'Armada kami melayani pengiriman muatan curah, charter tongkang dan tugboat, serta angkutan penumpang dari Samarinda. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
+      'Armada kami melayani pengiriman muatan curah, charter tongkang dan tugboat, angkutan penumpang, serta angkutan barang di rute Samarinda ke Parepare. Kebutuhan jenis dan jumlah unit dibahas saat diskusi.',
   },
   services: {
     title: 'Yang kami kerjakan,',
@@ -241,8 +276,11 @@ export const content = {
     title: 'Mari bicara soal',
     titleAccent: 'pengiriman Anda.',
     intro:
-      'Ceritakan kebutuhan charter tongkang, tugboat, angkutan batu bara, atau kapal penumpang. Pilih topik di bawah. WhatsApp terbuka berisi pesan yang sudah kami siapkan. Pesan itu bisa diubah sebelum dikirim. Tidak ada data yang dikirim atau disimpan di situs ini.',
-    addressLabel: 'Kantor',
+      'Ceritakan kebutuhan charter tongkang, tugboat, angkutan batu bara, kapal penumpang, atau keagenan kapal. Kantor pusat kami di Samarinda dan kantor cabang di Parepare. Pilih topik di bawah. WhatsApp terbuka berisi pesan yang sudah kami siapkan. Pesan itu bisa diubah sebelum dikirim. Tidak ada data yang dikirim atau disimpan di situs ini.',
+    addressLabel: 'Kantor Pusat',
+    branchLabel: 'Kantor Cabang',
+    phoneLabel: 'Telepon',
+    emailLabel: 'Email',
     whatsappLabel: 'WhatsApp',
     needsLabel: 'Pilih topik pembicaraan',
     whatsappDisplay: '+62 812-5807-0694',

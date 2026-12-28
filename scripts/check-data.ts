@@ -13,8 +13,9 @@ assert.deepEqual(stats, {
   total: 39,
   tugboats: 18,
   barges: 18,
-  passenger: 2,
-  spob: 1,
+  passenger: 1,
+  cargo: 1,
+  tanker: 1,
   tugEngineHpMin: 829,
   tugEngineHpMax: 1100,
   bargeGtMin: 3099,
@@ -37,11 +38,15 @@ assert.deepEqual(missingPower, ['KM Tata Armada 01'])
 
 assert.deepEqual(
   filterFleet(fleet, 'passenger').map((v) => v.name),
-  ['KM Prince Soya', 'KM Tata Armada 01'],
+  ['KM Prince Soya'],
 )
 assert.deepEqual(
-  filterFleet(fleet, 'spob').map((v) => v.name),
-  ['SPOB Bunga Teratai'],
+  filterFleet(fleet, 'cargo').map((v) => v.name),
+  ['KM Tata Armada 01'],
+)
+assert.deepEqual(
+  filterFleet(fleet, 'tanker').map((v) => v.name),
+  ['KMT Bunga Teratai'],
 )
 assert.equal(filterFleet(fleet, 'tugboat').length, 18)
 assert.equal(filterFleet(fleet, 'barge').length, 18)
@@ -82,7 +87,7 @@ for (const [key, message] of Object.entries(templates)) {
 }
 
 // Content guardrails
-assert.equal(services.length, 4)
+assert.equal(services.length, 6)
 assert.equal(clients.length, 5)
 assert.equal(history.length, 1)
 assert.equal(history[0].period, '1994')
@@ -92,8 +97,9 @@ assert.deepEqual(
   [
     ['tugboat', 18],
     ['barge', 18],
-    ['passenger', 2],
-    ['spob', 1],
+    ['passenger', 1],
+    ['cargo', 1],
+    ['tanker', 1],
   ],
 )
 
@@ -102,7 +108,7 @@ const lowerText = allText.toLowerCase()
 for (const banned of ['\u2014', 'badranaya', 'kaltaqa', 'testimoni', '254', 'jasa tunda', '2002', '2004', '1970', '1982']) {
   assert.ok(!lowerText.includes(banned), `teks terlarang muncul: ${banned}`)
 }
-for (const vesselName of ['tb syukur', 'bg syukur', 'prince soya', 'tata armada', 'spob bunga teratai']) {
+for (const vesselName of ['tb syukur', 'bg syukur', 'km prince soya', 'km tata armada', 'spob bunga teratai', 'kmt bunga teratai']) {
   assert.ok(!lowerText.includes(vesselName), `nama kapal per unit muncul di copy: ${vesselName}`)
 }
 assert.ok(!/\b(ISM|ISO)\b/.test(allText), 'teks terlarang muncul: ISM atau ISO')
