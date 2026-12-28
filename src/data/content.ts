@@ -27,16 +27,6 @@ export const company = {
   branchPhone: '(0421) 23238',
   branchPhoneHref: 'tel:+6242123238',
   emails: ['adm.teratai@gmail.com', 'adm2.teratai@gmail.com'],
-  legal: {
-    nib: '8120210011463',
-    siupal: 'BXXV-242/AL.58',
-    npwp: '01.614.919.7-722.000',
-    kbli: [
-      { code: '52221', label: 'Aktivitas Pelayanan Kepelabuhanan Laut' },
-      { code: '50111', label: 'Angkutan Laut Dalam Negeri Liner dan Tramper untuk Penumpang' },
-      { code: '50132', label: 'Angkutan Laut Perairan Pelabuhan Dalam Negeri untuk Barang' },
-    ],
-  },
   coordinates: { lat: -0.5028313, lng: 117.1524454 },
   shipyard: {
     name: 'PT Syukur Bersaudara',
@@ -299,7 +289,6 @@ export const content = {
     tagline: 'Perusahaan pelayaran di Samarinda sejak 1994. Charter tongkang dan tugboat, angkutan batu bara dan kargo curah, kapal penumpang, keagenan kapal, dan galangan kapal.',
     navLabel: 'Navigasi',
     contactLabel: 'Kontak',
-    legalLabel: 'Legalitas',
     credit: 'Kredit foto tercantum pada keterangan gambar.',
   },
 } as const
