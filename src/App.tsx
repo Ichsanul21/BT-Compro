@@ -4,6 +4,7 @@ import { FloatingCta } from './components/FloatingCta'
 import { Hero } from './sections/Hero'
 import { StatsStrip } from './sections/StatsStrip'
 import { About } from './sections/About'
+import { VisionMission } from './sections/VisionMission'
 import { Fleet } from './sections/Fleet'
 import { Services } from './sections/Services'
 import { CharterSteps } from './sections/CharterSteps'
@@ -27,6 +28,7 @@ export default function App() {
         <Hero />
         <StatsStrip />
         <About />
+        <VisionMission />
         <Fleet />
         <Services />
         <CharterSteps />

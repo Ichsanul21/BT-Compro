@@ -224,8 +224,6 @@ export const content = {
     points: [
       'PT Bunga Teratai berstatus Penanaman Modal Dalam Negeri (PMDN) dan terdaftar sebagai anggota INSA.',
       'Penerapan manajemen keselamatan mengacu pada regulasi nasional dan internasional, meliputi Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia.',
-      'Visi: menjadi perusahaan pelayaran yang sehat dan andal di tingkat nasional.',
-      'Misi: mendukung kebijakan pemerintah di bidang angkutan laut.',
       'Afiliasi: PT Dwi Karya Kaltim (transportir BBM melalui kapal), PT Tata Armada Bersama (angkutan barang), dan PT Saha Agropalm Mandiri (perkebunan kelapa sawit).',
     ],
     groupLink: 'Kunjungi PT Syukur Bersaudara',
@@ -234,6 +232,12 @@ export const content = {
     mediaCaption: 'Perawatan tugboat di galangan kapal grup PT Syukur Bersaudara. Foto: dokumentasi PT Syukur Bersaudara.',
     mediaWidth: 1200,
     mediaHeight: 900,
+  },
+  visionMission: {
+    visionLabel: 'Visi',
+    vision: 'Menjadi perusahaan pelayaran yang sehat dan andal di tingkat nasional.',
+    missionLabel: 'Misi',
+    mission: 'Mendukung kebijakan pemerintah di bidang angkutan laut.',
   },
   fleet: {
     title: `${stats.total} kapal,`,

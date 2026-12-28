@@ -43,7 +43,11 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Tentang `#tentang` (cream)
 
-- Judul "Pelayaran Samarinda sejak 1994, melayani angkutan laut nasional." Satu paragraf profil, daftar pointer untuk legalitas, visi misi, dan afiliasi, serta tautan galangan. Foto `tug-docking.webp` bermasker lengkung asimetris, lingkaran punchy, caption mono.
+- Judul "Pelayaran Samarinda sejak 1994, melayani angkutan laut nasional." Satu paragraf profil, daftar pointer untuk legalitas dan afiliasi, serta tautan galangan. Foto `tug-docking.webp` bermasker lengkung asimetris, lingkaran punchy, caption mono.
+
+### Visi dan Misi (cream)
+
+- Section terpisah setelah Tentang. Dua kartu putih berborder: Visi dan Misi, masing-masing dengan label mono cherry dan teks semibold.
 
 ### Armada `#armada` (cream)
 
