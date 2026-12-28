@@ -67,7 +67,7 @@ Komponen `src/components/Transition.tsx` menerima `seed` dan menggambar dua pita
 
 ### Kontak `#kontak` (cream)
 
-- Kolom kiri: judul, WhatsApp besar punchy, dua nomor telepon kantor pusat dan cabang, serta dua email. Kolom kanan: paragraf pengantar dan tombol accordion cherry `Pilih topik pembicaraan` dengan ikon dan chevron lemonade (`aria-expanded`, `aria-controls="topic-panel"`, `data-topics-toggle`). Saat dibuka, panel menampilkan lima pill cream berborder topik WhatsApp dengan animasi `accordion-in`; link ada di DOM dengan atribut `hidden` saat tertutup.
+- Kolom kiri: judul, WhatsApp besar punchy, dua nomor telepon kantor pusat dan cabang, serta dua email. Kolom kanan: paragraf pengantar dan tombol accordion cherry `Pilih topik pembicaraan` dengan ikon dan chevron lemonade (`aria-expanded`, `aria-controls="topic-panel"`, `data-topics-toggle`). Panel lima topik WhatsApp tampil terbuka secara default, dapat ditutup dan dibuka kembali dengan animasi `accordion-in`; link ada di DOM dengan atribut `hidden` saat tertutup.
 - Alamat kantor pusat dan kantor cabang dipindahkan ke footer.
 
 ### Footer (cream)

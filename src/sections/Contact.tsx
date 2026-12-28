@@ -5,7 +5,7 @@ import { needOptions, whatsappHref } from '../data/whatsapp'
 import { Transition } from '../components/Transition'
 
 export function Contact() {
-  const [topicsOpen, setTopicsOpen] = useState(false)
+  const [topicsOpen, setTopicsOpen] = useState(true)
   const waDefault = whatsappHref('default')
   const hasWhatsapp = Boolean(waDefault)
 
