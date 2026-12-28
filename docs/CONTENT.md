@@ -14,6 +14,9 @@ Status data per 2026-12-28.
 | Status usaha | Penanaman Modal Dalam Negeri (PMDN) | TERVERIFIKASI | Company Profile BT |
 | Asosiasi | Anggota INSA | TERVERIFIKASI | Company Profile BT |
 | Manajemen keselamatan | Document of Compliance (DOC) dan Safety Management Certificate (SMC) dari Biro Klasifikasi Indonesia | TERVERIFIKASI | Company Profile BT |
+| Legalitas | NIB 8120210011463, SIUPAL BXXV-242/AL.58, NPWP 01.614.919.7-722.000 | TERVERIFIKASI | Company Profile BT |
+| KBLI | 52221 Pelayanan Kepelabuhanan Laut; 50111 Angkutan Laut Dalam Negeri Liner dan Tramper untuk Penumpang; 50132 Angkutan Laut Perairan Pelabuhan Dalam Negeri untuk Barang | TERVERIFIKASI | Company Profile BT |
+| Afiliasi | PT Syukur Bersaudara, PT Dwi Karya Kaltim, PT Tata Armada Bersama, PT Saha Agropalm Mandiri | TERVERIFIKASI | Company Profile BT |
 | Direktur Utama | Tidak ditampilkan di web | TERVERIFIKASI | Media Kaltim, Radar Media, Tribun (2026); instruksi pemilik proyek 2026-12-28 |
 | Jumlah karyawan | 254 | PERLU KONFIRMASI | Presentasi internal bank 2025 |
 | Domain lama | bungaterataigroup.com | TERVERIFIKASI | Dibuat 2016, DNS tidak resolve pada 2026-12-27 |

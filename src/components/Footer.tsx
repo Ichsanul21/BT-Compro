@@ -81,6 +81,24 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
+        <div className="shell py-6 text-xs leading-relaxed text-ink-soft">
+          <p className="label-mono tracking-[0.1em] text-ink uppercase">{content.footer.legalLabel}</p>
+          <p className="mt-2">
+            NIB {company.legal.nib} · SIUPAL {company.legal.siupal} · NPWP {company.legal.npwp}
+          </p>
+          <p className="mt-1">
+            KBLI:{' '}
+            {company.legal.kbli.map((item, index) => (
+              <span key={item.code}>
+                {index > 0 ? '; ' : ''}
+                {item.code} {item.label}
+              </span>
+            ))}
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
         <div className="shell flex flex-col gap-2 py-5 font-mono text-[10px] tracking-[0.06em] text-ink-soft uppercase sm:flex-row sm:justify-between">
           <p>
             © {year} {company.legalName}
