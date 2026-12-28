@@ -7,8 +7,8 @@ export function VisionMission() {
   return (
     <section aria-label="Visi dan Misi" className="relative overflow-hidden bg-cream text-ink">
       <div className="shell relative z-10 pt-10 pb-40 md:pt-12 md:pb-48">
-        <div className="grid overflow-hidden rounded-[2rem] border border-line bg-white md:grid-cols-2">
-          <article className="relative flex min-h-[280px] flex-col justify-between overflow-hidden border-b border-line p-8 sm:p-10 md:min-h-[340px] md:border-r md:border-b-0">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+          <article className="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-[2rem] border border-line bg-white p-8 sm:p-10 md:min-h-[340px]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-lemonade/60"
@@ -30,7 +30,7 @@ export function VisionMission() {
             </p>
           </article>
 
-          <article className="relative flex min-h-[280px] flex-col justify-between overflow-hidden p-8 sm:p-10 md:min-h-[340px]">
+          <article className="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-[2rem] border border-line bg-white p-8 sm:p-10 md:min-h-[340px]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full border-[22px] border-lemonade/45"
