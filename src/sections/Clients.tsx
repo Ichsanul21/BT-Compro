@@ -52,11 +52,11 @@ export function Clients() {
   return (
     <section aria-label="Klien" className="relative overflow-hidden bg-cream text-ink">
       <div className="shell relative z-10 pt-20 pb-40 md:pt-24 md:pb-48">
-        <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-14">
+        <div>
           <h2 className="text-[clamp(1.9rem,3.8vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-ink">
             {content.clients.title} <span className="text-punchy">{content.clients.titleAccent}</span>
           </h2>
-          <p className="max-w-[44ch] text-[15px] leading-[1.65] text-ink-soft lg:justify-self-end">
+          <p className="mt-4 max-w-[60ch] text-[15px] leading-[1.65] text-ink-soft">
             {content.clients.intro}
           </p>
         </div>
