@@ -19,9 +19,7 @@ export const templates: Record<NeedKey, string> = {
 export const needOptions: readonly { key: Exclude<NeedKey, 'default'>; label: string }[] = [
   { key: 'charter-barge', label: 'Charter tongkang' },
   { key: 'charter-tug', label: 'Charter tugboat' },
-  { key: 'bulk', label: 'Angkutan batu bara dan kargo curah' },
   { key: 'passenger', label: 'Kapal penumpang' },
-  { key: 'shipyard', label: 'Galangan kapal' },
 ]
 
 export function waLink(number: string, message: string): string {

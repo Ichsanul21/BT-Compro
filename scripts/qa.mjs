@@ -218,7 +218,7 @@ async function assertNoOverflow(page, label) {
     }
     usedTemplates.add(decoded)
   }
-  if (usedTemplates.size !== 6) issue(`Template terpakai ${usedTemplates.size}, harus 6.`)
+  if (usedTemplates.size !== 4) issue(`Template terpakai ${usedTemplates.size}, harus 4.`)
 
   const headerCta = await page.locator('header a[href^="https://wa.me/"]').first().getAttribute('href')
   if (!headerCta) issue('CTA WhatsApp di header tidak ditemukan.')
@@ -253,14 +253,14 @@ async function assertNoOverflow(page, label) {
   }
   if (!(await page.locator('#topic-panel').isVisible())) issue('Panel topik kontak harus awalnya terbuka.')
   const topicLinks = await page.locator('#topic-panel a').count()
-  if (topicLinks !== 5) issue(`Panel topik harus memuat 5 tautan, dapat ${topicLinks}`)
+  if (topicLinks !== 3) issue(`Panel topik harus memuat 3 tautan, dapat ${topicLinks}`)
   await topicsToggle.click()
   await page.waitForTimeout(150)
   if (await page.locator('#topic-panel').isVisible()) issue('Klik topik tidak menutup panel topik.')
   await topicsToggle.click()
   await page.waitForTimeout(380)
   if ((await topicsToggle.getAttribute('aria-expanded')) !== 'true') issue('Klik kedua tidak membuka accordion.')
-  INFO.push(`Contact accordion: 5 topik, default terbuka, tutup/buka OK`)
+  INFO.push(`Contact accordion: 3 topik, default terbuka, tutup/buka OK`)
 
   // Navbar: di atas transparan di atas hero, saat scroll jadi pill putih yang lebih kecil
   const readNav = () =>

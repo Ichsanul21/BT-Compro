@@ -65,10 +65,10 @@ const decodedDefault = decodeURIComponent(whatsappHref('default')!.split('text='
 assert.equal(decodedDefault, templates.default)
 
 assert.equal(Object.keys(templates).length, 6)
-assert.equal(needOptions.length, 5)
+assert.equal(needOptions.length, 3)
 assert.deepEqual(
   needOptions.map((o) => o.key),
-  ['charter-barge', 'charter-tug', 'bulk', 'passenger', 'shipyard'],
+  ['charter-barge', 'charter-tug', 'passenger'],
 )
 for (const [key, message] of Object.entries(templates)) {
   assert.ok(message.trim().length > 20, `template ${key} terlalu pendek`)
